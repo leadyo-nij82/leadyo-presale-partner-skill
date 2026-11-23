@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-17dc722aac273b8e": {
+        "max-width": 600,
+        "font-size": 68
+      }
+    },
+    "mobile-fixed": {}
+  },
+  "content": {
+    "sample:text:STRONG:상한제적용:0": {
+      "text": "상한제"
+    },
+    "sample:text:STRONG:1천만원정액제:0": {
+      "text": "1천만원"
+    },
+    "sample:text:SPAN:계약안내:0": {
+      "text": "계약금"
+    },
+    "sample:text:STRONG:이자후불제납부 조건:0": {
+      "text": "후불제"
+    },
+    "sample:text:SPAN:납부안내:0": {
+      "text": "중도금 이자"
+    },
+    "sample:text:H1:가상 포레스트파크:0": {
+      "text": "가상 포레스트파크"
+    }
+  }
+}

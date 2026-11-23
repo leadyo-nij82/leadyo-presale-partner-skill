@@ -1,0 +1,13 @@
+/* Visual editor overrides. Sample copy/images live in editor.json. */
+@layer skeleton-editor {
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-636d982c11ed34e2"]{margin-bottom:16px !important;padding-left:20px !important;padding-right:20px !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-8756df35bebc00f5"]{font-size:16px !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-f5a039d046674e29"]{font-size:18px !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) > p:nth-of-type(1){text-align:center !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) > p:nth-of-type(2){text-align:center !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-636d982c11ed34e2"]{margin-bottom:16px !important;padding-left:20px !important;padding-right:20px !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-8756df35bebc00f5"]{font-size:16px !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-f5a039d046674e29"]{font-size:18px !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) > p:nth-of-type(1){text-align:center !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) > p:nth-of-type(2){text-align:center !important}
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-44c43875a69f10cd": {
+        "margin-bottom": 16
+      },
+      "@role-f5a039d046674e29": {
+        "font-size": 18
+      },
+      "@role-8756df35bebc00f5": {
+        "font-size": 16
+      }
+    },
+    "mobile-fixed": {
+      "@role-44c43875a69f10cd": {
+        "margin-bottom": 16
+      },
+      "@role-f5a039d046674e29": {
+        "font-size": 18
+      },
+      "@role-8756df35bebc00f5": {
+        "font-size": 16
+      }
+    }
+  },
+  "content": {
+    "sample:text:P:※ 블록과 동을 선택해층별 라인과 주택형을 확인하세요.:0": {
+      "text": "블록과 동을 선택해 층별 라인과 주택형을 확인하세요."
+    }
+  }
+}

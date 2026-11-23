@@ -1,0 +1,5 @@
+__SCOPE__ h1,
+__SCOPE__ p,
+__SCOPE__ span {
+  color: var(--on-brand);
+}

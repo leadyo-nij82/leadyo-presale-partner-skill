@@ -1,0 +1,17 @@
+
+body{--brand:var(--property-brand-color);user-select:text;-webkit-user-select:text}
+#s-intro .intro-facts{display:grid;grid-template-columns:1fr;margin:0;text-align:left}
+#s-intro .intro-facts>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid currentColor}
+#s-intro .intro-facts dt{font-size:14px;opacity:.75}
+#s-intro .intro-facts dd{margin:0;font-size:17px;line-height:1.8}
+.consultation-copy h2{font-size:28px;line-height:1.4;margin:0 0 16px}
+.consultation-copy p{font-size:15px;line-height:1.8;margin:0 0 24px}
+.leadyo-consultation{padding:44px 24px;max-width:100%}
+.form-preview{box-sizing:border-box;width:100%;min-height:320px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:#f3f6f7;border:2px dashed #728b9e;color:#243c4b}
+.form-preview strong{font-size:26px;line-height:1.4}
+.form-preview p{margin:0;font-size:15px;line-height:1.7;color:#3f596c}
+.form-preview small,.form-preview>span{font-size:12px;line-height:1.7;color:#526b7d}
+.benefit-condition{font-size:13px!important;line-height:1.8;margin-top:14px}
+main img{border-radius:0}
+main img[data-media-role=diagram]{object-fit:contain}
+@media(max-width:700px){.form-preview{min-height:280px;padding:32px 18px}.form-preview strong{font-size:23px}}

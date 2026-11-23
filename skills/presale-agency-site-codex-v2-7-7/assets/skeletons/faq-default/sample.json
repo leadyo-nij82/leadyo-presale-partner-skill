@@ -1,0 +1,12 @@
+{
+  "fixture": "second-property",
+  "layout": "desktop-expanded",
+  "product": "premium",
+  "section_skeletons": {
+    "faq": {
+      "id": "faq-default",
+      "reason": "가상 샘플 검수",
+      "mode": "manual"
+    }
+  }
+}

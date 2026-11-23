@@ -1,0 +1,29 @@
+.kakao-contact{position:fixed;z-index:45;right:max(16px,calc(50% - 224px));bottom:calc(80px + env(safe-area-inset-bottom));font-family:inherit}.kakao-contact__hint{display:none}.kakao-contact__button{display:flex;align-items:center;gap:10px;border:0;border-radius:30px;background:#fee500;color:#191600;padding:14px 18px;font-family:inherit;font-size:15px;font-weight:700;line-height:1.4;cursor:pointer;box-shadow:0 5px 20px #0003;transition:background .18s,transform .18s}.kakao-contact__button span{font-size:15px;font-weight:750}.kakao-contact__button svg{flex:none}.kakao-contact__arrow{display:none}.kakao-contact__button:hover{background:#ffed45;transform:translateY(-3px)}.kakao-contact__button:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px #151e3d}.kakao-contact__button:active{transform:translateY(0)}body:has(.menu-open) .kakao-contact{visibility:hidden}.kakao-dialog{width:calc(100% - 40px);max-width:370px;padding:30px 26px;border:0;color:#141e3d;background:#fff;box-shadow:0 15px 60px #0004}.kakao-dialog::backdrop{background:#09132ab3}.kakao-dialog h2{font-size:24px;letter-spacing:-.04em;margin:0 0 18px}.kakao-dialog p{font-size:16px;line-height:1.7;margin:0 0 15px}.kakao-dialog .kakao-dialog__note{font-size:13px;color:#637083}.kakao-dialog button{width:100%;border:0;background:#fee500;color:#191600;padding:14px;font:inherit;font-weight:700;cursor:pointer}.kakao-dialog button:focus-visible{outline:3px solid #141e3d;outline-offset:3px}@media(min-width:1180px){.kakao-contact{left:calc(50% + var(--appw) / 2 + 70px);right:auto;bottom:48px;width:226px}.kakao-contact__hint{display:block;color:#d4dbea;font-size:16px;line-height:1.65;margin:0 0 16px;padding-left:4px}.kakao-contact__button{width:100%;border-radius:8px;padding:19px 18px;gap:12px}.kakao-contact__button span{font-size:17px}.kakao-contact__arrow{display:block;margin-left:auto}}@media(prefers-reduced-motion:reduce){.kakao-contact__button{transition:none}}
+
+.kakao-contact__reserve{display:none}@media(min-width:1180px){.kakao-contact__reserve{display:flex;align-items:center;justify-content:space-between;margin-top:12px;min-height:64px;padding:18px 20px;border:1px solid #fff;border-radius:8px;background:#fff;color:var(--property-brand-color);font-size:17px;font-weight:750;text-decoration:none;transition:background .18s,transform .18s}.kakao-contact__reserve:hover{background:#e5edf7;transform:translateY(-3px)}.kakao-contact__reserve:focus-visible{outline:3px solid #fee500;outline-offset:4px}}@media(prefers-reduced-motion:reduce){.kakao-contact__reserve{transition:none}}
+
+@media(min-width:1180px){.kakao-contact__reserve{justify-content:flex-start;gap:12px;padding-inline:18px}.kakao-contact__reserve svg{flex:none}}
+
+.kakao-contact__logo{display:block;width:32px;height:32px;flex:none;object-fit:contain}.kakao-contact__button:hover{background:#fee500}@media(min-width:1180px){.kakao-contact__reserve svg{width:32px;height:32px}.kakao-contact__reserve{min-height:70px}}
+
+/* Balance the space around each icon-and-label group. */
+.kakao-contact__button{justify-content:center}@media(min-width:1180px){.kakao-contact__reserve{justify-content:center}}
+
+/* Desktop consultation heading: clear hierarchy above the paired actions. */
+@media(min-width:1180px){
+.kakao-contact__hint{margin:0 0 22px;padding:0}
+.kakao-contact__eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#d4dbea;font-size:12px;font-weight:600;letter-spacing:.02em}
+.kakao-contact__eyebrow::before{content:"";width:22px;height:2px;background:#fee500;flex:none}
+.kakao-contact__headline{margin:0;color:#fff;font-size:24px;font-weight:750;line-height:1.45;letter-spacing:-.045em}
+.kakao-contact__headline strong{color:#fee500;font-weight:750}
+.kakao-contact__description{margin:12px 0 0;color:#b8c4d9;font-size:14px;line-height:1.6}
+}
+
+/* Desktop consultation actions follow visit, phone, Kakao order. */
+@media(min-width:1180px){.kakao-contact__hint+.kakao-contact__reserve{margin-top:0}.kakao-contact__phone{background:#e9eef6;border-color:#e9eef6}.kakao-contact__button{margin-top:12px;min-height:70px}}
+
+/* Compact desktop consultation buttons. */
+@media(min-width:1180px){.kakao-contact__reserve,.kakao-contact__button{width:300px;box-sizing:border-box;height:54px;min-height:54px;padding:0 18px;gap:10px}.kakao-contact__reserve svg,.kakao-contact__logo{width:26px;height:26px}}
+
+/* Equal desktop side widths; reduce the gap only on narrow desktops. */
+@media(min-width:1180px){:root{--contact-side-gap:min(70px, max(16px, calc(50vw - var(--appw) / 2 - 316px)))}.pc-side.pc-left{width:300px;right:calc(50% + var(--appw) / 2 + var(--contact-side-gap))}.kakao-contact{width:300px;left:calc(50% + var(--appw) / 2 + var(--contact-side-gap))}}

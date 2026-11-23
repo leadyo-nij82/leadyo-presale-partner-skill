@@ -1,0 +1,23 @@
+<header class="pattern-heading"><span class="community-section-label" lang="en">COMMUNITY</span><h2>{{ title }}</h2><p>{{ description }}</p></header>
+
+<div class="gallery-carousel" role="region" aria-roledescription="캐러셀" aria-label="커뮤니티 이미지">
+  <div class="source-gallery gallery-carousel-track" id="community-carousel-track">
+  {% for item in items %}
+  <figure class="source-gallery-item" data-gallery-index="{{ loop.index0 }}">
+    <a class="source-gallery-link" href="@@A:{{ item.asset }}@@" aria-label="{{ item.alt }} 크게 보기"><img data-media-role="{{ item.role }}" src="@@A:{{ item.asset }}@@" alt="{{ item.alt }}" loading="lazy"></a>
+    <figcaption>
+      {% if item.title %}<h3 class="source-gallery-title">{{ item.title }}</h3>{% endif %}
+      {% if item.stat %}<p class="source-gallery-stat">{{ item.stat }}</p>{% endif %}
+      {% if item.description %}<p class="source-gallery-description">{{ item.description }}</p>{% endif %}
+      <p class="source-gallery-caption"{% if item.caption == item.title %} hidden{% endif %}>{{ item.caption }}</p>
+    </figcaption>
+    {% if item.original_asset %}<a class="source-gallery-original" href="@@A:{{ item.original_asset }}@@">전체 원본 보기</a>{% endif %}
+  </figure>
+  {% endfor %}
+</div>
+  <div class="gallery-carousel-controls" hidden>
+    <button type="button" class="gallery-carousel-prev" aria-label="이전 이미지" aria-controls="community-carousel-track"><span aria-hidden="true">‹</span></button>
+    <span class="gallery-carousel-position" role="status" aria-atomic="true"></span>
+    <button type="button" class="gallery-carousel-next" aria-label="다음 이미지" aria-controls="community-carousel-track"><span aria-hidden="true">›</span></button>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { display:block }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .faq-list { display:block;max-width:800px;margin-inline:auto }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .faq-answer { max-width:none;line-height:1.9 }
+}

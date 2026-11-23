@@ -1,0 +1,2 @@
+/* Visual editor overrides. Sample copy/images live in editor.json. */
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-17dc722aac273b8e"]{font-size:68px !important}

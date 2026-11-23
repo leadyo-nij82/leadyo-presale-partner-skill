@@ -1,0 +1,34 @@
+/* Shared base styles remain compatible. Scope new rules with __SCOPE__. */
+
+__SCOPE__:where(#s-premium) .source-gallery-item:first-child .source-gallery-link:has(> img[data-media-role="photo"]) {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+__SCOPE__:where(#s-premium) .source-gallery-item:first-child .source-gallery-link > img[data-media-role="photo"] {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium):where(:not(:not([data-gallery-count="6"]):not([data-gallery-count="8"]))) .source-gallery,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium) .premium-stories:has(> article:first-of-type:nth-last-of-type(6)),
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium) .premium-stories:has(> article:first-of-type:nth-last-of-type(8)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium):where(:not(:not([data-gallery-count="6"]):not([data-gallery-count="8"]))) .source-gallery-link:has(> img[data-media-role="photo"]) {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium):where(:not(:not([data-gallery-count="6"]):not([data-gallery-count="8"]))) .source-gallery-link > img[data-media-role="photo"] {
+    height: 100%;
+    object-fit: contain;
+  }
+}
+@media (min-width: 1280px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium)[data-gallery-count="8"] .source-gallery,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section#s-premium) .premium-stories:has(> article:first-of-type:nth-last-of-type(8)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

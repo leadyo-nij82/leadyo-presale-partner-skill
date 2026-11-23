@@ -1,0 +1,34 @@
+/* BMW-inspired: edge-to-edge image, light display type, precise square controls. */
+html.splash-active{overflow:hidden}
+.property-splash{--bg:var(--splash-bg,#141e3d);--fg:var(--splash-fg,#fff);--gutter:clamp(24px,6vw,96px);position:fixed;inset:0;z-index:10000;overflow:hidden;isolation:isolate;background:var(--bg);color:var(--fg);font-family:var(--font-stack-9);opacity:1;transition:opacity .5s ease}
+.property-splash *{box-sizing:border-box}
+.property-splash.is-leaving{opacity:0;pointer-events:none}
+.property-splash__picture,.property-splash__shade{position:absolute;inset:0}
+.property-splash__picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--splash-position);animation:splash-image 2.8s ease-out both}
+.property-splash__shade{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg) 58%,transparent) 43%,transparent 85%),linear-gradient(0deg,color-mix(in srgb,var(--bg) 70%,transparent),transparent 60%)}
+.property-splash__content{position:absolute;left:var(--gutter);right:var(--gutter);bottom:16vh;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.property-splash__logo{position:fixed;left:var(--gutter);top:36px;display:block;width:158px;height:auto;filter:brightness(0) invert(1)}
+.property-splash__slogan{order:0;white-space:normal;font-size:14px;line-height:1.3;letter-spacing:.01em;margin:0;color:color-mix(in srgb,var(--fg) 85%,transparent)}
+.property-splash__english{order:1;white-space:pre-line;margin:24px 0;font-family:var(--font-stack-10);font-size:clamp(48px,6.1vw,88px);font-weight:300;line-height:1.06;letter-spacing:-.025em;text-transform:uppercase;animation:splash-type .7s ease-out both}
+.property-splash__name{order:2;white-space:normal;font-size:clamp(20px,2vw,28px);line-height:1.3;letter-spacing:-.03em;font-weight:400;margin:0}
+.property-splash__skip{position:absolute;right:var(--gutter);top:32px;min-height:44px;padding:12px 24px;border:1px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);font:700 12px Pretendard,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.property-splash__skip:hover{background:var(--fg);color:var(--bg)}
+.property-splash__skip:focus-visible{outline:2px solid var(--fg);outline-offset:5px}
+.property-splash__note{position:absolute;left:var(--gutter);right:var(--gutter);bottom:28px;margin:0;font-size:9px;line-height:1.6;color:color-mix(in srgb,var(--fg) 70%,transparent)}
+.property-splash__progress{position:absolute;bottom:0;left:0;height:2px;width:100%;background:var(--fg);transform-origin:left;animation:splash-progress var(--splash-duration) linear both}
+@keyframes splash-image{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes splash-type{from{opacity:.4;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splash-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:767px){
+.property-splash__picture img{object-position:var(--splash-mobile-position)}
+.property-splash__shade{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 95%,transparent),color-mix(in srgb,var(--bg) 20%,transparent) 90%)}
+.property-splash__logo{top:30px;width:116px}
+.property-splash__skip{top:24px;min-height:44px;padding:10px 12px;font-size:10px}
+.property-splash__content{bottom:15vh}
+.property-splash__slogan{white-space:pre-line;font-size:12px;line-height:1.6}
+.property-splash__english{font-size:clamp(40px,11vw,64px);margin:24px 0;line-height:1.08}
+.property-splash__name{font-size:22px;max-width:100%;word-break:keep-all}
+.property-splash__note{font-size:8px;bottom:24px}
+}
+@media(max-height:550px){.property-splash__content{bottom:70px}.property-splash__english{font-size:36px;margin:16px 0}.property-splash__logo{top:24px}.property-splash__slogan{font-size:11px}.property-splash__name{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.property-splash,.property-splash *{animation:none!important;transition:none!important}}

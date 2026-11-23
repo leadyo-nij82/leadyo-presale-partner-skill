@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-c1f9575318eb7842": {
+        "font-size": 36
+      },
+      "@role-6b42f2ce767a9dbc": {
+        "text-align": "center"
+      }
+    },
+    "mobile-fixed": {}
+  },
+  "content": {
+    "sample:text:H2:몸과 마음에 활력을:0": {
+      "text": "건강과 배움을 위한 커뮤니티"
+    }
+  }
+}

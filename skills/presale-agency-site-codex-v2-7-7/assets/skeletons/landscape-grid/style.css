@@ -1,0 +1,6 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .interior-suite { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .interior-suite > h3 { grid-column:1/-1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section)[data-gallery-count="1"] .source-gallery { grid-template-columns:1fr }
+}

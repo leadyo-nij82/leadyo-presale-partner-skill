@@ -1,0 +1,13 @@
+/* PC navigation replaces the compact menu control, including isolated previews. */
+@media (min-width:1001px){
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-menu-btn{display:none !important}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-menu{display:none !important}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-dim{display:none !important}
+}
+/* Bright-background official logos must not inherit the old white-logo filter. */
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-logo img{filter:none}
+
+__SCOPE__ {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-4d281696c10ca7ba": {
+        "text-align": "center"
+      },
+      "@role-ce9711380ecec12c": {
+        "text-align": "center"
+      }
+    },
+    "mobile-fixed": {}
+  },
+  "content": {}
+}

@@ -1,0 +1,8 @@
+/* Visual editor overrides. Sample copy/images live in editor.json. */
+@layer skeleton-editor {
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-15ab1a76544dafd3"]{font-size:18px !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-20c6f8ebcd7a5d31"]{font-size:18px !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-3256e662c59eb352"]{text-align:center !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-15ab1a76544dafd3"]{font-size:16px !important}
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-20c6f8ebcd7a5d31"]{font-size:16px !important}
+}

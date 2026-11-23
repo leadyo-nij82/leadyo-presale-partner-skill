@@ -1,0 +1,4 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { display:block }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .faq-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start }
+}

@@ -1,0 +1,9 @@
+/* Shared base styles remain compatible. Scope new rules with __SCOPE__. */
+
+@media (max-width: 1000px) {
+  __SCOPE__ .sales-benefits article {
+    --benefit-card-line: #dcdcdc;
+    border: 0;
+    border-top: 1px solid #dcdcdc;
+  }
+}

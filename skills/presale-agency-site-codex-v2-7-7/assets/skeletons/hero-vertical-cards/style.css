@@ -1,0 +1,210 @@
+__SCOPE__ {
+  --hero-opening-size: clamp(78px, 23vw, 112px);
+  --hero-opening-inset: 18px;
+  --hero-opening-bottom: 46px;
+}
+__SCOPE__ .hero-opening {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: var(--hero-opening-inset);
+  bottom: var(--hero-opening-bottom);
+  width: var(--hero-opening-size);
+  aspect-ratio: 1;
+  color: #fff;
+}
+__SCOPE__ .hero-opening-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  font: 700 14px 'Pretendard Variable', sans-serif;
+  letter-spacing: 1.6px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 38%));
+  animation: hero-opening-spin 24s linear infinite;
+}
+__SCOPE__ .hero-opening-title {
+  font-size: calc(var(--hero-opening-size) * .14);
+  line-height: 1;
+  font-weight: 800;
+  text-align: center;
+}
+__SCOPE__ .hero-opening-title,
+__SCOPE__ .hero-title,
+__SCOPE__ .hero-sub,
+__SCOPE__ .hero-note {
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 38%);
+}
+@media (max-width: 1000px) {
+  __SCOPE__ .hero-opening { display: none; }
+}
+@media (min-width: 1001px) {
+  __SCOPE__ .hero-sale-points {
+    left: var(--hero-opening-inset);
+    right: auto;
+    top: auto;
+    bottom: var(--hero-opening-bottom);
+    width: min(428px, calc(100% - 2 * var(--hero-opening-inset) - var(--hero-opening-size) - 10px));
+    max-width: none;
+    transform: none;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) {
+    --hero-opening-size: 168px;
+    --hero-opening-inset: max(56px, calc((100% - var(--content-width)) / 2));
+    --hero-opening-bottom: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  __SCOPE__ .hero-opening-ring { animation: none; }
+}
+
+/* Fill the usable viewport and let the content determine the minimum height. */
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) {
+  --hero-bottom-bar: 0px;
+  box-sizing: border-box;
+  --hero-edge-inset: max(56px, calc((100cqw - var(--content-width)) / 2));
+  --hero-copy-inset: max(56px, calc((100cqw - var(--content-width)) / 2));
+  --hero-copy-start: clamp(22px, 6.2vh, 68px);
+  --hero-copy-gap: clamp(10px, 1.9vh, 17px);
+  --hero-note-gap: clamp(10px, 2.6vh, 24px);
+  --hero-opening-size: clamp(104px, 18.7vh, 168px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto minmax(20px, 1fr) auto;
+  padding-block: var(--hero-copy-start) clamp(12px, 2vh, 22px);
+  height: auto;
+  min-height: calc(100vh - var(--site-header-height) - var(--hero-bottom-bar));
+  min-height: calc(100dvh - var(--site-header-height) - var(--hero-bottom-bar));
+  aspect-ratio: auto;
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sub,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-title,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-opening,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-note {
+  position: relative;
+  inset: auto;
+  transform: none;
+  z-index: 1;
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sub,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-title {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-inline: var(--hero-copy-inset);
+  translate: none;
+  text-align: left;
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sub {
+  grid-row: 1;
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-title {
+  grid-row: 2;
+  margin-block-start: var(--hero-copy-gap);
+  max-width: none;
+  font-size: clamp(42px, 7.56vh, 68px);
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points {
+  grid-area: 3 / 1 / auto / -1;
+  justify-self: start;
+  width: min(428px, 100%);
+  margin-block-start: 24px;
+  margin-inline-start: var(--hero-copy-inset);
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-opening {
+  grid-area: 3 / 2 / 5 / 3;
+  align-self: end;
+  justify-self: end;
+  margin-inline-end: var(--hero-edge-inset);
+}
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-note {
+  grid-area: 5 / 1 / auto / -1;
+  margin: var(--hero-note-gap) 4% 0;
+}
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points {
+    width: min(320px, calc(100% - 2 * var(--hero-copy-inset)));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points > div {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 8px;
+    aspect-ratio: auto;
+    min-block-size: 50px;
+    padding: 7px 16px;
+    text-align: left;
+    border-radius: 8px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points > div > span {
+    margin: 0;
+    font-size: 16px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points > div > strong {
+    display: block;
+    min-block-size: 0;
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 1100px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { --hero-copy-inset: 32px; }
+}
+@media (max-width: 1000px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) {
+    --hero-bottom-bar: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+    --hero-edge-inset: var(--hero-opening-inset);
+    --hero-copy-start: clamp(20px, 5.6vh, 56px);
+    --hero-opening-size: min(clamp(88px, 27vw, 122px), clamp(68px, 17vh, 122px));
+    grid-template-rows: auto auto auto minmax(16px, 1fr) auto auto;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sub,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-title {
+    justify-self: center;
+    text-align: center;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-opening {
+    grid-area: 5 / 1 / auto / -1;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-sale-points {
+    justify-self: center;
+    width: var(--hero-points-width);
+    margin-inline: 0;
+    left: auto;
+    bottom: auto;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-note { grid-row: 6; }
+}
+@media (max-width: 700px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) {
+    --hero-copy-inset: 20px;
+    --hero-copy-start: clamp(20px, 5.4vh, 45px);
+    --hero-copy-gap: clamp(10px, 2.14vh, 18px);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-title { font-size: clamp(34px, 6.3vh, 42px); }
+}
+
+
+__SCOPE__:where(body[data-layout="desktop-expanded"] section) .hero-sale-points > div > .hero-benefit-caption {
+  grid-column: 1 / -1;
+}
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .hero-sale-points > div {
+    grid-template-columns: minmax(58px, .46fr) minmax(0, 1fr);
+    border-top: 0;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .hero-sale-points > div:not([data-hero-highlight]):has(> .hero-benefit-caption) {
+    grid-template-columns: minmax(58px, .56fr) minmax(0, .8fr) minmax(0, .94fr);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .hero-sale-points > div:not([data-hero-highlight]) > .hero-benefit-caption {
+    grid-column: 3;
+    margin: 0;
+    font-size: 12px;
+  }
+}

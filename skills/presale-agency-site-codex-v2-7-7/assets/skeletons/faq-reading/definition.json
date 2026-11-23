@@ -1,0 +1,55 @@
+{
+  "id": "faq-reading",
+  "name": "FAQ 읽기 집중형",
+  "category": "faq",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "faq.html",
+    "index.html"
+  ],
+  "sections": [
+    "s-faq"
+  ],
+  "templates": {
+    "premium/faq.html/s-faq": "template.html",
+    "premium/index.html/s-faq": "premium-index-s-faq.html",
+    "basic/index.html/s-faq": "basic-index-s-faq.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "FAQ 읽기 집중형",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "longest_description",
+      "min": 150,
+      "max": 100000,
+      "score": 6
+    }
+  ]
+}

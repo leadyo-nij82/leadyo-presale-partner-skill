@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-3fad346eaacacad0": {
+        "font-size": 20,
+        "color": "#222222"
+      },
+      "@role-5ef74d40b4f8c5a0": {
+        "font-size": 16,
+        "font-weight": "400",
+        "color": "#60686d"
+      }
+    },
+    "mobile-fixed": {
+      "@role-3fad346eaacacad0": {
+        "font-size": 20
+      },
+      "@role-5ef74d40b4f8c5a0": {
+        "font-weight": "500",
+        "font-size": 16,
+        "color": "#60686d"
+      }
+    }
+  },
+  "content": {}
+}

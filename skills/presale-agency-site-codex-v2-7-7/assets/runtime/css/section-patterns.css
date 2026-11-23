@@ -1,0 +1,58 @@
+/* Leadyo section patterns v1. Semantic flow, no artwork coordinates for copy.
+   Each named pattern can be reused independently with the shared brand tokens. */
+.ly-pattern{--pattern-ink:#20333a;--pattern-muted:#53666b;--pattern-space:24px;container-type:inline-size;position:relative;color:var(--pattern-ink);background:white;padding:64px var(--pattern-space);font-size:17px;line-height:1.65;overflow-wrap:break-word}
+.ly-pattern *{box-sizing:border-box}.ly-pattern h2,.ly-pattern h3,.ly-pattern h4,.ly-pattern p,.ly-pattern figure,.ly-pattern dl,.ly-pattern dd{margin:0}
+.ly-pattern img{display:block;width:100%;height:auto;border-radius:0}.ly-pattern a{color:inherit}
+.pattern-heading{text-align:center;margin:0 0 36px}.pattern-heading h2{font:800 clamp(34px,10cqw,46px)/1.17 'Pretendard Variable',sans-serif;letter-spacing:-.055em;color:var(--property-brand-color)}
+.pattern-heading p{font-size:17px;line-height:1.65;margin-top:18px;color:var(--pattern-muted);text-wrap:pretty;word-break:keep-all}
+.pattern-crop{position:relative;overflow:hidden;width:100%}.pattern-crop img{position:absolute;display:block;max-width:none}
+.pattern-image{display:block}.pattern-note{font-size:13px;line-height:1.65;color:var(--pattern-muted);margin-top:24px!important}
+.pattern-text-link{display:block;text-align:center;font-size:16px;text-decoration:underline;text-underline-offset:5px;margin-top:22px}
+/* Conditions: a financial highlight followed by an open checklist. */
+.conditions-keyfacts{background:var(--property-brand-color);color:white;padding-bottom:50px}
+.conditions-keyfacts .pattern-heading h2,.conditions-keyfacts .pattern-heading p{color:white}.conditions-keyfacts .pattern-heading p{opacity:.8;font-size:15px}
+.condition-spotlight{background:white;color:var(--property-brand-color);padding:28px 20px;text-align:center}
+.condition-spotlight .condition-item:first-child{padding-bottom:20px;border-bottom:1px solid #d8e2e2;margin-bottom:24px}
+.condition-item h3{font-size:23px;line-height:1.45;font-weight:750;letter-spacing:-.04em}
+.condition-spotlight strong{display:block;font-size:clamp(48px,15cqw,68px);line-height:1.25;letter-spacing:-.06em;color:var(--action-color);margin:8px 0 14px}
+.condition-spotlight p{font-size:18px;line-height:1.6}.condition-spotlight .condition-note{display:block;font-size:13px;line-height:1.6;margin-top:12px;color:#53666b}
+.condition-checklist{margin-top:30px}.condition-checklist .condition-item{position:relative;padding:22px 0 22px 30px;border-bottom:1px solid #ffffff38}.condition-checklist .condition-item:last-child{border-bottom:0;padding-bottom:0}
+.condition-checklist .condition-item:before{content:'✓';position:absolute;left:0;top:24px;font-size:19px;color:var(--property-accent-light)}.condition-checklist h3{font-size:21px}.condition-checklist p{font-size:15px;line-height:1.6;margin-top:8px;color:#ffffffcf}
+/* Interior: paired room photographs grouped by home type. */
+.interior-paired-gallery{padding-inline:0;background:#fafbfa}.interior-paired-gallery .pattern-heading{padding:0 24px}
+.interior-suite{margin-top:48px}.interior-suite h3{font-size:31px;font-weight:800;letter-spacing:-.045em;margin:0 24px 18px;color:var(--property-brand-color)}
+.interior-suite .room-0{width:100%}.interior-suite .room-1{width:76%;margin:20px 24px 0 auto}.interior-room figcaption{font-size:15px;font-weight:600;color:var(--pattern-muted);padding:10px 24px 0}.room-1 figcaption{padding-inline:0}
+.interior-suite+.interior-suite{border-top:1px solid #dce5e3;padding-top:36px}
+/* Premium: full-width main value and smaller photo stories. */
+.premium-photo-mosaic{background:var(--property-tint);padding-inline:20px}.premium-stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+.premium-story{background:white;min-width:0}.premium-photo{height:148px;overflow:hidden}.premium-copy{padding:18px 14px 22px}
+.premium-copy h3{font-size:22px;line-height:1.3;letter-spacing:-.05em;color:var(--property-brand-color);font-weight:800;word-break:keep-all}.premium-copy p{font-size:16px;line-height:1.65;margin-top:14px;letter-spacing:-.025em;word-break:normal}.premium-copy br{display:none}
+.premium-story.story-0,.premium-story.story-5{grid-column:1/-1}.story-0{background:var(--campaign-surface);color:white}.story-0 .premium-photo{height:230px}.story-0 .pattern-crop{transform:translateY(-14%)}
+.story-0 .premium-copy{padding:28px;text-align:center}.story-0 h3{color:white;font-size:27px}.story-0 p{font-size:18px}.premium-stat{display:block;font-size:64px;font-weight:800;letter-spacing:-.065em;line-height:1.2;margin:12px 0}.premium-stat span{font-size:24px;margin-left:5px;letter-spacing:-.03em}
+.story-5 .premium-copy{padding:24px 18px}.story-5 h3{font-size:24px}
+/* Location: map-first introduction then a connected four-part guide. */
+.location-map-focus{padding:60px 0 28px}.location-map-focus .pattern-heading{padding:0 24px}.location-map-focus .pattern-heading p{white-space:pre-line;font-size:18px;color:var(--property-brand-color)}
+.location-map{border-top:6px solid var(--property-brand-color);border-bottom:6px solid var(--property-brand-color)}.location-map-focus .pattern-note{text-align:center;margin-top:14px!important}
+.location-connected-facts{padding-top:24px;background:var(--property-tint)}.location-route{display:grid;grid-template-columns:52px 1fr;gap:22px;padding:25px 0;position:relative}
+.location-route:not(:last-child):before{content:'';position:absolute;left:25px;top:72px;bottom:-22px;width:1px;background:color-mix(in srgb,var(--property-brand-color) 24%,white)}
+.route-marker{position:relative;text-align:center;color:var(--action-color);font-size:13px;font-weight:700;background:var(--property-tint);align-self:start}.route-icon{position:static;display:block;width:36px;height:36px;margin:0 auto 8px}
+.location-route h3{font-size:25px;line-height:1.35;font-weight:800;letter-spacing:-.04em;color:var(--property-brand-color)}.location-route p{font-size:17px;line-height:1.7;margin-top:12px}.location-route p br{display:none}
+/* Community: two floor chapters with photographs, open amenities and a plan. */
+.community-floor-chapters{padding-inline:0;padding-bottom:0}.community-floor-chapters>.pattern-heading{padding:0 24px}
+.community-zone{padding:36px 24px 48px;background:#f4f7f7}.community-zone+.community-zone{background:var(--property-brand-color);color:white;padding-top:48px}
+.zone-heading{margin-bottom:28px}.zone-heading>span{font-size:38px;line-height:1.2;font-weight:800;letter-spacing:-.05em;color:var(--action-color)}.zone-heading h3{font-size:30px;letter-spacing:-.05em;font-weight:800;margin-top:6px}.zone-heading p{font-size:12px;letter-spacing:.01em;opacity:.65;margin-top:8px}
+.community-zone+.community-zone .zone-heading>span{color:var(--property-accent-light)}.zone-photos{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}.zone-photos>figure:first-child{grid-column:1/-1}.zone-photos img{aspect-ratio:1.45;object-fit:cover}.zone-photos>figure:first-child img{aspect-ratio:1.65}.zone-photos figcaption{font-size:14px;font-weight:650;margin-top:8px}
+.zone-amenities{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;margin-top:34px}.zone-amenities>div{border-top:2px solid color-mix(in srgb,var(--property-brand-color) 20%,white);padding-top:14px}.zone-amenities h4{font-size:19px;font-weight:750;letter-spacing:-.04em;line-height:1.4}.zone-amenities p{font-size:16px;line-height:1.65;margin-top:10px;opacity:.85}.zone-amenities p br{display:none}.community-zone+.community-zone .zone-amenities>div{border-color:#ffffff45}
+.community-zone .zone-map{margin-top:34px}.zone-map .pattern-image{background:white;padding:12px}.zone-map figcaption{font-size:13px;margin-top:10px;text-align:center;opacity:.8}
+/* Site plan: an exhibit board instead of a full-colour poster. */
+.siteplan-framed-board{background:white;padding-inline:16px}.siteplan-board{padding:12px;border:1px solid color-mix(in srgb,var(--property-brand-color) 35%,white);border-top:6px solid var(--property-brand-color)}
+/* Plans: a distinct title band, existing accessible native controls below. */
+.types-heading-band{background:var(--campaign-surface);padding:48px 24px}.types-heading-band .pattern-heading{margin:0}.types-heading-band h2,.types-heading-band p{color:white}.types-heading-band p{opacity:.85;font-size:16px}
+.types-select-viewer .type-controls{background:#f1f5f6;padding-block:26px}.types-select-viewer .plan-actions{border-top:1px solid #e2e8e9;padding-bottom:4px}
+/* Overview: readable labels and full values, no fixed-height artboard. */
+.summary-fact-sheet{background:#f3f6f7}.summary-facts>div{padding:24px 0;border-top:1px solid #d0d0d0}.summary-facts dt{font-size:15px;font-weight:750;color:var(--action-color);margin-bottom:10px}.summary-facts dd{font-size:19px;line-height:1.7;white-space:pre-line;letter-spacing:-.03em;word-break:keep-all}
+@media(max-width:374px){.ly-pattern{--pattern-space:20px}.premium-photo-mosaic{padding-inline:16px}.premium-copy{padding-inline:12px}.premium-copy h3{font-size:21px}.premium-photo{height:132px}.community-zone{padding-inline:20px}.zone-amenities{gap:24px 16px}.zone-amenities h4{font-size:18px}.location-route{gap:16px}}
+.story-5{display:block}.story-5 .premium-photo{height:190px;min-height:0}.story-5 .pattern-crop{height:auto;aspect-ratio:260/329!important;transform:translateY(-22%)}
+.story-0 .premium-copy p{font-size:17px;word-break:keep-all}
+.pattern-heading h2{font-size:clamp(40px,12cqw,48px)}
+.conditions-keyfacts .pattern-heading h2{font-size:50px}

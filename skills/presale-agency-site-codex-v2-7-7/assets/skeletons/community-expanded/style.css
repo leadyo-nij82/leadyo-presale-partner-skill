@@ -1,0 +1,47 @@
+__SCOPE__ .community-chapter + .community-chapter {
+  margin-top: 32px;
+}
+__SCOPE__ .community-chapter,
+__SCOPE__ > .community-zone > .zone-heading {
+  text-align: center;
+}
+__SCOPE__ .community-chapter-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--brand);
+  font-weight: 700;
+}
+__SCOPE__ .community-chapter .source-gallery-item figcaption {
+  margin: 0 0 16px;
+  text-align: center;
+}
+__SCOPE__ .community-chapter .source-gallery-link,
+__SCOPE__ .community-chapter .source-gallery-link img,
+__SCOPE__ > .community-zone > .zone-map {
+  margin-inline: auto;
+}
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapter,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapter + .community-chapter {
+    min-width: 0;
+    margin-top: 0;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapter .source-gallery,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .source-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-zone {
+    min-width: 0;
+    padding: 24px;
+    background: #f4f7f6;
+    color: var(--ink);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .zone-heading > span {
+    color: var(--brand);
+  }
+}

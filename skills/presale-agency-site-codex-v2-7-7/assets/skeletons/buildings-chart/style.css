@@ -1,0 +1,12 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) #building-panel { display:flex;flex-direction:column;gap:20px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .building-chart { width:100%;max-width:1100px;margin:0 auto }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .building-chart img { width:100%;max-height:none;height:auto }
+}
+
+__SCOPE__ #building-panel > .building-full {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}

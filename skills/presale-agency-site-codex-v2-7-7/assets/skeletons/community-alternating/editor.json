@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-5ad18cd3a26311f2": {
+        "color": "#222222"
+      }
+    },
+    "mobile-fixed": {
+      "@role-5ad18cd3a26311f2": {
+        "font-size": 20
+      }
+    }
+  },
+  "content": {}
+}

@@ -1,0 +1,63 @@
+{
+  "fixture": "second-property",
+  "layout": "desktop-expanded",
+  "product": "premium",
+  "section_skeletons": {
+    "interior": {
+      "id": "interior-carousel-loop",
+      "reason": "가상 샘플 검수",
+      "mode": "manual"
+    }
+  },
+  "section_galleries": {
+    "s-interior": {
+      "title": "가상 인테리어",
+      "description": "레이아웃 검수용 가상 자료",
+      "source": "synthetic",
+      "items": [
+        {
+          "asset": "sports22",
+          "kind": "image-cut",
+          "caption": "공간 1",
+          "title": "공간별 제목 1",
+          "description": "실제 공급 자료가 아닌 레이아웃 검수용 설명입니다.",
+          "stat": "공간 1",
+          "alt": "가상 배치 검수 이미지",
+          "purpose": "theme",
+          "selection_reason": "가상 회귀 테스트",
+          "required_notices": [
+            "실제 분양 자료가 아닌 검수용 이미지입니다."
+          ]
+        },
+        {
+          "asset": "edu22",
+          "kind": "image-cut",
+          "caption": "공간 2",
+          "title": "공간별 제목 2",
+          "description": "실제 공급 자료가 아닌 레이아웃 검수용 설명입니다.",
+          "stat": "공간 2",
+          "alt": "가상 배치 검수 이미지",
+          "purpose": "theme",
+          "selection_reason": "가상 회귀 테스트",
+          "required_notices": [
+            "실제 분양 자료가 아닌 검수용 이미지입니다."
+          ]
+        },
+        {
+          "asset": "aerial_evening",
+          "kind": "image-cut",
+          "caption": "공간 3",
+          "title": "공간별 제목 3",
+          "description": "실제 공급 자료가 아닌 레이아웃 검수용 설명입니다.",
+          "stat": "공간 3",
+          "alt": "가상 배치 검수 이미지",
+          "purpose": "theme",
+          "selection_reason": "가상 회귀 테스트",
+          "required_notices": [
+            "실제 분양 자료가 아닌 검수용 이미지입니다."
+          ]
+        }
+      ]
+    }
+  }
+}

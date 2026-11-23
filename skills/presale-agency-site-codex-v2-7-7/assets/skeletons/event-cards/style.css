@@ -1,0 +1,22 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards article { padding:24px;border:1px solid #dce2e6 }
+}
+
+@media (max-width: 1000px) {
+  __SCOPE__ .campaign-event__rewards {
+    gap: 16px;
+  }
+  __SCOPE__ .campaign-event__rewards article {
+    display: grid;
+    gap: 4px;
+    padding: 12px 12px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    text-align: left;
+  }
+  __SCOPE__ .campaign-event__reward-image {
+    margin: 0 0 8px;
+    border-radius: 4px;
+  }
+}

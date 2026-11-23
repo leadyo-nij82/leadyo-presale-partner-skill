@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-a81612576dee9987": {
+        "font-size": 16
+      },
+      "@role-c362dd63703f8c3f": {
+        "font-size": 16
+      }
+    },
+    "mobile-fixed": {
+      "@role-a81612576dee9987": {
+        "font-size": 16
+      },
+      "@role-c362dd63703f8c3f": {
+        "font-size": 16
+      }
+    }
+  },
+  "content": {}
+}

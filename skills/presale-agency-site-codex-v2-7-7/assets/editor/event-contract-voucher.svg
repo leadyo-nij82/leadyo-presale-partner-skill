@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <rect width="640" height="400" fill="#f2e9dc"/>
+  <rect x="120" y="84" width="400" height="232" rx="22" fill="#815e37"/>
+  <rect x="146" y="108" width="348" height="184" rx="12" fill="none" stroke="#fff" stroke-opacity=".5"/>
+  <path d="M300 174h40v27h-40z M295 164h50v10h-50z M320 164v37 M320 164c-15 0-18-15-8-13 6 1 8 13 8 13m0 0c15 0 18-15 8-13-6 1-8 13-8 13" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="320" y="241" fill="#fff" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">계약 혜택 상품권</text>
+  <text x="320" y="269" fill="#fff" fill-opacity=".84" font-family="sans-serif" font-size="14" text-anchor="middle">예시 이미지</text>
+</svg>

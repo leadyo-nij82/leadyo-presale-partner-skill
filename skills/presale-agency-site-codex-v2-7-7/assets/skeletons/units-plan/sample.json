@@ -1,0 +1,11 @@
+{
+  "fixture": "second-property",
+  "layout": "desktop-expanded",
+  "product": "premium",
+  "section_skeletons": {
+    "units": {
+      "id": "units-plan",
+      "reason": "유형 검수"
+    }
+  }
+}

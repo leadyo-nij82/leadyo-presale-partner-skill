@@ -1,0 +1,73 @@
+/* Code reconstruction. Design coordinates are based on the supplied 860px artwork. */
+body { user-select:text; -webkit-user-select:text; }
+html { scroll-behavior:smooth; }
+.hero-bg img { transform:none; }
+.pc-side { opacity:1; }
+.hd-menu.is-open { opacity:1; visibility:visible; pointer-events:auto; transform:none; }
+.hd:has(.hd-menu.is-open) .hd-dim { opacity:1; visibility:visible; pointer-events:auto; }
+.hd-menu-list a:focus-visible, button:focus-visible,a:focus-visible { outline:2px solid #d6aa55; outline-offset:3px; }
+.design-canvas { position:relative; container-type:inline-size; overflow:hidden; width:100%; }
+.draw-text { position:absolute; margin:0; text-align:center; line-height:1.35; z-index:2; }
+.serif { font-family:var(--font-stack-2); font-weight:400; }
+.display { font-family:var(--font-stack-3); font-weight:700; }
+.asset-window { position:absolute; overflow:hidden; margin:0; border-radius:0; }
+.asset-window img { display:block; position:absolute; }
+.event-panel { background:#fcf9f2; color:var(--brand); }
+.event-eyebrow { color:#988457; letter-spacing:.35em; font-family:var(--font-stack-4); }
+.event-heading { font-weight:700; letter-spacing:.02em; }
+.event-card { position:absolute; border:1px solid #d7c59b; border-radius:1.4cqw; background:#fcf9f1; box-shadow:0 .3cqw .8cqw #bcae8920; }
+.event-card-head { position:absolute; background:var(--brand); border-radius:1.4cqw 1.4cqw 0 0; }
+.gift-title { font-weight:700; white-space:nowrap; letter-spacing:-.04em; }
+.gift-rule { position:absolute; height:1px; background:#c5ac68; }
+.gift-rule:after { content:''; position:absolute; left:50%; top:-.4cqw; width:.9cqw; height:.9cqw; background:#c5ac68; transform:rotate(45deg); }
+.gift-pill { background:var(--brand); color:white; border-radius:10cqw; line-height:1.5; }
+.contract-panel { background:radial-gradient(ellipse at center,#141e3d,#0c132a); }
+.contract-box { position:absolute; background:white; display:flex; justify-content:center; align-items:center; text-align:center; font-size:6.35cqw; font-weight:400; line-height:1.28; letter-spacing:-.055em; }
+.contract-box strong { color:var(--brand); font-weight:800; }
+.contract-box small { display:block; font-size:4.25cqw; margin-top:1.4cqw; letter-spacing:-.035em; }
+.interior-panel { background:white; }
+.interior-panel>.serif { color:#222!important; }
+.interior-label { background:var(--brand); color:white; font-weight:750; line-height:1.72; border-radius:2.3cqw 2.3cqw 0 0; text-align:left; padding-left:3.5cqw; white-space:nowrap; }
+.premium-panel { background:#f1ffff; }
+.premium-card { position:absolute; border:1px solid #5e9799; border-radius:1.5cqw; background:white; }
+.premium-panel .asset-window { border-radius:1.4cqw 0 0 1.4cqw; }
+.premium-label { text-align:left; color:#26797d; }
+.premium-rule { position:absolute; height:1px; background:#6e9e9f; }
+.premium-title { text-align:left; font-weight:750; letter-spacing:-.045em; }
+.premium-desc { text-align:left; color:#555; line-height:1.45; letter-spacing:-.045em; }
+.location-details { background:linear-gradient(140deg,#fcfcfc,#e0e8eb); color:var(--brand); }
+.location-icon,.location-rule { position:absolute; }
+.location-rule { background:#222; }
+.siteplan-panel { background:var(--brand); }
+.lt-form input,.lt-form select,.lt-form button { font-family:inherit; }
+.lt-form__consent-row { display:flex; align-items:center; gap:12px; }
+.lt-form__consent { display:flex; align-items:center; gap:8px; font-size:13px; line-height:1.5; color:#6b7280; }
+.lt-form__consent input { margin:0; width:18px; height:18px; accent-color:var(--brand); flex:none; }
+.lt-form__consent span { white-space:nowrap; font-size:11px; }
+.lt-form__policy-link { padding:0; border:0; background:none; cursor:pointer; }
+.lt-btn { display:block; width:100%; height:47px; padding:14px 24px; border:0; background:var(--brand); color:white; font-size:16px; font-weight:600; border-radius:8px; cursor:pointer; }
+.lt-input:focus { outline:2px solid #141e3d55; outline-offset:2px; }
+.lt-form label { margin:0; }
+.lt-form select { padding-right:40px; }
+.form-result { margin:0; padding:12px; border:1px solid #c9dcdb; background:#f2f8f7; color:var(--brand); font-size:13px; }
+[hidden] { display:none!important; }
+dialog { border:0; padding:30px; max-width:440px; width:calc(100% - 32px); max-height:80vh; border-radius:12px; color:#222; box-shadow:0 20px 80px #0004; }
+dialog::backdrop { background:#0008; }
+dialog h2 { font-size:20px; padding-right:20px; }
+dialog p { font-size:14px; line-height:1.7; }
+.dialog-close { position:absolute; right:15px; top:10px; border:0; background:none; font-size:28px; cursor:pointer; }
+.dialog-confirm { display:block; width:100%; padding:12px; background:var(--brand); color:white; border:0; border-radius:6px; cursor:pointer; }
+/* Local preview remains usable without animation dependencies. */
+.tv-track { display:flex; }
+.tv-slide { flex:0 0 100%; min-width:0; }
+.tv-slide img { width:100%; }
+.tv-vp { touch-action:pan-y; }
+.tabs button[aria-selected=true] { color:var(--brand); font-weight:800; }
+@media(max-width:360px) { .reserve { padding-inline:14px; } .reserve .lt-form { padding-inline:14px; } .lt-form__consent-row { gap:5px; } .lt-form__consent { gap:5px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+/* Optical calibration against the original image typography. */
+.contract-box { font-size:6.8cqw; letter-spacing:-.035em; }
+.contract-box small { font-size:4.25cqw; letter-spacing:-.035em; }
+.contract-box:nth-last-child(3) { font-size:6.4cqw; }
+
+.lt-form__consent-row,.lt-form__consent { min-height:19.5px; }

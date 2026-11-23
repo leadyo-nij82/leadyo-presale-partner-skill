@@ -1,0 +1,54 @@
+{
+  "id": "page-hero-default",
+  "name": "제목 배너형",
+  "category": "page-hero",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "overview.html",
+    "location.html",
+    "premium.html",
+    "complex.html",
+    "units.html",
+    "community.html",
+    "faq.html",
+    "reserve.html"
+  ],
+  "sections": [
+    "s-page-hero"
+  ],
+  "templates": {
+    "basic/reserve.html/s-page-hero": "basic-reserve.html",
+    "premium/overview.html/s-page-hero": "premium-overview.html",
+    "premium/location.html/s-page-hero": "premium-location.html",
+    "premium/premium.html/s-page-hero": "premium-premium.html",
+    "premium/complex.html/s-page-hero": "premium-complex.html",
+    "premium/units.html/s-page-hero": "premium-units.html",
+    "premium/community.html/s-page-hero": "premium-community.html",
+    "premium/faq.html/s-page-hero": "premium-faq.html",
+    "premium/reserve.html/s-page-hero": "premium-reserve.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "상세 페이지 상단 제목과 영문 라벨 표시",
+    "mobile": "모바일 폭에 맞춰 상세 제목 표시"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": []
+}

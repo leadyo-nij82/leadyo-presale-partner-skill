@@ -1,0 +1,15 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:32px;row-gap:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > .pattern-heading { grid-column:1;align-self:start }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > figure { grid-column:2;width:100%;margin:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > .section-notices { grid-column:1/-1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > .pattern-heading > p {
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+}
+
+__SCOPE__:where(#s-location) > .pattern-note,
+__SCOPE__:where(#s-location) > .section-notices {
+  margin-top: 12px !important;
+}

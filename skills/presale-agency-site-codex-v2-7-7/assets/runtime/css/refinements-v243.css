@@ -1,0 +1,56 @@
+/* Common v2.4.3 patterns; no property-specific hero dimensions or wording. */
+#main #s-summary,
+#main #s-summary > .pattern-heading,
+#main #s-summary .summary-facts > div {
+  border-block-color: #d0d0d0;
+}
+/* Preserve the content position after removing the original 5px section border. */
+#main #s-summary {
+  padding-block-start: calc(var(--section-space-mobile) - 1px);
+}
+@media (min-width: 1001px) {
+  body[data-layout="desktop-expanded"] #main #s-summary {
+    padding-block-start: calc(var(--section-space-desktop) - 1px);
+  }
+}
+#main #s-summary .summary-aerial{margin:0 0 28px}
+#main #s-summary .summary-aerial a{display:block}
+#main #s-summary .summary-aerial img{display:block;width:100%;border-radius:0}
+#main #s-summary .summary-aerial img[data-media-fit="cover"]{height:auto;aspect-ratio:16/10;object-fit:cover}
+#main #s-summary .summary-aerial img[data-media-fit="full"]{height:auto;aspect-ratio:auto;object-fit:contain}
+#main #s-summary .summary-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.desktop-expanded #s-summary>.pattern-heading{text-align:left}
+#main .building-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23243c4b' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px 14px;padding-right:46px}
+#main .building-select option{color:#222}
+@media(forced-colors:active){#main .building-select{appearance:auto;-webkit-appearance:auto;background-image:none}}
+@media(min-width:1001px){
+ .desktop-expanded #main #s-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+ .desktop-expanded #s-summary>.pattern-heading{grid-column:1/-1}
+ .desktop-expanded #s-summary>.summary-aerial,.desktop-expanded #s-summary>.overview-aerial{grid-column:1}
+ .desktop-expanded #s-summary>.summary-facts{grid-column:2}
+}
+.desktop-expanded .hd{background:white;color:var(--property-brand-color);gap:24px}
+.desktop-expanded .hd-logo{order:0;max-width:200px}
+.desktop-expanded .header-brand-name{display:block;font-size:23px;font-weight:700;line-height:1.25;color:var(--property-brand-color);word-break:keep-all}
+.desktop-expanded .desktop-nav{order:1;flex-wrap:nowrap;gap:29px;min-width:0}
+.desktop-expanded .desktop-nav a{position:relative;display:flex;align-items:center;height:50px;padding:0;white-space:nowrap;font-size:16px;color:var(--ink)}
+.desktop-expanded .desktop-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--property-brand-color);transform:scaleX(0);transition:transform .24s ease}
+.desktop-expanded .desktop-nav a:hover::after,.desktop-expanded .desktop-nav a:focus-visible::after,.desktop-expanded .desktop-nav a[aria-current="page"]::after{transform:scaleX(1)}
+.desktop-expanded .desktop-nav a[aria-current="page"]{color:var(--property-brand-color)}
+.desktop-expanded .header-actions{order:2;display:flex;align-items:center;gap:20px;margin-left:auto;flex-shrink:0}
+.desktop-expanded .header-contact{display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:rgb(34,34,34);text-align:right;white-space:nowrap}
+.desktop-expanded .header-contact span{font-size:11px;line-height:1.2}
+.desktop-expanded .header-contact strong{font-size:24px;line-height:1;font-weight:700}
+.desktop-expanded .header-reserve{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;background:var(--property-brand-color);color:var(--on-brand);white-space:nowrap;font-size:14px}
+.desktop-expanded .header-reserve svg{width:22px;height:22px}
+@media(min-width:1001px) and (max-width:1199px){
+ .desktop-expanded .hd{gap:16px;padding-inline:24px}
+ .desktop-expanded .hd-logo{max-width:155px}
+ .desktop-expanded .header-brand-name{font-size:20px}
+ .desktop-expanded .desktop-nav{gap:19px}
+ .desktop-expanded .desktop-nav a{font-size:14px}
+ .desktop-expanded .header-contact strong{font-size:20px}
+ .desktop-expanded .header-actions{gap:16px}
+ .desktop-expanded .header-reserve{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.desktop-expanded .desktop-nav a::after{transition:none}}

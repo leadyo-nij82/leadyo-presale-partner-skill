@@ -1,0 +1,1 @@
+@media(min-width:1001px){__SCOPE__:where(body[data-layout="desktop-expanded"] section):not([data-gallery-count="1"]):not([data-gallery-count="2"]) .source-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}

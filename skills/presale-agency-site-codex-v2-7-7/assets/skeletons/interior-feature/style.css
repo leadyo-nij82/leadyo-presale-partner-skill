@@ -1,0 +1,11 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section):not([data-gallery-count="1"]) .source-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section)[data-gallery-count="1"] .source-gallery {
+    max-width: none;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery-item:first-child {
+    grid-column: 1 / -1;
+  }
+}

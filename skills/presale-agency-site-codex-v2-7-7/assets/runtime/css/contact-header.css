@@ -1,0 +1,17 @@
+/* Opaque sticky surface, including safe-area and fractional-pixel edges. */
+.bar{background:linear-gradient(to right,var(--property-brand-color) 0 50%,var(--action-color) 50% 100%);opacity:1;transform:none;transition:none;isolation:isolate;border:0;border-radius:0}
+.bar::before{inset:0 -1px -1px;background:inherit;opacity:1}
+.bar>a{opacity:1;border:0;border-radius:0}
+
+/* Shared calendar shape scaled for the compact header. */
+.hd-btn svg.calendar-mark{display:block;width:27px;height:28px;fill:none;stroke:currentColor;flex:none}
+
+/* Both header actions share icon boxes and label spacing. */
+.hd .hd-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.hd .hd-btn>svg{display:block;width:27px;height:28px;fill:none;stroke:currentColor;flex:none;margin:0}
+.hd .hd-btn>span:last-child{display:block;margin:0;line-height:16px}
+
+/* Desktop uses the side consultation panel; compact screens retain the bottom bar. */
+@media(min-width:1180px){:root{--bar-h:0px}.bar{display:none}}
+
+@media(min-width:1180px){.pc-left .pc-call{padding-top:24px}}

@@ -1,0 +1,79 @@
+__SCOPE__ .campaign-event__rewards article {
+  background: transparent;
+}
+
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__facts { display:grid;grid-template-columns:1fr;gap:16px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__facts > div {
+    border-bottom-color: #e5e5e5;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid #e5e5e5;
+    text-align: left;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards:has(.campaign-event__reward-image) article {
+    grid-template-columns: 136px minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards:has(.campaign-event__reward-image) h3 {
+    grid-column: 2;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__reward-image {
+    margin: 0;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards h3,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards p {
+    margin: 0;
+    font-size: 16px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards h3 {
+    font-weight: 400;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .campaign-event__rewards article > span {
+    font-size: 16px;
+    text-align: right;
+  }
+}
+
+@media (max-width: 1000px) {
+  __SCOPE__ .campaign-event__rewards {
+    gap: 14px;
+    padding-block: 12px;
+  }
+  __SCOPE__ .campaign-event__rewards article {
+    display: grid;
+    gap: 3px 12px;
+    align-content: start;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  __SCOPE__ .campaign-event__rewards h3 {
+    font-weight: 400;
+  }
+  __SCOPE__ .campaign-event__rewards p {
+    font-size: 18px;
+  }
+  __SCOPE__ .campaign-event__rewards article > span {
+    font-size: 12px;
+  }
+  __SCOPE__ .campaign-event__rewards article:has(.campaign-event__reward-image) {
+    grid-template-columns: minmax(72px, 31%) minmax(0, 1fr);
+  }
+  __SCOPE__ .campaign-event__reward-image {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+    align-self: start;
+    margin: 0;
+    border-radius: 4px;
+  }
+  __SCOPE__ article:has(.campaign-event__reward-image) > h3,
+  __SCOPE__ article:has(.campaign-event__reward-image) > p,
+  __SCOPE__ article:has(.campaign-event__reward-image) > span {
+    grid-column: 2;
+  }
+}

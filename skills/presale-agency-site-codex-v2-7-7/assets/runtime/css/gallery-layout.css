@@ -1,0 +1,8 @@
+/* Single owner of source-gallery columns. Item count always wins over section defaults. */
+body[data-layout] #main section[data-skeleton] .source-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--section-gap)}
+@media(min-width:1001px){
+ body[data-layout=desktop-expanded] #main section[data-skeleton] .source-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-layout=desktop-expanded] #main section[data-skeleton^="premium-"] .source-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-layout=desktop-expanded] #main section[data-skeleton][data-gallery-count="1"] .source-gallery{grid-template-columns:minmax(0,1fr);max-width:1000px;margin-inline:auto}
+}
+body[data-layout] #main section[data-skeleton] .community-panel .source-gallery:has(>.source-gallery-item:only-child){grid-template-columns:minmax(0,1fr)}

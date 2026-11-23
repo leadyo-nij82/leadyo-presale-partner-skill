@@ -1,0 +1,11 @@
+{
+  "fixture": "second-property",
+  "layout": "desktop-expanded",
+  "product": "premium",
+  "section_skeletons": {
+    "premium": {
+      "id": "premium-grid",
+      "reason": "유형 검수"
+    }
+  }
+}

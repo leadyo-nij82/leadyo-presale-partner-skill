@@ -1,0 +1,11 @@
+/* Initial state is established before body rendering, on Premium pages only. */
+@media(min-width:1180px) and (prefers-reduced-motion:no-preference){
+.premium-side-pending .pc-left>.pc-sub,
+.premium-side-pending .pc-left>.pc-title,
+.premium-side-pending .pc-left>.pc-meta,
+.premium-side-pending .pc-left .pc-nav>a,
+.premium-side-pending .pc-left>.pc-call{opacity:0;transform:translateX(-36px)}
+.premium-side-pending .kakao-contact>.kakao-contact__hint,
+.premium-side-pending .kakao-contact>a,
+.premium-side-pending .kakao-contact>button{opacity:0;transform:translateX(36px)}
+}

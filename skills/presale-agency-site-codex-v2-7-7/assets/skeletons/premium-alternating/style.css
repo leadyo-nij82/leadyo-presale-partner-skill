@@ -1,0 +1,20 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .premium-stories { display:grid;grid-template-columns:1fr;gap:32px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .premium-story { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .premium-story:nth-child(even) .premium-photo { grid-column:2;grid-row:1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .premium-story:nth-child(even) .premium-copy { grid-column:1;grid-row:1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery { grid-template-columns:1fr }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery-item { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery-item:nth-child(even) .source-gallery-link { grid-column:2;grid-row:1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery-item:nth-child(even) figcaption { grid-column:1;grid-row:1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .source-gallery-original { grid-column:1/-1 }
+}
+
+__SCOPE__:where(#s-premium) .source-gallery-item:first-child .source-gallery-link:has(> img[data-media-role="photo"]) {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+__SCOPE__:where(#s-premium) .source-gallery-item:first-child .source-gallery-link > img[data-media-role="photo"] {
+  height: 100%;
+  object-fit: contain;
+}

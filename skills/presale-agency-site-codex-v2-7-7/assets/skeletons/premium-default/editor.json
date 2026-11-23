@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-3fad346eaacacad0": {
+        "font-size": 20
+      },
+      "@role-5ef74d40b4f8c5a0": {
+        "font-size": 16
+      }
+    },
+    "mobile-fixed": {
+      "@role-3fad346eaacacad0": {
+        "font-size": 20
+      },
+      "@role-5ef74d40b4f8c5a0": {
+        "font-size": 16,
+        "font-weight": "500",
+        "color": "#60686d"
+      }
+    }
+  },
+  "content": {
+    "sample:text:P:※ 이미지컷※ 가상 자료 1: 예정 시설 · 실제와 다를 수 있습니다.※ CG · 실제와 다를 수 있습니다.※ 가상 자료 2: 예정 시설 · 실제와 다를 수 있습니다.※ 조감도 · 실제와 다를 수 있습니다.※ 가상 자료 3: 예정 시설 · 실제와 다를 수 있습니다.:0": {
+      "text": "※ 본 섹션의 이미지컷, CG 및 조감도는 이해를 돕기 위한 예시로, 실제 모습과 다를 수 있습니다.\n※ 이미지에 표현된 시설은 계획 단계로, 실제 조성 여부와 세부 내용은 달라질 수 있습니다."
+    }
+  }
+}

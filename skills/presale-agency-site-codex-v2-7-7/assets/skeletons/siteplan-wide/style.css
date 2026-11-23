@@ -1,0 +1,5 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { display:block }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .siteplan-board { max-width:none;width:100%;margin:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .siteplan-board img { width:100%;height:auto;max-height:none;object-fit:contain }
+}

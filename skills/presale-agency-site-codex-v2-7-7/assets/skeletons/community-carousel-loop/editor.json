@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {},
+    "mobile-fixed": {
+      "@role-b8072cc336a0a949": {
+        "font-size": 20
+      }
+    }
+  },
+  "content": {}
+}

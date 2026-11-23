@@ -1,0 +1,42 @@
+__SCOPE__ > .community-intro {
+  display: block;
+  text-align: center;
+  margin-bottom: 24px;
+}
+__SCOPE__ > .community-intro h2 {
+  line-height: 1.2;
+}
+__SCOPE__ > .community-intro p,
+__SCOPE__ > .community-intro-extra {
+  max-width: 720px;
+  margin: 16px auto 0;
+  text-align: center;
+}
+__SCOPE__ > .community-intro + .source-gallery {
+  max-width: 960px;
+  margin-inline: auto;
+}
+__SCOPE__ > .community-intro + .source-gallery figcaption {
+  margin-top: 10px;
+  text-align: center;
+}
+__SCOPE__ > .community-intro + .source-gallery .source-gallery-caption {
+  font-size: 14px;
+  font-weight: 400;
+  color: #566469;
+}
+
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .source-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section):has(> .community-intro) {
+    padding-bottom: 56px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .community-intro {
+    margin-bottom: 32px;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .community-intro h2 {
+    font-size: 44px;
+  }
+}

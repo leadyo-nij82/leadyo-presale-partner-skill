@@ -1,0 +1,42 @@
+{
+  "id": "overview-default",
+  "name": "사업개요 기본형",
+  "category": "overview",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html",
+    "overview.html"
+  ],
+  "sections": [
+    "s-summary"
+  ],
+  "templates": {
+    "premium/index.html/s-summary": "template.html",
+    "premium/overview.html/s-summary": "premium-overview-s-summary.html",
+    "basic/index.html/s-summary": "basic-index-s-summary.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "기존 승인 배치 유지",
+    "mobile": "기존 세로 배치와 조작 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": []
+}

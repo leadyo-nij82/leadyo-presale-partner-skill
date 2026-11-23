@@ -1,0 +1,59 @@
+{
+  "id": "units-plan",
+  "name": "평면도 집중형",
+  "category": "units",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html",
+    "units.html",
+    "overview.html"
+  ],
+  "sections": [
+    "s-types",
+    "s-type-list"
+  ],
+  "templates": {
+    "premium/index.html/s-types": "template.html",
+    "premium/units.html/s-types": "premium-units-s-types.html",
+    "premium/overview.html/s-types": "premium-overview-s-types.html",
+    "premium/overview.html/s-type-list": "premium-overview-s-type-list.html",
+    "basic/index.html/s-types": "basic-index-s-types.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "평면도 집중형",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "count",
+      "min": 1,
+      "max": 2,
+      "score": 4
+    }
+  ]
+}

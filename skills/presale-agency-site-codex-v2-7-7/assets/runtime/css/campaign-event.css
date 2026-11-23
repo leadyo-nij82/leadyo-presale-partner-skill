@@ -1,0 +1,127 @@
+/* Optional fixed campaign pattern; shares the approved central layout and heading. */
+.campaign-event{padding:56px 24px;background:#f5f5f5;color:#20333a;overflow-wrap:anywhere}
+#main #s-campaign-event {
+  padding-block-start: var(--section-space-mobile, 48px);
+}
+#main #s-campaign-event > .pattern-heading {
+  padding: 0;
+  margin: 0 0 24px;
+  text-align: center;
+}
+#main #s-campaign-event > .pattern-heading h2 {
+  margin: 0;
+  text-align: center;
+}
+.campaign-event .pattern-heading h2{font-size:36px;line-height:1.25;color:var(--property-brand-color);word-break:keep-all}
+#main #s-campaign-event .event-eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--brand-text, var(--property-brand-color));
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .14em;
+}
+#main #s-campaign-event > .pattern-heading p {
+  margin: 18px auto 0;
+  color: #60686d;
+  text-align: center;
+}
+@media (min-width: 1001px) {
+  body[data-layout="desktop-expanded"] #main #s-campaign-event {
+    padding-block-start: var(--section-space-desktop, 72px);
+    width: 100%;
+    padding-inline: max(56px, calc((100% - var(--content-width)) / 2));
+  }
+  body[data-layout="desktop-expanded"] #main #s-campaign-event > .pattern-heading {
+    margin-bottom: 40px;
+  }
+  body[data-layout="desktop-expanded"] #main #s-campaign-event > .pattern-heading p {
+    max-width: 720px;
+    margin-top: 16px;
+  }
+}
+
+.campaign-event__facts{margin:0}
+.campaign-event__facts>div{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:12px;padding:16px 0;border-bottom:1px solid #d4dfe7}
+.campaign-event__facts dt,.campaign-event__facts dd{margin:0;line-height:1.65rem}
+.campaign-event__facts dt{font-size:15px;font-weight:700;color:var(--action-color)}
+.campaign-event__facts dd{font-size:16px}
+.campaign-event__eligibility{padding-left:20px;margin:20px 0 28px;font-size:15px;line-height:1.7}
+.campaign-event__eligibility > [data-eligibility-notice] {
+  list-style: none;
+}
+.campaign-event__eligibility:not(:has(> li:not([data-eligibility-notice]))) {
+  padding-inline-start: 0;
+}
+.campaign-event__rewards{display:grid;gap:16px}
+.campaign-event__rewards article{padding:24px 20px;background:#fff;border-top:2px solid var(--action-color);text-align:center}
+.campaign-event__rewards h3{font-size:18px;margin:0 0 12px;color:var(--property-brand-color)}
+.campaign-event__rewards p{font-size:24px;font-weight:700;line-height:1.4;margin:0 0 10px;color:var(--property-brand-color);word-break:keep-all}
+.campaign-event__rewards span{font-size:15px}
+.campaign-event__limits{margin-top:24px;font-size:12px;line-height:1.8;color:#536772;text-align:left}
+.campaign-event__limits p{margin:0}
+
+.campaign-event__reward-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #f6f6f6;
+  margin: 0 0 16px;
+}
+
+@media (max-width: 1000px) {
+  .campaign-event:not([data-skeleton="event-default"]) {
+    padding: 48px 24px;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .pattern-heading h2 {
+    font-size: 30px;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__facts > div {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom-color: #e5e5e5;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__facts dt,
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__facts dd {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__eligibility {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__eligibility li + li {
+    margin-top: 4px;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__rewards h3,
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__rewards p,
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__rewards span {
+    display: block;
+    margin: 0;
+    line-height: 1.45;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__rewards h3 {
+    font-size: 14px;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__rewards p {
+    font-size: 19px;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__rewards span {
+    font-size: 13px;
+  }
+  .campaign-event:not([data-skeleton="event-default"]) .campaign-event__limits {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}

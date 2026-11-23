@@ -1,0 +1,31 @@
+.basic-highlights{padding-inline:24px}.basic-highlights figure{margin:0}.basic-highlights img{display:block;width:100%;height:auto;border-radius:0}.basic-benefits{margin-top:24px}.basic-benefits article{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid #d2dce6}.basic-benefits article>span{font-size:17px;color:var(--action-color);font-weight:700;padding-top:4px}.basic-benefits h3{font-size:23px;line-height:1.4;margin:0 0 8px;letter-spacing:-.04em}.basic-benefits p{font-size:16px;line-height:1.7;margin:0;color:#536976}.basic-highlights .pattern-note{padding-inline:0;margin-top:22px}.unit-type-viewer .pattern-heading{margin-bottom:30px}.unit-type-viewer{padding-bottom:40px}.unit-type-viewer .unit-key{margin-top:28px}.summary-fact-sheet .summary-facts>div{padding-block:20px}
+
+/* Keep the text opaque while gently revealing the hero image. */
+.hero .leadyo-hero-points>div{background:rgba(255,255,255,.88)}
+
+/* Opaque sticky surface, including safe-area and fractional-pixel edges. */
+.bar{background:linear-gradient(to right,var(--property-brand-color) 0 50%,var(--action-color) 50% 100%);opacity:1;transform:none;transition:none;isolation:isolate;border:0;border-radius:0}
+.bar::before{inset:0 -1px -1px;background:inherit;opacity:1}
+.bar>a{opacity:1;border:0;border-radius:0}
+
+/* Shared calendar shape scaled for the compact header. */
+.hd-btn svg.calendar-mark{display:block;width:27px;height:28px;fill:none;stroke:currentColor;flex:none}
+
+/* Both header actions share icon boxes and label spacing. */
+.hd .hd-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.hd .hd-btn>svg{display:block;width:27px;height:28px;fill:none;stroke:currentColor;flex:none;margin:0}
+.hd .hd-btn>span:last-child{display:block;margin:0;line-height:16px}
+
+/* Desktop uses the side consultation panel; compact screens retain the bottom bar. */
+@media(min-width:1180px){:root{--bar-h:0px}.bar{display:none}}
+
+/* Confirmed sales terms within the existing three-column hero. */
+.hero-sale-points strong,.hero-sale-points>div:first-child strong{font-size:4.5cqw}
+.hero-sale-points>div:nth-child(2) strong{color:var(--action-color);font-size:5.5cqw}
+.basic-sale-benefits article{position:relative;padding:26px 0 26px 34px;border-bottom:1px solid #d2dce6}
+.basic-sale-benefits article>span{position:absolute;left:0;top:30px;font-size:16px;font-weight:700;color:var(--action-color)}
+.basic-sale-benefits h3{margin:0 0 10px;font-size:25px;line-height:1.4;letter-spacing:-.04em;color:var(--property-brand-color)}
+.basic-sale-benefits h3 strong{color:var(--action-color)}
+.basic-sale-benefits p{margin:0;color:#536976;font-size:16px;line-height:1.75}
+.basic-highlights .sale-note{margin-bottom:0}
+

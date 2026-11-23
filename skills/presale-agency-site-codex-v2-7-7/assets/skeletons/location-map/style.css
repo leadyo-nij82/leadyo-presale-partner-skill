@@ -1,0 +1,20 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) { display:block }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) .location-map { width:100%;margin:24px auto }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) .location-routes { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px }
+}
+
+__SCOPE__ .location-map [data-location-crop] {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--map-crop-ratio);
+}
+__SCOPE__ .location-map [data-location-crop] > img {
+  position: absolute;
+  left: var(--map-crop-left);
+  top: var(--map-crop-top);
+  width: var(--map-crop-image-width);
+  height: auto;
+  max-width: none;
+}

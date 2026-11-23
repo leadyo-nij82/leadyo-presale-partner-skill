@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {},
+    "mobile-fixed": {}
+  },
+  "content": {
+    "sample:text:P:가상 현장 테스트 정보잔금은 입주지정일 납부:0": {
+      "text": "잔금은 입주지정일 납부"
+    },
+    "sample:text:SPAN:가상 현장 테스트 정보:0": {
+      "text": "분양가"
+    },
+    "sample:text:SPAN:가상 현장 테스트 정보:1": {
+      "text": "계약금"
+    },
+    "sample:text:SPAN:가상 현장 테스트 정보:2": {
+      "text": "중도금"
+    },
+    "sample:text:H3:중도금 이자후불제:0": {
+      "text": ""
+    },
+    "sample:text:H3:가상 현장 테스트 정보1천만원:0": {
+      "text": ""
+    },
+    "sample:text:H3:분양가 상한제 적용:0": {
+      "text": "상한제"
+    },
+    "sample:text:P:계약 시 1천만원 납부총 계약금 10% 중 나머지는 계약 후 30일 이내 납부:0": {
+      "text": "총 계약금 10% 중 나머지는 계약 후 30일 이내 납부"
+    },
+    "sample:text:STRONG:이자후불제:0": {
+      "text": "이자후불제"
+    }
+  }
+}

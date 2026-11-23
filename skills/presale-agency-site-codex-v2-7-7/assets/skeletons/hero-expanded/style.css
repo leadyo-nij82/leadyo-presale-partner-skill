@@ -1,0 +1,61 @@
+__SCOPE__ {
+  --hero-opening-size: clamp(78px, 23vw, 112px);
+  --hero-opening-inset: 18px;
+  --hero-opening-bottom: 46px;
+}
+__SCOPE__ .hero-opening {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: var(--hero-opening-inset);
+  bottom: var(--hero-opening-bottom);
+  width: var(--hero-opening-size);
+  aspect-ratio: 1;
+  color: #fff;
+}
+__SCOPE__ .hero-opening-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  font: 700 14px 'Pretendard Variable', sans-serif;
+  letter-spacing: 1.6px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 38%));
+  animation: hero-opening-spin 24s linear infinite;
+}
+__SCOPE__ .hero-opening-title {
+  font-size: calc(var(--hero-opening-size) * .14);
+  line-height: 1;
+  font-weight: 800;
+  text-align: center;
+}
+__SCOPE__ .hero-opening-title,
+__SCOPE__ .hero-title,
+__SCOPE__ .hero-sub,
+__SCOPE__ .hero-note {
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 38%);
+}
+@media (max-width: 1000px) {
+  __SCOPE__ .hero-opening { display: none; }
+}
+@media (min-width: 1001px) {
+  __SCOPE__ .hero-sale-points {
+    left: var(--hero-opening-inset);
+    right: auto;
+    top: auto;
+    bottom: var(--hero-opening-bottom);
+    width: min(428px, calc(100% - 2 * var(--hero-opening-inset) - var(--hero-opening-size) - 10px));
+    max-width: none;
+    transform: none;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) {
+    --hero-opening-size: 168px;
+    --hero-opening-inset: max(56px, calc((100% - var(--content-width)) / 2));
+    --hero-opening-bottom: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  __SCOPE__ .hero-opening-ring { animation: none; }
+}

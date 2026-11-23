@@ -1,0 +1,48 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits article { padding:24px;--benefit-card-line:#dcdcdc;border:1px solid var(--benefit-card-line);border-radius:8px;aspect-ratio:auto;min-width:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits article > span { position:static;inset:auto;display:block;margin:0 0 12px;transform:none }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits article > h3 { margin:0 0 16px;line-height:1.4 }
+}
+
+@media (max-width: 1000px) {
+  __SCOPE__ .sales-benefits article {
+    --benefit-card-line: #dcdcdc;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 20px 16px;
+  }
+}
+__SCOPE__ .benefit-card-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 12px;
+  color: var(--brand-text, var(--property-brand-color));
+}
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .benefit-card-icon { margin-inline: 0; }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits[data-benefit-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] > article { padding: clamp(14px, 1.7vw, 24px); }
+  @supports (grid-template-rows: subgrid) {
+    __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] > article {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      align-items: start;
+    }
+    __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] .benefit-card-icon { grid-row: 1; }
+    __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] > article > span { grid-row: 2; }
+    __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] > article > h3 { grid-row: 3; }
+    __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] .benefit-description { grid-row: 4; }
+  }
+  @supports not (grid-template-rows: subgrid) {
+    __SCOPE__:where(body[data-layout="desktop-expanded"] section) [data-benefit-columns="4"] > article > h3 { min-block-size: 2.8em; }
+  }
+}
+@media (max-width: 1000px) {
+  __SCOPE__ .sales-benefits[data-benefit-columns="4"] { grid-template-columns: minmax(0, 1fr); }
+}

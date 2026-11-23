@@ -1,0 +1,5 @@
+{% for event in events %}<section class="campaign-event" data-skeleton="{{ skeleton_id }}" id="s-campaign-event"><header class="pattern-heading">
+  <span class="event-eyebrow" lang="en">EVENT</span>
+  <h2>{{ event.title }}</h2>
+  <p>{{ event.description }}</p>
+</header><dl class="campaign-event__facts"><div><dt>기간</dt><dd>{{ event.start_label }} ~ {{ event.end_label }}</dd></div><div><dt>대상</dt><dd>{{ event.audience }}</dd></div></dl><ul class="campaign-event__eligibility">{% for value in event.eligibility %}<li{% if value.startswith('※') %} data-eligibility-notice{% endif %}>{{ value }}</li>{% endfor %}</ul><div class="campaign-event__rewards">{% for reward in event.rewards %}<article><h3>{{ reward.trigger }}</h3><p>{{ reward.item }}</p><span>{{ reward.allocation }} {{ reward.quantity }}명</span></article>{% endfor %}</div><div class="campaign-event__limits">{% for value in event.limits %}<p>※ {{ value }}</p>{% endfor %}</div></section>{% endfor %}

@@ -1,0 +1,21 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .pattern-heading { grid-column:1/-1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .summary-facts { display:grid;grid-template-columns:1fr;gap:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .summary-aerial { align-self:center;width:100%;margin:0 }
+}
+
+__SCOPE__ .summary-facts {
+  border-block: 2px solid #d0d0d0;
+}
+__SCOPE__ .summary-facts > div {
+  border-block: 0;
+}
+__SCOPE__ .summary-facts > div + div {
+  border-top: 1px solid #d0d0d0;
+}
+
+__SCOPE__ .summary-facts dt,
+__SCOPE__ .summary-facts dd {
+  font-size: 19px;
+}

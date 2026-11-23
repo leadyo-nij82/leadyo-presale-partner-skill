@@ -1,0 +1,4 @@
+/* Visual editor overrides. Sample copy/images live in editor.json. */
+@layer skeleton-editor {
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-b8072cc336a0a949"]{font-size:20px !important}
+}

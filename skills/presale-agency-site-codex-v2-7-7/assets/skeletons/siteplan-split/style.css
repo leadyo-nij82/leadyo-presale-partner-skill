@@ -1,0 +1,5 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:32px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .siteplan-board { grid-column:2;grid-row:1;width:100%;margin:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .section-notices { grid-column:1/-1 }
+}

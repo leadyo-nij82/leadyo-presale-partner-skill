@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-03698c3adcd0f066": {
+        "padding-top": 8,
+        "margin-top": 0
+      },
+      "@role-2f1371ad84c15609": {
+        "font-size": 32
+      }
+    },
+    "mobile-fixed": {
+      "@role-17dc722aac273b8e": {
+        "font-size": 44
+      },
+      "@role-445d7a8df716e3ea": {
+        "font-size": 18
+      },
+      "@role-1523d4610fb26a72": {
+        "font-size": 22
+      },
+      "@role-632b7ea1becccbf6": {
+        "font-size": 22
+      },
+      "@role-2f1371ad84c15609": {
+        "font-size": 22
+      }
+    }
+  },
+  "content": {
+    "sample:text:STRONG:1천만원정액제:0": {
+      "text": "1천만원"
+    },
+    "sample:text:STRONG:이자후불제납부 조건:0": {
+      "text": "후불제"
+    },
+    "sample:text:STRONG:상한제적용:0": {
+      "text": "상한제"
+    },
+    "sample:text:SPAN:계약안내:0": {
+      "text": "계약금"
+    },
+    "sample:text:SPAN:납부안내:0": {
+      "text": "중도금 이자"
+    },
+    "sample:text:STRONG:조건확인정액제:0": {
+      "text": "1천만원"
+    }
+  }
+}

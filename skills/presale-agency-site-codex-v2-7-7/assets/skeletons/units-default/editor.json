@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {
+      "@role-dd73b18033689dba": {
+        "font-size": 20,
+        "color": "#222222"
+      },
+      "@role-db60ca2303313da3": {
+        "font-size": 16
+      },
+      "@role-f2b78966d7a7de74": {
+        "font-size": 16,
+        "font-weight": "700"
+      },
+      "@role-2131faffbb08c203": {
+        "font-size": 16
+      },
+      "@role-f3b9fecc71b0a7a9": {
+        "font-size": 16
+      }
+    },
+    "mobile-fixed": {
+      "@role-db60ca2303313da3": {
+        "font-size": 16
+      },
+      "@role-f2b78966d7a7de74": {
+        "font-size": 16
+      },
+      "@role-2131faffbb08c203": {
+        "font-size": 16,
+        "font-weight": "400"
+      },
+      "@role-f3b9fecc71b0a7a9": {
+        "font-size": 16
+      }
+    }
+  },
+  "content": {
+    "sample:text:P:가상 현장 테스트 정보※ 타입을 선택해 비교해 보세요.:0": {
+      "text": "타입을 선택해 비교해 보세요."
+    }
+  }
+}

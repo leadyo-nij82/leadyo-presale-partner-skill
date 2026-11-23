@@ -1,0 +1,11 @@
+{
+  "fixture": "second-property",
+  "layout": "desktop-expanded",
+  "product": "premium",
+  "section_skeletons": {
+    "buildings": {
+      "id": "buildings-chart",
+      "reason": "유형 검수"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+/* PC navigation replaces the compact menu control, including isolated previews. */
+@media (min-width:1001px){
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-menu-btn{display:none !important}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-menu{display:none !important}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-dim{display:none !important}
+}
+/* Bright-background official logos must not inherit the old white-logo filter. */
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-logo img{filter:none}
+
+@media (min-width:1001px){
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:24px;width:100%;max-width:none;box-sizing:border-box;padding-inline:30px}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hd-logo{grid-column:1;grid-row:1;justify-self:start;margin:0}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .desktop-nav{grid-column:2;grid-row:1;justify-self:center;justify-content:center;margin:0}
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *) .header-actions{grid-column:3;grid-row:1;justify-self:end;margin:0}
+}
+@media (min-width:1001px) and (max-width:1199px){
+ __SCOPE__:where(body[data-layout="desktop-expanded"] *){column-gap:16px}
+}
+
+__SCOPE__ {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}

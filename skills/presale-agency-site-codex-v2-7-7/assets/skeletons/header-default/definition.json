@@ -1,0 +1,59 @@
+{
+  "id": "header-default",
+  "name": "헤더 기본형",
+  "category": "header",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "community.html",
+    "complex.html",
+    "faq.html",
+    "index.html",
+    "location.html",
+    "overview.html",
+    "premium.html",
+    "reserve.html",
+    "units.html"
+  ],
+  "sections": [
+    "site-header"
+  ],
+  "templates": {
+    "basic/index.html/site-header": "basic-index.html",
+    "basic/reserve.html/site-header": "basic-reserve.html",
+    "premium/community.html/site-header": "premium-community.html",
+    "premium/index.html/site-header": "premium-index.html",
+    "premium/overview.html/site-header": "premium-overview.html",
+    "premium/units.html/site-header": "premium-units.html",
+    "premium/location.html/site-header": "premium-location.html",
+    "premium/reserve.html/site-header": "premium-reserve.html",
+    "premium/complex.html/site-header": "premium-complex.html",
+    "premium/faq.html/site-header": "premium-faq.html",
+    "premium/premium.html/site-header": "premium-premium.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [
+      "identity.name",
+      "identity.phone"
+    ],
+    "optional": [
+      "site_chrome"
+    ]
+  },
+  "conditions": {},
+  "behavior": {
+    "desktop": "로고·탐색 메뉴·대표번호·방문예약. 1001px 이상 메뉴 버튼 없음.",
+    "mobile": "메뉴 | 중앙 로고 | 방문예약"
+  },
+  "adjustable": [
+    "역할별 글자·색상·여백",
+    "현장 변수는 project.json에서 관리"
+  ],
+  "on_mismatch": "필수 전화·예약·고지·TOP 기능을 보존하고 검증 실패 시 생성을 중지한다.",
+  "status": "active"
+}

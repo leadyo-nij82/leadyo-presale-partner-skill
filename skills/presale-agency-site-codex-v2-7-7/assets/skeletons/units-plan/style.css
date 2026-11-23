@@ -1,0 +1,7 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .unit-panel:not([hidden]) { display:flex;flex-direction:column;gap:24px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .unit-plan { width:100%;max-width:1050px;margin:auto;order:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .unit-key { width:100%;order:-1 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .unit-spec { width:100% }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .unit-area { width:100% }
+}

@@ -1,0 +1,26 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) { display:block }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .summary-facts { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .summary-aerial { max-width:900px;margin:0 auto 32px }
+}
+
+__SCOPE__ .summary-facts {
+  border-block: 2px solid #d0d0d0;
+}
+__SCOPE__ .summary-facts > div {
+  border-block: 0;
+}
+__SCOPE__ .summary-facts > div + div {
+  border-top: 1px solid #d0d0d0;
+}
+
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .summary-facts > div:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+__SCOPE__ .summary-facts dt,
+__SCOPE__ .summary-facts dd {
+  font-size: 19px;
+}

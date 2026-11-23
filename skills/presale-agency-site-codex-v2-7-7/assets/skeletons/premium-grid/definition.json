@@ -1,0 +1,74 @@
+{
+  "id": "premium-grid",
+  "name": "프리미엄 균등형",
+  "category": "premium",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html",
+    "premium.html"
+  ],
+  "sections": [
+    "s-premium",
+    "s-smart"
+  ],
+  "templates": {
+    "premium/index.html/s-premium": "template.html",
+    "premium/premium.html/s-premium": "premium-premium-s-premium.html",
+    "premium/premium.html/s-smart": "premium-premium-s-smart.html",
+    "basic/index.html/s-premium": "basic-index-s-premium.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": [
+      "items[].title",
+      "items[].description",
+      "items[].stat"
+    ]
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "1440px에서 6개는 3열, 8개는 2열로 배치",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "gallery_template": "gallery.html",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "count",
+      "min": 1,
+      "max": 100,
+      "score": 4
+    },
+    {
+      "metric": "count",
+      "min": 6,
+      "max": 6,
+      "score": 3
+    },
+    {
+      "metric": "count",
+      "min": 8,
+      "max": 8,
+      "score": 3
+    }
+  ]
+}

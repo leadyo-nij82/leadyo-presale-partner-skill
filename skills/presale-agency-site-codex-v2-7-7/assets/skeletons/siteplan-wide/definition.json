@@ -1,0 +1,55 @@
+{
+  "id": "siteplan-wide",
+  "name": "배치도 전체폭형",
+  "category": "siteplan",
+  "version": "2.7.7",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html",
+    "complex.html"
+  ],
+  "sections": [
+    "s-siteplan"
+  ],
+  "templates": {
+    "premium/index.html/s-siteplan": "template.html",
+    "premium/complex.html/s-siteplan": "premium-complex-s-siteplan.html",
+    "basic/index.html/s-siteplan": "basic-index-s-siteplan.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "배치도 전체폭형",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "first_ratio",
+      "min": 1.5,
+      "max": 100,
+      "score": 4
+    }
+  ]
+}
