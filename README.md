@@ -8,9 +8,9 @@
 
 ```text
 아래 GitHub 주소에서 리드요 파트너용 분양홈페이지 제작 스킬 v2.7.7을 이 컴퓨터에 설치하고 스켈레톤 라이브러리를 열어줘.
-https://github.com/nij82/leadyo-presale-skill/tree/v2.7.7-partner.1/skills/presale-agency-site-codex-v2-7-7
+https://github.com/nij82/leadyo-presale-skill/tree/v2.7.7-partner.2/skills/presale-agency-site-v2-7-7
 
-현재 도구(Codex 또는 Claude Code)와 운영체제(Windows 또는 Mac)에 맞춰 새 대화에서도 쓸 수 있게 설치해줘. 같은 v2.7.7이 이미 있으면 SKILL.md와 agents/openai.yaml의 파트너용 이름·설명만 업데이트하고 기존 편집값을 보존해줘.
+현재 도구(Codex 또는 Claude Code)와 운영체제(Windows 또는 Mac)에 맞춰 새 대화에서도 쓸 수 있게 설치해줘. 이전 파트너용 폴더(presale-agency-site-codex-v2-7-7)가 있으면 기존 편집값과 이력을 보존하면서 새 이름으로 옮기고 SKILL.md와 agents/openai.yaml을 갱신해줘. 새 이름의 폴더가 이미 있으면 파트너용인지 먼저 확인하고, 내부용이거나 두 폴더가 모두 있으면 덮어쓰기 전에 알려줘.
 Python과 필요한 패키지를 확인해서 빠진 것만 준비해줘. 내가 직접 로그인하거나 설치 버튼을 눌러야 하면 방법을 알려줘.
 라이브러리 서버를 이 컴퓨터에서 실행해줘. Codex에서는 내장 브라우저를 먼저 사용하고, Claude Code에서는 기본 브라우저로 열어줘. 열 수 없으면 내가 클릭할 주소를 알려줘.
 마지막에 설치 버전, 새 대화에서 쓸 명령, 미리보기 주소와 실제로 확인한 결과를 알려줘.
@@ -24,8 +24,8 @@ Codex 스킬 목록에서 **리드요 파트너용 분양홈페이지 제작**�
 
 | 사용하는 도구 | 새 대화에 입력할 명령 |
 | --- | --- |
-| Codex | `$presale-agency-site-codex-v2-7-7` |
-| Claude Code | `/presale-agency-site-codex-v2-7-7` |
+| Codex | `$presale-agency-site-v2-7-7` |
+| Claude Code | `/presale-agency-site-v2-7-7` |
 
 **‘1/3 현장명과 분양 자료’** 질문이 나오면 스킬을 불러온 것입니다. 실제 현장을 제작할 때는 이어서 연락처와 제작 옵션에 답하세요.
 
@@ -42,7 +42,7 @@ Codex 스킬 목록에서 **리드요 파트너용 분양홈페이지 제작**�
 
 ## 설치가 막히면
 
-- **GitHub에서 404 또는 접근 오류가 떠요.** 초대받은 계정으로 로그인해 이 페이지가 열리는지 확인하세요. 페이지는 열리는데 도구가 다운로드하지 못하면 설치 ZIP을 받아 작업 폴더에 넣고 **“이 폴더의 ZIP으로 리드요 스킬을 설치하고 미리보기를 열어줘”**라고 보내세요. [v2.7.7 설치 ZIP 받기](https://github.com/nij82/leadyo-presale-skill/releases/download/v2.7.7-partner.1/presale-agency-site-codex-v2-7-7.zip)
+- **GitHub에서 404 또는 접근 오류가 떠요.** 초대받은 계정으로 로그인해 이 페이지가 열리는지 확인하세요. 페이지는 열리는데 도구가 다운로드하지 못하면 설치 ZIP을 받아 작업 폴더에 넣고 **“이 폴더의 ZIP으로 리드요 스킬을 설치하고 미리보기를 열어줘”**라고 보내세요. [v2.7.7 설치 ZIP 받기](https://github.com/nij82/leadyo-presale-skill/releases/download/v2.7.7-partner.2/presale-agency-site-v2-7-7.zip)
 - **Python을 설치하라고 나와요.** 새 컴퓨터에는 Python 3.12를 권장합니다. 운영체제에 맞는 설치 파일을 실행한 뒤 도구를 다시 열고 위 설치 지시문을 보내세요. [Python 다운로드](https://www.python.org/downloads/)
 - **Claude Code에서 명령을 찾을 수 없다고 해요.** “설치한 스킬 폴더 바로 안에 SKILL.md가 있는지, 개인 스킬로 설치됐는지 확인해줘”라고 보내세요. [Claude Code 스킬 안내](https://code.claude.com/docs/en/skills)
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "리드요 파트너용 분양홈페이지 제작 v2.7.7"
   short_description: "광고대행사·디자인 파트너가 분양홈페이지를 제작하고 미리보는 스킬"
-  default_prompt: "$presale-agency-site-codex-v2-7-7 새 분양 홈페이지 제작을 시작해줘. 첫 단계에서 필요한 항목부터 물어봐줘."
+  default_prompt: "$presale-agency-site-v2-7-7 새 분양 홈페이지 제작을 시작해줘. 첫 단계에서 필요한 항목부터 물어봐줘."
