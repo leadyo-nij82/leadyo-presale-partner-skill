@@ -11,9 +11,9 @@ def check_release_version(root):
  entry=snapshot/'assets/skeletons/hero-day-night/definition.json'
  fixtures={
   'VERSION':'3.0\n',
-  'SKILL.md':'---\nname: presale-agency-site-v3-2\n---\n# 리드요 분양홈페이지 v3.0\n[v3.0 기록](references/release-3.0.md)\n',
-  'agents/openai.yaml':'display_name: "리드요 분양홈페이지 v3.0"\ndefault_prompt: "$presale-agency-site-v3-2 새 분양 홈페이지"\n',
-  'assets/editor/index.html':'<title>리드요 스켈레톤 라이브러리 · v3.0</title>',
+  'SKILL.md':'---\nname: presale-agency-site-partner-v3-2\n---\n# [파트너용] 리드요 분양홈페이지 제작 v3.0\n[v3.0 기록](references/release-3.0.md)\n',
+  'agents/openai.yaml':'display_name: "[파트너용] 리드요 분양홈페이지 제작 v3.0"\ndefault_prompt: "$presale-agency-site-partner-v3-2 새 분양 홈페이지"\n',
+  'assets/editor/index.html':'<title>[파트너용] 리드요 스켈레톤 라이브러리 · v3.0</title>',
   'references/release-3.0.md':'# Version 3.0\n',
   entry.relative_to(snapshot).as_posix():'{"version":"3.0"}',
  }
@@ -28,15 +28,15 @@ def check_release_version(root):
  # Archive metadata can be checked independently of the full browser suite.
  with patch.object(m.subprocess,'run',return_value=m.subprocess.CompletedProcess([],0,'','')):
   first=m.publish(snapshot,release,'3.0')
-  assert first['file']=='presale-agency-site-v3-0.zip'
+  assert first['file']=='presale-agency-site-partner-v3-0.zip'
   history.write_text('[{"version":"3.0"}]')
   assert m.next_version(snapshot)=='3.0.1'
   following=m.publish(snapshot,release,'3.0.1')
  with zipfile.ZipFile(release/following['file']) as archive:
   assert archive.testzip() is None
-  assert archive.read('presale-agency-site-v3-2/VERSION')==b'3.0.1\n'
-  assert b'$presale-agency-site-v3-2 ' in archive.read('presale-agency-site-v3-2/agents/openai.yaml')
- assert '분양홈페이지 v3.0.1' in doc.read_text()
+  assert archive.read('presale-agency-site-partner-v3-2/VERSION')==b'3.0.1\n'
+  assert b'$presale-agency-site-partner-v3-2 ' in archive.read('presale-agency-site-partner-v3-2/agents/openai.yaml')
+ assert '분양홈페이지 제작 v3.0.1' in doc.read_text()
  assert 'references/release-3.0.md' in doc.read_text()
  assert json.loads(entry.read_text())['version']=='3.0.1'
 

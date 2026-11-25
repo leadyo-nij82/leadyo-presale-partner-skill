@@ -3,7 +3,7 @@ import copy,datetime,hashlib,json,re,shutil,subprocess,sys,tempfile,uuid,zipfile
 from pathlib import Path
 import editor_contract as ec
 
-SKILL_NAME = 'presale-agency-site-v3-2'
+SKILL_NAME = 'presale-agency-site-partner-v3-2'
 
 def encoded(x):return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()
 def records(folder):
@@ -77,7 +77,7 @@ def fingerprint(root):
 def publish(snapshot_root,destination,version):
  """Validate isolated snapshot. Caller holds concurrency guard only while copying."""
  version_key(version)
- destination.mkdir(parents=True,exist_ok=True);archive=destination/('presale-agency-site-v'+version.replace('.','-')+'.zip')
+ destination.mkdir(parents=True,exist_ok=True);archive=destination/('presale-agency-site-partner-v'+version.replace('.','-')+'.zip')
  if archive.exists():raise ValueError('이미 발행한 버전입니다. 새 버전을 입력하세요.')
  version_path=snapshot_root/'VERSION'
  old=version_path.read_text().strip()
