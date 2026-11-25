@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko" data-astryx-theme="neutral" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리드요 파트너용 스켈레톤 라이브러리 · v3.2</title>
+<link rel="stylesheet" href="desktop-expanded-0/css/pretendard.css">
+<link rel="stylesheet" href="astryx/reset.css">
+<link rel="stylesheet" href="astryx/astryx.css">
+<link rel="stylesheet" href="astryx/theme-neutral.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<div class="app-controls" id="app-controls">
+<header class="app-header" id="app-header">
+ <div class="app-brand">리드요 스켈레톤 라이브러리</div>
+ <nav class="switch" id="workspaces" aria-label="작업 공간">
+  <button data-workspace="edit" aria-pressed="true">스켈레톤 편집</button>
+  <button data-workspace="pages" aria-pressed="false">페이지 구성·미리보기</button>
+  <button data-workspace="manage" aria-pressed="false">저장 이력·ZIP</button>
+ </nav>
+</header>
+<div class="toolbar" id="toolbar">
+ <div><p id="scope"></p><p id="toolbar-status" role="status" hidden></p></div>
+ <div class="toolbar-actions">
+  <div class="switch" aria-label="미리보기 화면">
+   <button data-device="desktop-expanded" aria-pressed="true">PC 확장형 1440</button>
+   <button data-responsive-preview aria-pressed="false">PC 확장형 · 모바일 390</button>
+   <button data-device="mobile-fixed" aria-pressed="false">모바일 고정형 390</button>
+  </div>
+  <button id="back-to-outline" hidden>섹션 목록</button>
+  <button id="zoom" aria-pressed="false">화면에 맞춤</button>
+  <button id="fullscreen" aria-pressed="false">전체 화면</button>
+  <button id="toggle-settings" aria-controls="edit-settings" aria-expanded="true">설정 접기</button>
+  <button class="primary" id="save-editor" disabled>코드·스킬에 저장</button>
+  <button class="primary" id="detail-save" disabled hidden>코드·스킬에 저장</button>
+ </div>
+</div>
+</div>
+<div class="shell">
+ <aside id="sidebar">
+  <div id="edit-nav">
+   <h2>섹션</h2>
+   <nav id="categories" aria-label="섹션 분류"></nav>
+   <h2>페이지별 설정</h2>
+   <nav aria-label="페이지별 스켈레톤"><button id="open-page-hero">상세 페이지 히어로</button></nav>
+  </div>
+  <div id="page-nav" hidden>
+   <h2>페이지</h2>
+   <nav id="library-areas" aria-label="미리보기 페이지"></nav>
+   <div id="outline-wrap">
+    <h2>섹션 순서</h2>
+    <ol id="page-outline"></ol>
+   </div>
+  </div>
+ </aside>
+ <main class="workspace" id="home-workspace">
+  <div class="workspace-heading"><h1 id="heading">히어로</h1><p>유형을 고른 다음 미리보기에서 편집할 요소를 클릭하세요.</p></div>
+  <div class="variants" id="variants" aria-label="스켈레톤 유형"></div>
+  <div class="switch" id="reservation-placements" aria-label="방문예약 표시 위치" hidden>
+   <button data-reservation-placement="home" aria-pressed="true">홈 섹션</button>
+   <button data-reservation-placement="page" aria-pressed="false">방문예약 페이지</button>
+  </div>
+  <div class="meta">
+   <div><code id="identifier"></code><p id="rules"></p></div>
+   <div class="switch" aria-label="보기 방식">
+    <button data-view="preview" aria-pressed="true">미리보기</button>
+    <button data-view="source" aria-pressed="false">HTML · CSS</button>
+   </div>
+  </div>
+  <div class="stage" id="stage"><div class="frame-shell" id="frame-shell"><iframe id="preview" title="스켈레톤 미리보기" allow="autoplay; fullscreen"></iframe></div></div>
+  <div class="source" id="source" hidden><h2>HTML 템플릿</h2><pre><code id="html-code"></code></pre><h2>유형별 CSS</h2><pre><code id="css-code"></code></pre></div>
+  <p class="foot" id="foot"></p>
+ </main>
+ <main class="workspace" id="detail-workspace" hidden></main>
+ <aside id="edit-settings" hidden></aside>
+ <main class="workspace" id="manage-workspace" hidden></main>
+</div>
+<script src="catalog.js"></script>
+<script>
+const catalog = window.SKELETONS;
+const categories = [...new Set(catalog.map(item => item.category))];
+const state = {category:'hero', id:'hero-default', device:'desktop-expanded', width:1440, reservationPlacement:'home', view:'preview'};
+const frame = document.getElementById('preview');
+let frameHeight = 800;
+let workspace = 'edit', editorKind = 'shared', actualSize = false;
+let settingsOpen = !matchMedia('(max-width: 960px)').matches;
+
+function layoutName() {
+ return state.device === 'desktop-expanded' ? 'PC 확장형' : '모바일 고정형';
+}
+
+function previewName() {
+ return layoutName() + (state.width === 390 && state.device === 'desktop-expanded' ? ' · 모바일 390' : ' ' + state.width);
+}
+
+function sizePreview(stage, shell, iframe, height) {
+ if (!stage.clientWidth) return;
+ const width = state.width;
+ const style = getComputedStyle(stage);
+ const available = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+ const scale = actualSize ? 1 : Math.min(1, available / width);
+ // Give the iframe a real device viewport and only scale its displayed surface.
+ shell.style.width = width * scale + 'px';
+ shell.style.height = height * scale + 'px';
+ iframe.style.width = width + 'px';
+ iframe.style.height = height + 'px';
+ iframe.style.transform = 'scale(' + scale + ')';
+ return Math.round(scale * 100);
+}
+
+function sizeFrame() {
+ const viewportHeight = state.id.startsWith('hero-carousel-') ? window.innerHeight : frameHeight;
+ const scale = sizePreview($('stage'), $('frame-shell'), frame, viewportHeight);
+ if (scale) $('foot').textContent = '표시 배율 ' + scale + '% · 검수용 예시';
+}
+
+function typeButton(item, active, action) {
+ const button = document.createElement('button');
+ const img = document.createElement('img');
+ img.alt = '';
+ img.src = 'thumbnails/' + item.id + '.jpg';
+ img.loading = 'lazy';
+ img.addEventListener('error', () => { img.hidden = true; });
+ const name = document.createElement('span');
+ name.textContent = item.name + (item.status === 'compatibility' ? ' · 호환형' : '');
+ button.type = 'button';
+ button.setAttribute('aria-pressed', String(active));
+ button.append(img, name);
+ button.onclick = action;
+ return button;
+}
+
+function render({reuseFrame = false} = {}) {
+ const item = catalog.find(row => row.id === state.id);
+ $('heading').textContent = item.label;
+ document.querySelectorAll('#categories button').forEach(button =>
+  button.setAttribute('aria-pressed', String(editorKind === 'shared' && button.dataset.category === state.category)));
+ $('variants').replaceChildren(...catalog.filter(row => row.category === state.category).map(row =>
+  typeButton(row, row.id === state.id, () => openShared(row.id))));
+ $('identifier').textContent = item.id;
+ $('reservation-placements').hidden = state.category !== 'reservation';
+ $('reservation-placements').querySelectorAll('button').forEach(button => {
+  button.setAttribute('aria-pressed', String(button.dataset.reservationPlacement === state.reservationPlacement));
+ });
+ const metrics = {count:'자료·항목 수', first_ratio:'첫 이미지 비율', longest_description:'최장 설명 글자 수', first_importance:'첫 이미지 중요도'};
+ const rules = item.rules.filter(rule => rule.score > 1);
+ const typeNotes = {
+  'video-default': '16:9 무음 자동재생 · 클릭하면 소리와 함께 확대',
+  'video-background': '무음 반복 재생 · PC 600px · 모바일 화면 폭에 맞춤',
+  'hero-carousel-thumbnails': 'PC 하단 썸네일 · 모바일 도트와 스와이프',
+  'hero-carousel-dots': 'PC와 모바일에서 도트와 스와이프'
+ };
+ $('rules').textContent = typeNotes[item.id] || (item.id.endsWith('-carousel-loop')
+  ? '이미지 ' + item.minImages + '장 이상 · 양방향 순환'
+  : rules.length ? '추천 기준 · ' + rules.map(rule => metrics[rule.metric] + ' ' + rule.min + (rule.max >= 100 ? ' 이상' : '–' + rule.max)).join(' / ')
+  : '기존 기본 배치와 자료 구조를 유지하는 유형');
+ $('html-code').textContent = item.html;
+ $('css-code').textContent = item.css.trim() || '/* 공통 런타임 CSS를 사용하는 기본형 */';
+ const url = new URL(sharedFramePath(item), location.href).href;
+ if (reuseFrame && frame.src === url && readySharedFrame() && root()) {
+  sizeFrame();
+  return true;
+ }
+ loadSharedFrame();
+ return false;
+}
+
+function sharedFramePath(item) {
+ const suffix = item.category === 'reservation' && state.reservationPlacement === 'page' ? '-page' : '';
+ return state.device + '-' + item.batch + '/' + item.id + suffix + '.html';
+}
+
+function loadSharedFrame() {
+ const item = catalog.find(row => row.id === state.id);
+ frameHeight = 800;
+ frame.src = sharedFramePath(item);
+ sizeFrame();
+}
+
+function updateChrome() {
+ const editing = workspace === 'edit';
+ const shared = editing && editorKind === 'shared';
+ const hero = editing && !shared;
+ const previewing = workspace === 'pages';
+ $('home-workspace').hidden = !shared;
+ $('detail-workspace').hidden = !(hero || previewing);
+ $('manage-workspace').hidden = workspace !== 'manage';
+ $('edit-nav').hidden = !editing;
+ $('page-nav').hidden = !previewing;
+ $('sidebar').hidden = workspace === 'manage';
+ $('toolbar').hidden = workspace === 'manage';
+ $('edit-settings').hidden = !editing || !settingsOpen;
+ panel.hidden = !shared;
+ $('toolbar-status').hidden = !editing;
+ $('toolbar-status').textContent = editing ? $(shared ? 'save-status' : 'detail-status').textContent.split('\n')[0] : '';
+ $('toggle-settings').hidden = !editing;
+ $('back-to-outline').hidden = !previewing;
+ $('fullscreen').disabled = shared && state.view !== 'preview';
+ $('zoom').disabled = shared && state.view !== 'preview';
+ $('toggle-settings').textContent = settingsOpen ? '설정 접기' : '설정 열기';
+ $('toggle-settings').setAttribute('aria-expanded', String(settingsOpen));
+ $('save-editor').hidden = !shared;
+ $('detail-save').hidden = !hero;
+ $('open-page-hero').setAttribute('aria-pressed', String(hero));
+ document.querySelectorAll('#categories button').forEach(button =>
+  button.setAttribute('aria-pressed', String(shared && button.dataset.category === state.category)));
+ document.querySelectorAll('[data-workspace]').forEach(button =>
+  button.setAttribute('aria-pressed', String(button.dataset.workspace === workspace)));
+ const item = catalog.find(row => row.id === state.id);
+ $('scope').textContent = (shared ? '공통 스켈레톤 · ' + item.name : detailEditor.scope(hero)) + ' · ' + previewName();
+ $('edit-save-target').textContent = layoutName() + '에 디자인 저장';
+}
+
+function openShared(id, placement) {
+ if (workspace === 'edit' && editorKind === 'shared' && id === state.id) return;
+ if (manageBusy || !leaveEditor()) return;
+ const item = catalog.find(row => row.id === id);
+ const reuseFrame = workspace !== 'edit' && id === state.id;
+ workspace = 'edit';
+ editorKind = 'shared';
+ if (state.view !== 'preview') document.querySelector('[data-view=preview]').click();
+ state.category = item.category;
+ state.id = item.id;
+ if (placement) state.reservationPlacement = placement;
+ updateChrome();
+ const reused = render({reuseFrame});
+ load({reused});
+ window.scrollTo(0, 0);
+}
+
+function openDetail(page, editing) {
+ const next = editing ? 'edit' : 'pages';
+ if (workspace === next && (!editing || editorKind === 'hero') && detailEditor.current() === page) return;
+ if (manageBusy || !leaveEditor()) return;
+ workspace = next;
+ if (editing) editorKind = 'hero';
+ updateChrome();
+ detailEditor.open(page, editing);
+ window.scrollTo(0, 0);
+}
+
+function leaveEditor() {
+ if (workspace !== 'edit') return true;
+ if (editorKind === 'hero') return detailEditor.allowLeave();
+ if (saving || videoPending || (dirty && !confirm('저장하지 않은 변경을 버리고 이동할까요?'))) return false;
+ if (dirty) { load(); loadSharedFrame(); }
+ return true;
+}
+
+for (const category of categories) {
+ const rows = catalog.filter(item => item.category === category);
+ const button = document.createElement('button');
+ button.dataset.category = category;
+ const title = document.createElement('span');
+ const count = document.createElement('small');
+ title.textContent = rows[0].label;
+ count.textContent = rows.length;
+ button.append(title, count);
+ button.onclick = () => openShared(rows.find(row => row.id === state.id)?.id || rows[0].id);
+ document.getElementById('categories').append(button);
+}
+window.addEventListener('message', event => {
+ if (event.source === frame.contentWindow && event.data?.kind === 'skeleton-height') {
+  frameHeight = Math.min(16000, Math.max(200, event.data.height));
+  sizeFrame();
+ }
+});
+</script>
+<script src="editor.js"></script>
+<script src="detail-editor.js"></script>
+<script>
+document.querySelectorAll('[data-workspace]').forEach(button => button.onclick = () => {
+ const next = button.dataset.workspace;
+ if (workspace === next) return;
+ if (next === 'edit') {
+  if (editorKind === 'hero') openDetail(detailEditor.lastHero(), true);
+  else openShared(state.id);
+ } else if (next === 'pages') openDetail(detailEditor.lastPreview(), false);
+ else if (!manageBusy && leaveEditor()) {
+  workspace = 'manage';
+  updateChrome();
+  openManagement(editorKind === 'hero' ? 'page-hero:' + detailEditor.lastHero() : state.id);
+  window.scrollTo(0, 0);
+ }
+});
+$('open-page-hero').onclick = () => openDetail(detailEditor.lastHero(), true);
+const previewButtons = document.querySelectorAll('[data-device], [data-responsive-preview]');
+previewButtons.forEach(button => button.onclick = () => {
+ const device = button.dataset.device || 'desktop-expanded';
+ const width = button.dataset.device === 'desktop-expanded' ? 1440 : 390;
+ if ((state.device === device && state.width === width) || saving) return;
+ const sameLayout = state.device === device;
+ state.device = device;
+ state.width = width;
+ previewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+ updateChrome();
+ if (workspace === 'edit' && editorKind === 'shared') {
+  if (sameLayout && state.category !== 'hero' && readySharedFrame() && root()) {
+   sizeFrame();
+   apply();
+   if (selected) select(selected);
+   return;
+  }
+  selected = null;
+  selector = null;
+  $('selected-fields').hidden = true;
+  $('selection').textContent = '요소를 선택하세요';
+  loadSharedFrame();
+ } else detailEditor.refresh();
+});
+$('reservation-placements').querySelectorAll('button').forEach(button => button.onclick = () => {
+ const placement = button.dataset.reservationPlacement;
+ if (saving || placement === state.reservationPlacement) return;
+ state.reservationPlacement = placement;
+ render();
+});
+document.querySelectorAll('[data-view]').forEach(button => button.onclick = () => {
+ state.view = button.dataset.view;
+ document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+ $('stage').hidden = state.view !== 'preview';
+ $('source').hidden = state.view !== 'source';
+ sizeFrame();
+});
+$('back-to-outline').onclick = () => window.scrollTo({top:0,behavior:'instant'});
+function fixedTopHeight() {
+ return matchMedia('(max-width: 650px)').matches ? $('toolbar').offsetHeight : $('app-controls').offsetHeight;
+}
+const controlsObserver = new ResizeObserver(() => document.documentElement.style.setProperty('--controls-height',fixedTopHeight()+'px'));
+controlsObserver.observe($('toolbar'));
+controlsObserver.observe($('app-header'));
+$('toggle-settings').onclick = () => { settingsOpen = !settingsOpen; updateChrome(); };
+$('zoom').onclick = () => {
+ actualSize = !actualSize;
+ $('zoom').textContent = actualSize ? '100%' : '화면에 맞춤';
+ $('zoom').setAttribute('aria-pressed', String(actualSize));
+ document.querySelectorAll('.stage').forEach(stage => stage.classList.toggle('actual-size', actualSize));
+ sizeFrame();
+ detailEditor.resize();
+};
+$('fullscreen').onclick = async () => {
+ const stage = workspace === 'edit' && editorKind === 'shared' ? $('stage') : $('detail-stage');
+ try {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else if (!stage.hidden) await stage.requestFullscreen();
+ } catch (error) {
+  // Browser or embedded webview may deny native fullscreen.
+  stage.classList.toggle('expanded-stage');
+  stage.querySelector('.close-stage').hidden = !stage.classList.contains('expanded-stage');
+  syncFullscreen();
+ }
+};
+function syncFullscreen() {
+ const expanded = !!document.fullscreenElement || !!document.querySelector('.expanded-stage');
+ $('fullscreen').setAttribute('aria-pressed', String(expanded));
+ $('fullscreen').textContent = expanded ? '전체 화면 닫기' : '전체 화면';
+ sizeFrame();
+ detailEditor.resize();
+}
+document.addEventListener('fullscreenchange', syncFullscreen);
+document.querySelectorAll('.stage').forEach(stage => {
+ const close = document.createElement('button');
+ close.className = 'close-stage';
+ close.textContent = '전체 화면 닫기';
+ close.hidden = true;
+ close.onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  stage.classList.remove('expanded-stage');
+  close.hidden = true;
+  syncFullscreen();
+ };
+ stage.prepend(close);
+});
+new ResizeObserver(sizeFrame).observe($('stage'));
+window.addEventListener('resize', sizeFrame);
+updateChrome();
+render();
+load();
+</script>
+</body>
+</html>

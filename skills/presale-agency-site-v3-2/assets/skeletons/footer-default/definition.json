@@ -1,0 +1,59 @@
+{
+  "id": "footer-default",
+  "name": "푸터 기본형",
+  "category": "footer",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "community.html",
+    "complex.html",
+    "faq.html",
+    "index.html",
+    "location.html",
+    "overview.html",
+    "premium.html",
+    "reserve.html",
+    "units.html"
+  ],
+  "sections": [
+    "site-footer"
+  ],
+  "templates": {
+    "basic/index.html/site-footer": "basic-index.html",
+    "basic/reserve.html/site-footer": "basic-reserve.html",
+    "premium/community.html/site-footer": "premium-community.html",
+    "premium/index.html/site-footer": "premium-index.html",
+    "premium/overview.html/site-footer": "premium-overview.html",
+    "premium/units.html/site-footer": "premium-units.html",
+    "premium/location.html/site-footer": "premium-location.html",
+    "premium/reserve.html/site-footer": "premium-reserve.html",
+    "premium/complex.html/site-footer": "premium-complex.html",
+    "premium/faq.html/site-footer": "premium-faq.html",
+    "premium/premium.html/site-footer": "premium-premium.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [
+      "identity.name",
+      "identity.phone"
+    ],
+    "optional": [
+      "site_chrome"
+    ]
+  },
+  "conditions": {},
+  "behavior": {
+    "desktop": "현장 정보·대표번호·공통 고지·TOP 유지.",
+    "mobile": "세로 정보와 공통 고지, 고정 CTA 위 TOP"
+  },
+  "adjustable": [
+    "역할별 글자·색상·여백",
+    "현장 변수는 project.json에서 관리"
+  ],
+  "on_mismatch": "필수 전화·예약·고지·TOP 기능을 보존하고 검증 실패 시 생성을 중지한다.",
+  "status": "active"
+}

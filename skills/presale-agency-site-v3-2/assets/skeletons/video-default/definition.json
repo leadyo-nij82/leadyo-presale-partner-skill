@@ -1,0 +1,45 @@
+{
+  "id": "video-default",
+  "name": "동영상 기본",
+  "category": "video",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-video"
+  ],
+  "templates": {
+    "basic/index.html/s-video": "template.html",
+    "premium/index.html/s-video": "template.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [
+      "home_video.source"
+    ],
+    "optional": [
+      "home_video.url",
+      "home_video.path",
+      "home_video.aspect",
+      "home_video.title"
+    ]
+  },
+  "conditions": {},
+  "behavior": {
+    "desktop": "16:9 무음 자동재생, 클릭 시 소리와 함께 확대",
+    "mobile": "16:9 무음 자동재생, 터치 시 소리와 함께 확대"
+  },
+  "adjustable": [
+    "동영상 주소 또는 MP4",
+    "임베드의 원본 비율"
+  ],
+  "on_mismatch": "동영상 주소 또는 MP4 파일을 확인한다.",
+  "status": "active",
+  "recommendations": []
+}

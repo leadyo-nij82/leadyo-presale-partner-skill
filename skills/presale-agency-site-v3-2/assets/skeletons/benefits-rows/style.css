@@ -1,0 +1,50 @@
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits { display:grid;grid-template-columns:1fr;gap:24px }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits article { display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr) minmax(0,3fr);gap:24px;aspect-ratio:auto;padding:24px 0;text-align:left;align-items:center;--benefit-card-line:#dcdcdc;border-top-color:#dcdcdc }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits article > span { position:static;inset:auto;display:block;margin:0;transform:none }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits article > h3 { margin:0;line-height:1.4 }
+}
+
+@media (max-width: 1000px) {
+  __SCOPE__ .sales-benefits {
+    --benefit-card-bg: transparent;
+    --benefit-emphasis-color: #fff;
+    gap: 0;
+    padding: 8px 20px;
+    color: #fff;
+    background: var(--brand-text, var(--property-brand-color));
+  }
+  __SCOPE__ .sales-benefits > article {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: start;
+    padding: 16px 0;
+    text-align: left;
+    border: 0;
+  }
+  __SCOPE__ .sales-benefits > article + article {
+    --benefit-card-line: rgb(255 255 255 / 35%);
+    border-top: 1px solid var(--benefit-card-line);
+  }
+  __SCOPE__ .sales-benefits > article > .benefit-row-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    color: #fff;
+    margin-top: 2px;
+  }
+  __SCOPE__ .sales-benefits > article > span,
+  __SCOPE__ .sales-benefits > article > h3,
+  __SCOPE__ .sales-benefits > article > p {
+    grid-column: 2;
+    margin: 0;
+    color: #fff;
+  }
+  __SCOPE__ .sales-benefits > article > span { font-size: 12px; line-height: 1.4; }
+  __SCOPE__ .sales-benefits > article > h3 { font-size: 18px; line-height: 1.4; }
+  __SCOPE__ .sales-benefits > article > p { font-size: var(--section-body-size); line-height: 1.6; }
+  __SCOPE__ .sales-benefits > article > h3 > strong { color: #fff; }
+}

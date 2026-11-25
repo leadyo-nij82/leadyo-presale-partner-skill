@@ -1,0 +1,50 @@
+{
+  "id": "hero-day-night",
+  "name": "주야간 전환형",
+  "category": "hero",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-top"
+  ],
+  "templates": {
+    "premium/index.html/s-top": "template.html",
+    "basic/index.html/s-top": "basic-index-s-top.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [
+      "home_hero.day_night.desktop_asset"
+    ],
+    "optional": [
+      "home_hero.day_night.mobile_asset",
+      "home_hero.day_night.sunlight",
+      "home_hero.day_night.meteors"
+    ]
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "PC 조감도와 세로 혜택 카드, 해·달 전환 버튼",
+    "mobile": "반응형 조감도와 세 칸 혜택 카드, 해·달 전환 버튼"
+  },
+  "adjustable": [
+    "주야간 조감도",
+    "시간대와 해·달 전환",
+    "햇살과 유성",
+    "카드와 회전 배지"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [],
+  "manual_only": true,
+  "base_style": "hero-vertical-cards"
+}

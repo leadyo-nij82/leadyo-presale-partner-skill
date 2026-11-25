@@ -1,0 +1,4 @@
+interface:
+  display_name: "리드요 파트너용 분양홈페이지 제작 v3.2"
+  short_description: "광고대행사·디자인 파트너의 분양홈페이지 제작, 미리보기 및 업로드용 ZIP 검증"
+  default_prompt: "$presale-agency-site-v3-2 새 분양 홈페이지 제작에 필요한 자료부터 확인해줘."

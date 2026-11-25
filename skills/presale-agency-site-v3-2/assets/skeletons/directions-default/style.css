@@ -1,0 +1,22 @@
+__SCOPE__ > .pattern-heading h2 {
+  font-size: var(--reservation-title-size);
+  line-height: 1.35;
+}
+__SCOPE__ .summary-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 10ch) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  text-align: left;
+}
+__SCOPE__ .summary-facts div > dt,
+__SCOPE__ .summary-facts div > dd {
+  font-size: var(--section-body-size);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+__SCOPE__ .summary-facts dd > a {
+  color: inherit;
+  font-size: inherit;
+}

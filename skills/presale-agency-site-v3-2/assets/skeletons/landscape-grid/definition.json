@@ -1,0 +1,60 @@
+{
+  "id": "landscape-grid",
+  "name": "조경 균등형",
+  "category": "landscape",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html",
+    "complex.html"
+  ],
+  "sections": [
+    "s-landscape"
+  ],
+  "templates": {
+    "premium/index.html/s-landscape": "template.html",
+    "premium/complex.html/s-landscape": "premium-complex-s-landscape.html",
+    "basic/index.html/s-landscape": "basic-index-s-landscape.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": [
+      "items[].title",
+      "items[].description",
+      "items[].stat"
+    ]
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "조경 균등형",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "gallery_template": "gallery.html",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "count",
+      "min": 1,
+      "max": 100,
+      "score": 4
+    }
+  ]
+}

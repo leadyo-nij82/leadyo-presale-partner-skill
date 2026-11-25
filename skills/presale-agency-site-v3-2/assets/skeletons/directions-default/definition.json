@@ -1,0 +1,42 @@
+{
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "status": "active",
+  "recommendations": [],
+  "on_mismatch": "적용 페이지와 필요한 자료를 확인한다.",
+  "id": "directions-default",
+  "name": "방문 위치 안내 기본형",
+  "category": "directions",
+  "pages": [
+    "reserve.html"
+  ],
+  "sections": [
+    "s-directions"
+  ],
+  "templates": {
+    "basic/reserve.html/s-directions": "template.html",
+    "premium/reserve.html/s-directions": "template.html"
+  },
+  "behavior": {
+    "desktop": "방문 장소와 대표번호를 행으로 배치",
+    "mobile": "긴 주소를 자연스럽게 줄바꿈"
+  },
+  "adjustable": [
+    "제목",
+    "설명",
+    "주소와 대표번호의 텍스트 스타일",
+    "섹션 여백"
+  ]
+}

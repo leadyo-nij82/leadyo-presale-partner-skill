@@ -1,0 +1,32 @@
+__SCOPE__ .consultation-copy h2 {
+  font-size: var(--reservation-title-size);
+  line-height: 1.35;
+  margin: 0;
+}
+__SCOPE__ .consultation-copy > p {
+  margin: 12px 0 0;
+}
+__SCOPE__ .consultation-copy {
+  min-width: 0;
+}
+__SCOPE__ .form-preview {
+  box-sizing: border-box;
+}
+
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"]:not(.page-home) *) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    column-gap: 64px;
+  }
+}
+
+@media (max-width: 1000px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"]:not(.page-home) *) {
+    display: block;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"]:not(.page-home) *) .consultation-copy {
+    margin-bottom: 24px;
+  }
+}

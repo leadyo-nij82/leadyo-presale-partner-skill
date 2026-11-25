@@ -1,0 +1,21 @@
+{
+  "fixture": "second-property",
+  "layout": "desktop-expanded",
+  "product": "premium",
+  "section_skeletons": {
+    "hero": {
+      "id": "hero-day-night",
+      "reason": "가상 샘플 검수",
+      "mode": "manual"
+    }
+  },
+  "home_hero": {
+    "mobile_asset": "home_hero_mobile_sample",
+    "day_night": {
+      "desktop_asset": "home_hero_night_sample",
+      "mobile_asset": "home_hero_mobile_night_sample",
+      "sunlight": true,
+      "meteors": true
+    }
+  }
+}

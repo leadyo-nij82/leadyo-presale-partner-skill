@@ -1,0 +1,200 @@
+/* Common geometry and typography for registered sections. */
+:root{--content-width:1240px;--section-space-desktop:72px;--section-space-mobile:48px;--section-gap:32px;--section-heading-size:36px;--section-body-size:16px;--section-caption-size:20px;--section-note-size:13px}
+:root {
+  --section-description-size: 18px;
+  --hero-description-size: 20px;
+  --unit-suffix-size: 18px;
+  --reservation-title-size: 28px;
+}
+@media (min-width: 1001px) {
+  body[data-layout="desktop-expanded"] {
+    --hero-description-size: 24px;
+    --reservation-title-size: 32px;
+  }
+}
+@media(max-width:1000px){:root{--section-gap:24px;--section-heading-size:30px;--section-caption-size:18px}}
+body[data-layout="desktop-expanded"] { --section-heading-space: var(--section-space-desktop); }
+body[data-layout="mobile-fixed"] { --section-heading-space: var(--section-space-mobile); }
+@media (max-width: 1000px) {
+  body[data-layout="desktop-expanded"] { --section-heading-space: var(--section-space-mobile); }
+}
+body[data-layout] #main section[data-skeleton]{--skeleton-brand:var(--property-brand-color);font-size:var(--section-body-size)}
+body[data-layout] #main section[data-skeleton]>.pattern-heading h2{font-size:var(--section-heading-size)}
+body[data-layout] #main .source-gallery-title{font-size:24px;line-height:1.4;margin:0 0 12px;overflow-wrap:anywhere}
+body[data-layout] #main .source-gallery-description{font-size:var(--section-body-size);line-height:1.8;margin:0 0 12px;overflow-wrap:anywhere}
+body[data-layout] #main .source-gallery-stat{font-size:32px;line-height:1.4;margin:0 0 12px;overflow-wrap:anywhere}
+body[data-layout] #main .source-gallery-caption{font-size:var(--section-caption-size);overflow-wrap:anywhere}
+
+/* Typography by content role. The editor's saved declarations can override these defaults. */
+body[data-layout] #main #s-top[data-skeleton] .hero-sub {
+  font-size: var(--hero-description-size);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+/* Lay out the two lines of copy together so long descriptions can wrap. */
+#main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) {
+  --hero-copy-inset: 20px;
+  --hero-copy-top: 35px;
+  --hero-copy-gap: 8px;
+  display: grid;
+  grid-template-columns: var(--hero-copy-inset) minmax(0, 1fr) var(--hero-copy-inset);
+  grid-template-rows: var(--hero-copy-top) auto auto minmax(0, 1fr);
+}
+@media (min-width: 1001px) {
+  body[data-layout="desktop-expanded"] #main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) {
+    --hero-copy-inset: max(56px, calc((100% - var(--content-width)) / 2));
+    --hero-copy-top: 46px;
+    --hero-copy-gap: 14px;
+  }
+}
+body[data-layout] #main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) > :is(.hero-sub, .hero-title) {
+  position: relative;
+  inset: auto;
+  max-width: 100%;
+}
+#main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) > .hero-sub {
+  grid-area: 2 / 2;
+  margin-bottom: var(--hero-copy-gap);
+}
+#main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) > .hero-title {
+  grid-area: 3 / 2;
+}
+body[data-layout] #main #s-top[data-skeleton] h1[data-hero-artwork-title] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body[data-layout] #main section[data-skeleton]:is(
+  #s-sales-benefits, #s-campaign-event, #s-summary, #s-location, #s-location-2,
+  #s-transport, #s-premium, #s-smart, #s-siteplan, #s-landscape, #s-building,
+  #s-community, #s-types, #s-type-list, #s-interior, #s-faq, #s-directions
+) > :is(.pattern-heading, .campaign-event__heading) > p:not(.pattern-note, .section-notices),
+body[data-layout] #main .leadyo-consultation[data-skeleton] .consultation-copy > p {
+  font-size: var(--section-description-size);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+body[data-layout] #main #s-sales-benefits[data-skeleton] .sales-benefits > article > p:not(.benefit-condition),
+body[data-layout] #main #s-faq[data-skeleton] .faq-answer p,
+body[data-layout] #main :is(#s-premium, #s-location, #s-landscape, #s-community, #s-interior)[data-skeleton]
+  :is(.source-gallery-description, .premium-desc, .premium-copy p, .community-chapter > p, .location-route p) {
+  font-size: var(--section-body-size);
+}
+body[data-layout] #main #s-types[data-skeleton] :is(.unit-key > div > span, .unit-spec dt, .unit-spec dd, .unit-area caption, .unit-area th, .unit-area td) {
+  font-size: var(--section-body-size);
+}
+body[data-layout] #main #s-types[data-skeleton] .unit-key h3 > small {
+  font-size: var(--unit-suffix-size);
+}
+body[data-layout] #main #s-types[data-skeleton] .unit-area :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
+/* Shared legacy font stacks: exact values retained for compatibility. */
+:root{--font-stack-1:'Pretendard Variable',Pretendard,sans-serif;--font-stack-2:'MaruBuri',serif;--font-stack-3:'GmarketSans',sans-serif;--font-stack-4:Georgia,serif;--font-stack-5:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;--font-stack-6:'Pretendard Variable', Pretendard, sans-serif;--font-stack-7:'GmarketSans', 'Pretendard Variable', sans-serif;--font-stack-8:'MaruBuri', serif;--font-stack-9:Pretendard,'Helvetica Neue',Arial,sans-serif;--font-stack-10:'Helvetica Neue',Pretendard,Arial,sans-serif}
+/* Long verified benefit labels must fit after the Korean webfont has loaded. */
+body[data-layout] #main #s-top .hero-sale-points > div { min-width:0; }
+body[data-layout] #main #s-top .hero-sale-points strong { white-space:normal;overflow-wrap:anywhere;word-break:normal;max-width:100%; }
+
+/* Neutral text defaults for skeleton content. Saved editor overrides still apply. */
+:root {
+  --section-text-label: #454545;
+  --section-text-title: #222;
+  --section-text-description: #606060;
+  --section-text-body: #383838;
+  --section-text-note: #606060;
+}
+#main :is(section[data-skeleton], #s-complex) {
+  color: var(--section-text-body);
+}
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  p, li, dd, td, figcaption, .source-gallery-caption, .source-gallery-original,
+  .faq-answer, .faq-answer strong,
+  .sales-benefits strong, .condition-spotlight strong, .premium-stat
+) {
+  color: var(--section-text-body);
+}
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  h1, h2, h3, h4, h5, h6, .faq-question, .source-gallery-stat, .unit-area caption
+) {
+  color: var(--section-text-title);
+}
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  .section-eyebrow, .complex-section-label, .community-section-label, .community-chapter-label,
+  .hero-sale-points > div > span, .sales-benefits > article > span, .sales-benefits > div > span,
+  .zone-heading > span, .route-marker, .building-label,
+  .premium-label, .event-eyebrow, .unit-key span, dt, th
+) {
+  color: var(--section-text-label);
+}
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  .pattern-heading p, .source-gallery-description, .premium-copy p, .premium-desc,
+  .zone-heading p, .community-chapter > p, .location-route p, .building-caption p
+) {
+  color: var(--section-text-description);
+}
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  .pattern-note, .section-notices, .section-notices p, .benefit-condition,
+  .building-price-note, .campaign-event__limits, .campaign-event__limits p,
+  .condition-note, .unit-plan figcaption, .building-chart figcaption
+) {
+  color: var(--section-text-note);
+}
+
+body[data-layout] #main #s-top .hero-sale-points > div > strong,
+body[data-layout] #main #s-community[data-skeleton] .community-chapter .community-image-action {
+  color: var(--section-text-body);
+}
+
+/* The mobile unit summary band uses an inverse palette on its dark surface. */
+body[data-layout="mobile-fixed"] #main #s-types.types-heading-band {
+  background-color: var(--campaign-surface);
+  --section-text-title: #fff;
+  --section-text-description: #e6e6e6;
+}
+body[data-layout] #main #s-types.types-heading-band .pattern-heading p {
+  opacity: 1;
+}
+#main #s-type-list .count-list h3 span {
+  color: var(--section-text-label);
+}
+
+/* Inverse text for copy on the hero image and legacy dark panels. */
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  .hero-title, .story-0 .premium-copy h3,
+  .community-zone + .community-zone .zone-heading h3,
+  .community-zone + .community-zone .zone-heading > span
+) {
+  color: #fff;
+}
+body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
+  .hero-sub, .hero-note, .story-0 .premium-copy p,
+  .community-zone + .community-zone .zone-heading p
+) {
+  color: #e6e6e6;
+}
+
+@keyframes hero-opening-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (max-width: 767px) {
+  #main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) {
+    height: auto;
+    aspect-ratio: 3 / 5;
+  }
+  #main #s-top[data-skeleton="hero-expanded"] .hero-sale-points > div > span {
+    font-size: clamp(12px, 3.6vw, 14px);
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  #main #s-top[data-skeleton="hero-expanded"] .hero-sale-points > div > strong {
+    font-size: clamp(16px, 5vw, 20px);
+    line-height: 1.15;
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "benefits-cards",
+  "name": "혜택 카드형",
+  "category": "benefits",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-sales-benefits"
+  ],
+  "templates": {
+    "premium/index.html/s-sales-benefits": "template.html",
+    "basic/index.html/s-sales-benefits": "basic-index-s-sales-benefits.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": [
+      "benefit_points[].icon",
+      "benefit_points[].detail_mobile",
+      "presentation.benefit_card_icons"
+    ]
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "혜택 카드형",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠",
+    "카드별 라인 아이콘",
+    "8항목 PC 4열·모바일 1열"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "count",
+      "min": 3,
+      "max": 8,
+      "score": 4
+    }
+  ]
+}

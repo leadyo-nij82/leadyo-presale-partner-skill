@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1300" viewBox="0 0 780 1300">
+  <rect width="780" height="1300" fill="#0b1b37"/>
+  <rect x="62" y="195" width="656" height="884" fill="#253d5e" stroke="#7388ab" stroke-width="3"/>
+  <path d="M62 650H718M390 195V1079" fill="none" stroke="#7993b8" stroke-width="6"/>
+  <text x="390" y="470" text-anchor="middle" fill="#f7d7ab" font-family="sans-serif" font-size="54">NIGHT SAMPLE</text>
+  <text x="390" y="916" text-anchor="middle" fill="#f7d7ab" font-family="sans-serif" font-size="24">TEST IMAGE 12 / NOT A REAL PROPERTY</text>
+<path d="M95 82h2m50 110h2m100 -66h2m30 -37h2m176 106h2m24 -53h2m75 -49h2m133 38h2" stroke="#b6c9e8" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>

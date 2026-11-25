@@ -1,0 +1,11 @@
+__SCOPE__ .video-stage {
+  aspect-ratio: 4 / 3;
+  max-height: 420px;
+}
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .video-stage {
+    aspect-ratio: auto;
+    height: 600px;
+    max-height: none;
+  }
+}

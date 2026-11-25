@@ -1,0 +1,47 @@
+{
+  "id": "hero-default",
+  "name": "히어로 기본형",
+  "category": "hero",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-top"
+  ],
+  "templates": {
+    "premium/index.html/s-top": "template.html",
+    "basic/index.html/s-top": "basic-index-s-top.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "기존 승인 배치 유지",
+    "mobile": "기존 세로 배치와 조작 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 1000000,
+      "score": 1
+    }
+  ]
+}

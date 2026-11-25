@@ -1,0 +1,55 @@
+{
+  "id": "buildings-chart",
+  "name": "동호수표 집중형",
+  "category": "buildings",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html",
+    "complex.html"
+  ],
+  "sections": [
+    "s-building"
+  ],
+  "templates": {
+    "premium/index.html/s-building": "template.html",
+    "premium/complex.html/s-building": "premium-complex-s-building.html",
+    "basic/index.html/s-building": "basic-index-s-building.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "동호수표 집중형",
+    "mobile": "기존 자료 순서와 공통 모바일 세로 배치 유지"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "count",
+      "min": 1,
+      "max": 3,
+      "score": 4
+    }
+  ]
+}

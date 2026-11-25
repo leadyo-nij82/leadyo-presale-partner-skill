@@ -1,0 +1,47 @@
+{
+  "id": "video-background",
+  "name": "동영상 배경 채움",
+  "category": "video",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-video"
+  ],
+  "templates": {
+    "basic/index.html/s-video": "template.html",
+    "premium/index.html/s-video": "template.html"
+  },
+  "css": "style.css",
+  "base_style": "video-default",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [
+      "home_video.source"
+    ],
+    "optional": [
+      "home_video.url",
+      "home_video.path",
+      "home_video.aspect",
+      "home_video.title"
+    ]
+  },
+  "conditions": {},
+  "behavior": {
+    "desktop": "600px 높이 전체를 채우는 무음 반복 재생",
+    "mobile": "4:3 높이 전체를 채우는 무음 반복 재생"
+  },
+  "adjustable": [
+    "동영상 주소 또는 MP4",
+    "임베드의 원본 비율"
+  ],
+  "on_mismatch": "동영상 주소 또는 MP4 파일을 확인한다.",
+  "status": "active",
+  "manual_only": true,
+  "recommendations": []
+}

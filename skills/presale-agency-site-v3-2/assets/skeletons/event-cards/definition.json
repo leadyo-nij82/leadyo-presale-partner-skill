@@ -1,0 +1,51 @@
+{
+  "id": "event-cards",
+  "name": "이벤트 기본형",
+  "category": "event",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-campaign-event"
+  ],
+  "templates": {},
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "behavior": {
+    "desktop": "이벤트 혜택 카드 배치",
+    "mobile": "상품 이미지를 위에 둔 한 열 카드"
+  },
+  "adjustable": [
+    "공통 디자인 토큰",
+    "현장 콘텐츠"
+  ],
+  "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
+  "event_template": "template.html",
+  "status": "active",
+  "recommendations": [
+    {
+      "metric": "count",
+      "min": 0,
+      "max": 100000,
+      "score": 1
+    },
+    {
+      "metric": "count",
+      "min": 2,
+      "max": 100,
+      "score": 4
+    }
+  ]
+}

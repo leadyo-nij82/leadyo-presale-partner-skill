@@ -1,0 +1,964 @@
+{
+  "schema_version": 2,
+  "project_id": "sample-forest",
+  "product": "premium",
+  "identity": {
+    "name": "가상 포레스트 파크",
+    "name_lines": [
+      "가상 포레스트",
+      "파크"
+    ],
+    "english_name": "SAMPLE FOREST PARK",
+    "phone": "000-0000-0000"
+  },
+  "brand": {
+    "background": "#163F35",
+    "on_brand": "#FFFFFF",
+    "action": "#256557",
+    "on_action": "#FFFFFF"
+  },
+  "features": {
+    "splash": true,
+    "side_motion": true
+  },
+  "splash": {
+    "duration_ms": 2800,
+    "image": "aerial_evening",
+    "logo": "thesharp_logo",
+    "slogan": "새로운 현장으로 바꾸는\n디자인 재현 테스트",
+    "english_lines": "SAMPLE\nFOREST\nPARK",
+    "position_desktop": "center 48%",
+    "position_mobile": "52% center"
+  },
+  "content": {
+    "title_1": "{name} | 커뮤니티",
+    "skip_link_2": "본문으로",
+    "pc_side_pc_left_3": "가상 현장 테스트 정보",
+    "pc_side_pc_left_4": "가상 현장 테스트 정보",
+    "pc_side_pc_left_5": "홈",
+    "pc_side_pc_left_6": "사업개요",
+    "pc_side_pc_left_7": "입지환경",
+    "pc_side_pc_left_8": "프리미엄",
+    "pc_side_pc_left_9": "단지안내",
+    "pc_side_pc_left_10": "평형안내",
+    "pc_side_pc_left_11": "커뮤니티",
+    "pc_side_pc_left_12": "FAQ",
+    "pc_side_pc_left_13": "방문예약",
+    "pc_side_pc_left_14": "대표번호",
+    "pc_side_pc_left_15": "{phone}",
+    "span_16": "메뉴",
+    "menu_title_17": "{name}",
+    "a_18": "동·호수 안내",
+    "a_19": "인테리어",
+    "subpage_heading_20": "{english_name}",
+    "s_community_21": "집 밖으로",
+    "s_community_22": "넓어지는 일상",
+    "s_community_23": "운동부터 휴식, 배움과 만남까지",
+    "s_community_24": "가상 현장 테스트 정보",
+    "s_community_25": "몸과 마음에 활력을",
+    "s_community_26": "가상 현장 테스트 정보",
+    "s_community_27": "※ 공간 계획도 · 눌러서 크게 보기",
+    "s_community_28": "움직이는 일상",
+    "s_community_29": "피트니스 · GX룸 · 필라테스 · 실내체육관",
+    "s_community_30": "취미와 휴식",
+    "s_community_31": "실내골프연습장 · 스크린골프룸 · 퍼팅그린 · 사우나",
+    "s_community_32": "배움과 만남이 머무는 곳",
+    "s_community_33": "가상 현장 테스트 정보",
+    "s_community_34": "몰입을 위한 공간",
+    "s_community_35": "패밀리 라이브러리 · 프라이빗스터디 · 에듀&비즈니스 라운지",
+    "s_community_36": "함께하는 공간",
+    "s_community_37": "그린카페 라운지 · 다이닝라운지 · 게스트하우스 · 키즈존",
+    "s_community_38": "가상 현장 테스트 정보",
+    "s_community_39": "우리 가족의 생활을 더 넓게",
+    "s_community_40": "가상 현장 테스트 정보",
+    "s_community_41": "스포츠와 취미",
+    "s_community_42": "실내골프연습장 · 스크린골프룸 · 퍼팅그린",
+    "s_community_43": "머무름과 배움",
+    "s_community_44": "패밀리 라이브러리 · 다이닝라운지 · 게스트하우스",
+    "s_community_45": "하루의 균형을 찾는 시간",
+    "s_community_46": "가상 현장 테스트 정보",
+    "s_community_47": "활기 있는 하루",
+    "s_community_48": "피트니스 · GX룸 · 필라테스 · 실내체육관 · 사우나",
+    "s_community_49": "편안한 일상",
+    "s_community_50": "프라이빗스터디 · 에듀&비즈니스 라운지 · 미팅룸 · 그린카페라운지",
+    "s_community_51": "※ 본 도면의 층수는 설계도서상 표기이며 실제 공간은 지상에 위치합니다. 시설 계획은 변경될 수 있습니다.",
+    "p_52": "※ 본 홈페이지는 디자인 시안이며 현재 분양·예약 가능 여부를 안내하지 않습니다.",
+    "p_53": "※ CG 및 이미지는 이해를 돕기 위한 것으로 실제와 다를 수 있으며, 인허가 및 사업 진행에 따라 변경될 수 있습니다.",
+    "p_54": "※ 교통·개발계획·교육시설 및 학군 배정은 해당 기관 사정에 따라 변경·연기·취소될 수 있습니다.",
+    "p_55": "※ 커뮤니티 및 스마트 시스템은 사업 진행에 따라 변경될 수 있으며 일부 스마트 시스템 품목은 유상옵션입니다.",
+    "p_56": "※ 일부 조감도에는 생성형 AI 기반 비주얼 작업물이 포함되어 있으며 실제와 다를 수 있습니다.",
+    "ft_call_57": "대표번호 {phone}",
+    "bar_tel_58": "전화상담",
+    "kakao_contact_59": "분양 상담 · 방문 안내",
+    "kakao_contact_60": "궁금한 내용을",
+    "kakao_contact_61": "편하게 남겨주세요.",
+    "kakao_contact_62": "방문예약부터 카카오톡 상담까지",
+    "kakao_contact_63": "방문 예약하기",
+    "kakao_contact_64": "전화 상담하기",
+    "kakao_contact_65": "카카오톡 상담",
+    "p_66": "상담 채널 연결을 준비 중입니다.",
+    "kakao_dialog_note_67": "※ 현재는 디자인 시안입니다.",
+    "kakao_dialog_note_68": "채널 주소가 연결되면 카카오톡 상담으로 이동합니다.",
+    "button_69": "확인",
+    "description_70": "자연과 도시, 일상과 여유를 잇는 {name}. 현장 정보를 소개하는 홈페이지 시안입니다.",
+    "image_description_71": "가상 현장 테스트 정보",
+    "title_72": "{name} | 단지안내",
+    "s_siteplan_73": "단지배치",
+    "s_siteplan_74": "대단지의 일상을 한눈에",
+    "s_siteplan_75": "※ 배치도를 누르면 확대할 수 있습니다.",
+    "s_siteplan_76": "※ 본 계획은 인허가 과정 등에서 변경될 수 있습니다.",
+    "s_landscape_77": "일상의 풍경이",
+    "s_landscape_78": "달라지는 정원",
+    "s_landscape_79": "산책하고, 쉬고, 이웃을 만나는",
+    "s_landscape_80": "가상 현장 테스트 정보",
+    "s_landscape_81": "가상 현장 테스트 정보",
+    "s_landscape_82": "가상 현장 테스트 정보",
+    "s_landscape_83": "가상 현장 테스트 정보",
+    "s_landscape_84": "어린이 놀이터",
+    "s_landscape_85": "※ CG는 이해를 돕기 위한 것으로 실제와 다를 수 있으며, 인허가 및 사업 진행에 따라 변경될 수 있습니다.",
+    "s_building_86": "※ 블록과 동을 선택해",
+    "s_building_87": "층별 라인과 주택형을 확인하세요.",
+    "s_building_88": "※ 표의 금액은 현재 계약 조건이나 잔여 동·호수를 뜻하지 않습니다. 공급금액 및 상세 사항은 입주자모집공고와 현장 안내를 확인해 주세요.",
+    "title_89": "{name} | FAQ",
+    "s_faq_90": "자주 묻는 질문",
+    "s_faq_91": "분양 상담 전, 궁금한 내용을 확인하세요.",
+    "s_faq_92": "※ 계약 조건과 금액은 변경될 수 있으므로 적용 여부와 세부 내용은 계약 전 확인해 주세요.",
+    "title_93": "{name} | 홈",
+    "s_top_94": "분양가",
+    "s_top_95": "상한제",
+    "s_top_96": "적용",
+    "s_top_97": "계약안내",
+    "s_top_98": "조건확인",
+    "s_top_99": "정액제",
+    "s_top_100": "납부안내",
+    "s_top_101": "이자후불제",
+    "s_top_102": "납부 조건",
+    "s_top_106": "※ 본 조감도는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다.",
+    "reserve_107": "이름",
+    "reserve_108": "휴대전화번호",
+    "reserve_109": "희망 방문일",
+    "reserve_110": "희망 시간대",
+    "reserve_111": "선택",
+    "reserve_112": "오전",
+    "reserve_113": "오후",
+    "reserve_114": "※ 실제 접수가 없는 시안임을 확인했습니다.",
+    "reserve_115": "시안 입력 확인에는 JavaScript가 필요합니다.",
+    "s_sales_benefits_116": "먼저 확인할",
+    "s_sales_benefits_117": "세 가지 핵심 혜택",
+    "s_sales_benefits_118": "분양가부터 계약금, 중도금까지",
+    "s_sales_benefits_119": "가상 현장 테스트 정보",
+    "s_sales_benefits_120": "분양가 상한제 적용",
+    "s_sales_benefits_121": "분양가 상한제가 적용되는 아파트",
+    "s_sales_benefits_122": "가상 현장 테스트 정보",
+    "s_sales_benefits_123": "가상 현장 테스트 정보",
+    "s_sales_benefits_124": "가상 현장 테스트 정보",
+    "s_sales_benefits_125": "가상 현장 테스트 정보",
+    "s_sales_benefits_126": "가상 현장 테스트 정보",
+    "s_sales_benefits_127": "중도금 ",
+    "s_sales_benefits_128": "가상 현장 테스트 정보",
+    "s_sales_benefits_129": "잔금은 입주지정일 납부",
+    "s_sales_benefits_130": "※ 계약 조건은 변경될 수 있으므로 적용 여부와 세부 조건은 상담 시 확인해 주세요.",
+    "s_sales_benefits_131": "※ 중도금 이자후불제는 무이자가 아니며 이자가 발생합니다.",
+    "s_intro_132": "가상 현장 테스트 정보",
+    "s_intro_133": "새로워지는 일상",
+    "s_intro_134": "숫자로 만나는 {name}",
+    "s_intro_135": "가상 현장 테스트 정보",
+    "s_intro_136": "가상 현장 테스트 정보",
+    "s_intro_137": "세대",
+    "s_intro_138": "가상 현장 테스트 정보",
+    "s_intro_139": "생활에 여유를 더하는 주차계획",
+    "s_intro_140": "가상 현장 테스트 정보",
+    "s_intro_141": "대 / 세대",
+    "s_intro_142": "가상 현장 테스트 정보",
+    "s_intro_143": "가상 현장 테스트 정보",
+    "s_intro_144": "가상 현장 테스트 정보",
+    "s_intro_145": "자연과 가까운 생활",
+    "s_intro_146": "가상 현장 테스트 정보",
+    "s_intro_147": "도보 통학을 생각한 환경",
+    "s_intro_148": "유치원·초등학교·중학교 예정 부지",
+    "s_intro_149": "※ 사업 규모와 계획은 사업 진행에 따라 변경될 수 있습니다.",
+    "s_premium_150": "가상 현장 테스트 정보",
+    "s_premium_151": "생활의 프리미엄",
+    "s_premium_152": "자연·교통·교육·커뮤니티를 함께",
+    "s_premium_153": "대단지가 만드는",
+    "s_premium_154": "새로운 생활",
+    "s_premium_155": "가상 현장 테스트 정보",
+    "s_premium_156": "정원과 함께하는 일상",
+    "s_premium_157": "가상 현장 테스트 정보",
+    "s_premium_158": "두 노선의 생활권",
+    "s_premium_159": "가상 현장 테스트 정보",
+    "s_premium_160": "자연을 가까이",
+    "s_premium_161": "가상 현장 테스트 정보",
+    "s_premium_162": "아이를 생각한 환경",
+    "s_premium_163": "가상 현장 테스트 정보",
+    "s_premium_164": "운동부터 문화와 배움까지",
+    "s_premium_165": "피트니스, 실내체육관, 골프연습장, 라이브러리 등 다양한 커뮤니티 계획.",
+    "s_premium_166": "※ 예정 시설·교통·교육 및 개발계획은 변경·연기·취소될 수 있습니다.",
+    "s_location_167": "도시와 자연,",
+    "s_location_168": "그 사이의 좋은 자리",
+    "s_location_169": "가상 현장 테스트 정보",
+    "s_location_170": "※ 지도를 누르면 크게 볼 수 있습니다.",
+    "s_location_2_171": "두 노선으로 연결되는 생활권",
+    "s_location_2_172": "가상 현장 테스트 정보",
+    "s_location_2_173": "가상 현장 테스트 정보",
+    "s_location_2_174": "배움이 가까운 환경",
+    "s_location_2_175": "가상 현장 테스트 정보",
+    "s_location_2_176": "가상 현장 테스트 정보",
+    "s_location_2_177": "생활을 받쳐주는 인프라",
+    "s_location_2_178": "가상 현장 테스트 정보",
+    "s_community_179": "가상 현장 테스트 정보",
+    "s_community_180": "↗",
+    "s_types_181": "평형 안내",
+    "s_types_182": "가상 현장 테스트 정보",
+    "s_types_183": "※ 타입을 선택해 비교해 보세요.",
+    "s_types_184": "※ 세대수는 총 공급 세대수이며 잔여 세대수가 아닙니다.",
+    "s_types_185": "※ 평면도는 확장형 기준이며 실제 시공 및 옵션에 따라 차이가 있을 수 있습니다.",
+    "s_interior_186": "{name}의 실내 공간",
+    "s_interior_187": "INTERIOR",
+    "s_interior_188": "인테리어 이미지",
+    "s_interior_189": "준비 중",
+    "s_interior_190": "※ 현장 실내 이미지 확인 후 안내됩니다.",
+    "s_summary_191": "위치",
+    "s_summary_192": "가상 현장 테스트 정보",
+    "s_summary_193": "세대수",
+    "s_summary_194": "가상 현장 테스트 정보",
+    "s_summary_195": "동수",
+    "s_summary_196": "가상 현장 테스트 정보",
+    "s_summary_197": "대지면적",
+    "s_summary_198": "가상 현장 테스트 정보",
+    "s_summary_199": "건축면적",
+    "s_summary_200": "가상 현장 테스트 정보",
+    "s_summary_201": "연면적",
+    "s_summary_202": "가상 현장 테스트 정보",
+    "s_summary_203": "주차계획",
+    "s_summary_204": "가상 현장 테스트 정보",
+    "s_summary_205": "주택형 구성",
+    "s_summary_206": "가상 현장 테스트 정보",
+    "image_description_207": "{name} 단지 조감도",
+    "image_description_208": "{name} 입지 안내 지도 크게 보기",
+    "image_description_209": "{name} 입지 안내 지도",
+    "title_210": "{name} | 입지환경",
+    "s_transport_211": "광역 교통계획",
+    "s_transport_212": "도시를 잇는 연결",
+    "s_transport_213": "※ 가상 현장 구조 검증용 안내입니다.",
+    "title_214": "{name} | 사업개요",
+    "s_types_215": "주택형 안내",
+    "s_types_216": "가상 현장 테스트 정보",
+    "s_type_list_217": "가상 현장 테스트 정보",
+    "s_type_list_218": "타입",
+    "s_type_list_219": "가상 현장 테스트 정보",
+    "s_type_list_220": "가상 현장 테스트 정보",
+    "s_type_list_221": "가상 현장 테스트 정보",
+    "s_type_list_222": "가상 현장 테스트 정보",
+    "s_type_list_223": "가상 현장 테스트 정보",
+    "s_type_list_224": "가상 현장 테스트 정보",
+    "s_type_list_225": "가상 현장 테스트 정보",
+    "s_type_list_226": "가상 현장 테스트 정보",
+    "s_type_list_227": "가상 현장 테스트 정보",
+    "s_type_list_228": "※ 총 공급 세대수이며 잔여 세대수가 아닙니다.",
+    "s_type_list_229": "※ 타입별 평면도와 상세 면적은 평형 안내에서 확인하세요.",
+    "image_description_230": "{name} 단지 조감도 크게 보기",
+    "title_231": "{name} | 프리미엄",
+    "s_smart_232": "생활을 이해하는",
+    "s_smart_233": "스마트홈",
+    "s_smart_234": "가상 현장 테스트 정보",
+    "s_smart_235": "LIGHT",
+    "s_smart_236": "사용자 모드에 따라",
+    "s_smart_237": "조명의 밝기와 색온도 조절",
+    "s_smart_238": "CONTROL",
+    "s_smart_239": "스마트 월패드·스위치·앱을 통한",
+    "s_smart_240": "생활 제어",
+    "s_smart_241": "※ 일부 품목은 유상옵션이며 사업 진행에 따라 변경될 수 있습니다.",
+    "title_242": "{name} | 방문예약",
+    "s_directions_243": "방문 위치 안내",
+    "s_directions_244": "※ 방문하실 견본주택 주소를 확인해 주세요.",
+    "s_directions_245": "견본주택 주소",
+    "s_directions_246": "가상 현장 테스트 정보",
+    "title_247": "{name} | 평형안내",
+    "s_types_248": "평형",
+    "pc_side_pc_left_249": "핵심 혜택",
+    "media_label_1": "가상 현장 검증 이미지 크게 보기",
+    "media_label_2": "가상 현장 검증 이미지 크게 보기",
+    "media_label_3": "가상 현장 검증 이미지 크게 보기",
+    "media_label_4": "가상 현장 검증 이미지 크게 보기",
+    "media_label_5": "가상 현장 검증 이미지 크게 보기",
+    "media_label_6": "가상 현장 검증 이미지 크게 보기",
+    "media_label_7": "가상 현장 검증 이미지 크게 보기",
+    "media_label_8": "가상 현장 검증 이미지 크게 보기",
+    "media_label_9": "가상 현장 검증 이미지 크게 보기",
+    "media_label_10": "가상 현장 검증 이미지 크게 보기",
+    "media_label_11": "가상 현장 검증 이미지 크게 보기",
+    "media_label_12": "가상 현장 검증 이미지 크게 보기",
+    "media_label_13": "가상 현장 검증 이미지 크게 보기",
+    "media_label_14": "가상 현장 검증 이미지 크게 보기"
+  },
+  "evidence": {
+    "title_1": "synthetic",
+    "skip_link_2": "synthetic",
+    "pc_side_pc_left_3": "synthetic",
+    "pc_side_pc_left_4": "synthetic",
+    "pc_side_pc_left_5": "synthetic",
+    "pc_side_pc_left_6": "synthetic",
+    "pc_side_pc_left_7": "synthetic",
+    "pc_side_pc_left_8": "synthetic",
+    "pc_side_pc_left_9": "synthetic",
+    "pc_side_pc_left_10": "synthetic",
+    "pc_side_pc_left_11": "synthetic",
+    "pc_side_pc_left_12": "synthetic",
+    "pc_side_pc_left_13": "synthetic",
+    "pc_side_pc_left_14": "synthetic",
+    "pc_side_pc_left_15": "synthetic",
+    "span_16": "synthetic",
+    "menu_title_17": "synthetic",
+    "a_18": "synthetic",
+    "a_19": "synthetic",
+    "subpage_heading_20": "synthetic",
+    "s_community_21": "synthetic",
+    "s_community_22": "synthetic",
+    "s_community_23": "synthetic",
+    "s_community_24": "synthetic",
+    "s_community_25": "synthetic",
+    "s_community_26": "synthetic",
+    "s_community_27": "synthetic",
+    "s_community_28": "synthetic",
+    "s_community_29": "synthetic",
+    "s_community_30": "synthetic",
+    "s_community_31": "synthetic",
+    "s_community_32": "synthetic",
+    "s_community_33": "synthetic",
+    "s_community_34": "synthetic",
+    "s_community_35": "synthetic",
+    "s_community_36": "synthetic",
+    "s_community_37": "synthetic",
+    "s_community_38": "synthetic",
+    "s_community_39": "synthetic",
+    "s_community_40": "synthetic",
+    "s_community_41": "synthetic",
+    "s_community_42": "synthetic",
+    "s_community_43": "synthetic",
+    "s_community_44": "synthetic",
+    "s_community_45": "synthetic",
+    "s_community_46": "synthetic",
+    "s_community_47": "synthetic",
+    "s_community_48": "synthetic",
+    "s_community_49": "synthetic",
+    "s_community_50": "synthetic",
+    "s_community_51": "synthetic",
+    "p_52": "synthetic",
+    "p_53": "synthetic",
+    "p_54": "synthetic",
+    "p_55": "synthetic",
+    "p_56": "synthetic",
+    "ft_call_57": "synthetic",
+    "bar_tel_58": "synthetic",
+    "kakao_contact_59": "synthetic",
+    "kakao_contact_60": "synthetic",
+    "kakao_contact_61": "synthetic",
+    "kakao_contact_62": "synthetic",
+    "kakao_contact_63": "synthetic",
+    "kakao_contact_64": "synthetic",
+    "kakao_contact_65": "synthetic",
+    "p_66": "synthetic",
+    "kakao_dialog_note_67": "synthetic",
+    "kakao_dialog_note_68": "synthetic",
+    "button_69": "synthetic",
+    "description_70": "synthetic",
+    "image_description_71": "synthetic",
+    "title_72": "synthetic",
+    "s_siteplan_73": "synthetic",
+    "s_siteplan_74": "synthetic",
+    "s_siteplan_75": "synthetic",
+    "s_siteplan_76": "synthetic",
+    "s_landscape_77": "synthetic",
+    "s_landscape_78": "synthetic",
+    "s_landscape_79": "synthetic",
+    "s_landscape_80": "synthetic",
+    "s_landscape_81": "synthetic",
+    "s_landscape_82": "synthetic",
+    "s_landscape_83": "synthetic",
+    "s_landscape_84": "synthetic",
+    "s_landscape_85": "synthetic",
+    "s_building_86": "synthetic",
+    "s_building_87": "synthetic",
+    "s_building_88": "synthetic",
+    "title_89": "synthetic",
+    "s_faq_90": "synthetic",
+    "s_faq_91": "synthetic",
+    "s_faq_92": "synthetic",
+    "title_93": "synthetic",
+    "s_top_94": "synthetic",
+    "s_top_95": "synthetic",
+    "s_top_96": "synthetic",
+    "s_top_97": "synthetic",
+    "s_top_98": "synthetic",
+    "s_top_99": "synthetic",
+    "s_top_100": "synthetic",
+    "s_top_101": "synthetic",
+    "s_top_102": "synthetic",
+    "s_top_106": "synthetic",
+    "reserve_107": "synthetic",
+    "reserve_108": "synthetic",
+    "reserve_109": "synthetic",
+    "reserve_110": "synthetic",
+    "reserve_111": "synthetic",
+    "reserve_112": "synthetic",
+    "reserve_113": "synthetic",
+    "reserve_114": "synthetic",
+    "reserve_115": "synthetic",
+    "s_sales_benefits_116": "synthetic",
+    "s_sales_benefits_117": "synthetic",
+    "s_sales_benefits_118": "synthetic",
+    "s_sales_benefits_119": "synthetic",
+    "s_sales_benefits_120": "synthetic",
+    "s_sales_benefits_121": "synthetic",
+    "s_sales_benefits_122": "synthetic",
+    "s_sales_benefits_123": "synthetic",
+    "s_sales_benefits_124": "synthetic",
+    "s_sales_benefits_125": "synthetic",
+    "s_sales_benefits_126": "synthetic",
+    "s_sales_benefits_127": "synthetic",
+    "s_sales_benefits_128": "synthetic",
+    "s_sales_benefits_129": "synthetic",
+    "s_sales_benefits_130": "synthetic",
+    "s_sales_benefits_131": "synthetic",
+    "s_intro_132": "synthetic",
+    "s_intro_133": "synthetic",
+    "s_intro_134": "synthetic",
+    "s_intro_135": "synthetic",
+    "s_intro_136": "synthetic",
+    "s_intro_137": "synthetic",
+    "s_intro_138": "synthetic",
+    "s_intro_139": "synthetic",
+    "s_intro_140": "synthetic",
+    "s_intro_141": "synthetic",
+    "s_intro_142": "synthetic",
+    "s_intro_143": "synthetic",
+    "s_intro_144": "synthetic",
+    "s_intro_145": "synthetic",
+    "s_intro_146": "synthetic",
+    "s_intro_147": "synthetic",
+    "s_intro_148": "synthetic",
+    "s_intro_149": "synthetic",
+    "s_premium_150": "synthetic",
+    "s_premium_151": "synthetic",
+    "s_premium_152": "synthetic",
+    "s_premium_153": "synthetic",
+    "s_premium_154": "synthetic",
+    "s_premium_155": "synthetic",
+    "s_premium_156": "synthetic",
+    "s_premium_157": "synthetic",
+    "s_premium_158": "synthetic",
+    "s_premium_159": "synthetic",
+    "s_premium_160": "synthetic",
+    "s_premium_161": "synthetic",
+    "s_premium_162": "synthetic",
+    "s_premium_163": "synthetic",
+    "s_premium_164": "synthetic",
+    "s_premium_165": "synthetic",
+    "s_premium_166": "synthetic",
+    "s_location_167": "synthetic",
+    "s_location_168": "synthetic",
+    "s_location_169": "synthetic",
+    "s_location_170": "synthetic",
+    "s_location_2_171": "synthetic",
+    "s_location_2_172": "synthetic",
+    "s_location_2_173": "synthetic",
+    "s_location_2_174": "synthetic",
+    "s_location_2_175": "synthetic",
+    "s_location_2_176": "synthetic",
+    "s_location_2_177": "synthetic",
+    "s_location_2_178": "synthetic",
+    "s_community_179": "synthetic",
+    "s_community_180": "synthetic",
+    "s_types_181": "synthetic",
+    "s_types_182": "synthetic",
+    "s_types_183": "synthetic",
+    "s_types_184": "synthetic",
+    "s_types_185": "synthetic",
+    "s_interior_186": "synthetic",
+    "s_interior_187": "synthetic",
+    "s_interior_188": "synthetic",
+    "s_interior_189": "synthetic",
+    "s_interior_190": "synthetic",
+    "s_summary_191": "synthetic",
+    "s_summary_192": "synthetic",
+    "s_summary_193": "synthetic",
+    "s_summary_194": "synthetic",
+    "s_summary_195": "synthetic",
+    "s_summary_196": "synthetic",
+    "s_summary_197": "synthetic",
+    "s_summary_198": "synthetic",
+    "s_summary_199": "synthetic",
+    "s_summary_200": "synthetic",
+    "s_summary_201": "synthetic",
+    "s_summary_202": "synthetic",
+    "s_summary_203": "synthetic",
+    "s_summary_204": "synthetic",
+    "s_summary_205": "synthetic",
+    "s_summary_206": "synthetic",
+    "image_description_207": "synthetic",
+    "image_description_208": "synthetic",
+    "image_description_209": "synthetic",
+    "title_210": "synthetic",
+    "s_transport_211": "synthetic",
+    "s_transport_212": "synthetic",
+    "s_transport_213": "synthetic",
+    "title_214": "synthetic",
+    "s_types_215": "synthetic",
+    "s_types_216": "synthetic",
+    "s_type_list_217": "synthetic",
+    "s_type_list_218": "synthetic",
+    "s_type_list_219": "synthetic",
+    "s_type_list_220": "synthetic",
+    "s_type_list_221": "synthetic",
+    "s_type_list_222": "synthetic",
+    "s_type_list_223": "synthetic",
+    "s_type_list_224": "synthetic",
+    "s_type_list_225": "synthetic",
+    "s_type_list_226": "synthetic",
+    "s_type_list_227": "synthetic",
+    "s_type_list_228": "synthetic",
+    "s_type_list_229": "synthetic",
+    "image_description_230": "synthetic",
+    "title_231": "synthetic",
+    "s_smart_232": "synthetic",
+    "s_smart_233": "synthetic",
+    "s_smart_234": "synthetic",
+    "s_smart_235": "synthetic",
+    "s_smart_236": "synthetic",
+    "s_smart_237": "synthetic",
+    "s_smart_238": "synthetic",
+    "s_smart_239": "synthetic",
+    "s_smart_240": "synthetic",
+    "s_smart_241": "synthetic",
+    "title_242": "synthetic",
+    "s_directions_243": "synthetic",
+    "s_directions_244": "synthetic",
+    "s_directions_245": "synthetic",
+    "s_directions_246": "synthetic",
+    "title_247": "synthetic",
+    "s_types_248": "synthetic",
+    "pc_side_pc_left_249": "synthetic",
+    "media_label_1": "synthetic",
+    "media_label_2": "synthetic",
+    "media_label_3": "synthetic",
+    "media_label_4": "synthetic",
+    "media_label_5": "synthetic",
+    "media_label_6": "synthetic",
+    "media_label_7": "synthetic",
+    "media_label_8": "synthetic",
+    "media_label_9": "synthetic",
+    "media_label_10": "synthetic",
+    "media_label_11": "synthetic",
+    "media_label_12": "synthetic",
+    "media_label_13": "synthetic",
+    "media_label_14": "synthetic"
+  },
+  "assets": {
+    "thesharp_logo": {
+      "path": "media/image-00.svg",
+      "source": "synthetic"
+    },
+    "sports22": {
+      "path": "media/image-01.svg",
+      "source": "synthetic"
+    },
+    "edu22": {
+      "path": "media/image-02.svg",
+      "source": "synthetic"
+    },
+    "community23_b1": {
+      "path": "media/image-03.svg",
+      "source": "synthetic"
+    },
+    "community23_b2": {
+      "path": "media/image-04.svg",
+      "source": "synthetic"
+    },
+    "kakaotalk_logo": {
+      "path": "media/image-05.svg",
+      "source": "synthetic"
+    },
+    "siteplan": {
+      "path": "media/image-06.svg",
+      "source": "synthetic"
+    },
+    "nature22": {
+      "path": "media/image-07.svg",
+      "source": "synthetic"
+    },
+    "blue_garden": {
+      "path": "media/image-08.svg",
+      "source": "synthetic"
+    },
+    "nature23": {
+      "path": "media/image-09.svg",
+      "source": "synthetic"
+    },
+    "playground": {
+      "path": "media/image-10.svg",
+      "source": "synthetic"
+    },
+    "aerial_evening": {
+      "path": "media/image-11.svg",
+      "source": "synthetic"
+    },
+    "aerial": {
+      "path": "media/image-12.svg",
+      "source": "synthetic"
+    },
+    "transport": {
+      "path": "media/image-13.svg",
+      "source": "synthetic"
+    },
+    "location": {
+      "path": "media/image-14.svg",
+      "source": "synthetic"
+    },
+    "plan_59a": {
+      "path": "media/image-15.svg",
+      "source": "synthetic"
+    },
+    "plan_59b": {
+      "path": "media/image-16.svg",
+      "source": "synthetic"
+    },
+    "plan_84a": {
+      "path": "media/image-17.svg",
+      "source": "synthetic"
+    },
+    "plan_84b": {
+      "path": "media/image-18.svg",
+      "source": "synthetic"
+    },
+    "plan_84c": {
+      "path": "media/image-19.svg",
+      "source": "synthetic"
+    },
+    "building_sheet_62": {
+      "path": "media/image-20.svg",
+      "source": "synthetic"
+    },
+    "building_6201": {
+      "path": "media/image-21.svg",
+      "source": "synthetic"
+    },
+    "building_6202": {
+      "path": "media/image-22.svg",
+      "source": "synthetic"
+    },
+    "building_6203": {
+      "path": "media/image-23.svg",
+      "source": "synthetic"
+    },
+    "building_6207": {
+      "path": "media/image-24.svg",
+      "source": "synthetic"
+    },
+    "building_6208": {
+      "path": "media/image-25.svg",
+      "source": "synthetic"
+    },
+    "building_6209": {
+      "path": "media/image-26.svg",
+      "source": "synthetic"
+    },
+    "building_6204": {
+      "path": "media/image-27.svg",
+      "source": "synthetic"
+    },
+    "building_6205": {
+      "path": "media/image-28.svg",
+      "source": "synthetic"
+    },
+    "building_6206": {
+      "path": "media/image-29.svg",
+      "source": "synthetic"
+    },
+    "building_6210": {
+      "path": "media/image-30.svg",
+      "source": "synthetic"
+    },
+    "building_6211": {
+      "path": "media/image-31.svg",
+      "source": "synthetic"
+    },
+    "building_6212": {
+      "path": "media/image-32.svg",
+      "source": "synthetic"
+    },
+    "building_6213": {
+      "path": "media/image-33.svg",
+      "source": "synthetic"
+    },
+    "building_sheet_63": {
+      "path": "media/image-34.svg",
+      "source": "synthetic"
+    },
+    "building_6301": {
+      "path": "media/image-35.svg",
+      "source": "synthetic"
+    },
+    "building_6302": {
+      "path": "media/image-36.svg",
+      "source": "synthetic"
+    },
+    "building_6303": {
+      "path": "media/image-37.svg",
+      "source": "synthetic"
+    },
+    "building_6307": {
+      "path": "media/image-38.svg",
+      "source": "synthetic"
+    },
+    "building_6308": {
+      "path": "media/image-39.svg",
+      "source": "synthetic"
+    },
+    "building_6309": {
+      "path": "media/image-40.svg",
+      "source": "synthetic"
+    },
+    "building_6304": {
+      "path": "media/image-41.svg",
+      "source": "synthetic"
+    },
+    "building_6305": {
+      "path": "media/image-42.svg",
+      "source": "synthetic"
+    },
+    "building_6306": {
+      "path": "media/image-43.svg",
+      "source": "synthetic"
+    },
+    "building_6310": {
+      "path": "media/image-44.svg",
+      "source": "synthetic"
+    },
+    "building_6311": {
+      "path": "media/image-45.svg",
+      "source": "synthetic"
+    },
+    "building_6312": {
+      "path": "media/image-46.svg",
+      "source": "synthetic"
+    },
+    "building_6313": {
+      "path": "media/image-47.svg",
+      "source": "synthetic"
+    }
+  },
+  "units": [
+    {
+      "id": "72X",
+      "count": 100,
+      "specs": [
+        [
+          "전용면적",
+          "72㎡"
+        ],
+        [
+          "검증 상태",
+          "가상 데이터"
+        ]
+      ],
+      "image": "plan_59a",
+      "columns": [
+        "가상 블록"
+      ],
+      "areas": [
+        [
+          "공급면적",
+          "90㎡"
+        ]
+      ],
+      "source": "synthetic"
+    },
+    {
+      "id": "96Y",
+      "count": 120,
+      "specs": [
+        [
+          "전용면적",
+          "96㎡"
+        ],
+        [
+          "검증 상태",
+          "가상 데이터"
+        ]
+      ],
+      "image": "plan_59b",
+      "columns": [
+        "가상 블록"
+      ],
+      "areas": [
+        [
+          "공급면적",
+          "110㎡"
+        ]
+      ],
+      "source": "synthetic"
+    },
+    {
+      "id": "110Z",
+      "count": 140,
+      "specs": [
+        [
+          "전용면적",
+          "110㎡"
+        ],
+        [
+          "검증 상태",
+          "가상 데이터"
+        ]
+      ],
+      "image": "plan_84a",
+      "columns": [
+        "가상 블록"
+      ],
+      "areas": [
+        [
+          "공급면적",
+          "130㎡"
+        ]
+      ],
+      "source": "synthetic"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "A",
+      "label": "A 블록",
+      "sheet": "building_sheet_62",
+      "buildings": [
+        {
+          "id": "101",
+          "types": [
+            "72X",
+            "96Y",
+            "110Z"
+          ],
+          "image": "building_6201",
+          "source": "synthetic"
+        },
+        {
+          "id": "102",
+          "types": [
+            "96Y",
+            "72X"
+          ],
+          "image": "building_6202",
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "B 블록",
+      "sheet": "building_sheet_62",
+      "buildings": [
+        {
+          "id": "201",
+          "types": [
+            "72X",
+            "96Y",
+            "110Z"
+          ],
+          "image": "building_6201",
+          "source": "synthetic"
+        },
+        {
+          "id": "202",
+          "types": [
+            "96Y",
+            "72X"
+          ],
+          "image": "building_6202",
+          "source": "synthetic"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "C 블록",
+      "sheet": "building_sheet_62",
+      "buildings": [
+        {
+          "id": "301",
+          "types": [
+            "72X",
+            "96Y",
+            "110Z"
+          ],
+          "image": "building_6201",
+          "source": "synthetic"
+        },
+        {
+          "id": "302",
+          "types": [
+            "96Y",
+            "72X"
+          ],
+          "image": "building_6202",
+          "source": "synthetic"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "어떤 현장인가요?",
+      "answer": [
+        {
+          "text": "실제 분양 안내가 아닌 다른 현장 데이터 교체를 확인하기 위한 테스트입니다."
+        }
+      ],
+      "source": "synthetic"
+    },
+    {
+      "question": "평형은 몇 가지인가요?",
+      "answer": [
+        {
+          "text": "실제 분양 안내가 아닌 다른 현장 데이터 교체를 확인하기 위한 테스트입니다."
+        }
+      ],
+      "source": "synthetic"
+    },
+    {
+      "question": "블록은 어떻게 선택하나요?",
+      "answer": [
+        {
+          "text": "실제 분양 안내가 아닌 다른 현장 데이터 교체를 확인하기 위한 테스트입니다."
+        }
+      ],
+      "source": "synthetic"
+    },
+    {
+      "question": "견본주택은 어디인가요?",
+      "answer": [
+        {
+          "text": "실제 분양 안내가 아닌 다른 현장 데이터 교체를 확인하기 위한 테스트입니다."
+        }
+      ],
+      "source": "synthetic"
+    },
+    {
+      "question": "상담은 어떻게 하나요?",
+      "answer": [
+        {
+          "text": "실제 분양 안내가 아닌 다른 현장 데이터 교체를 확인하기 위한 테스트입니다."
+        }
+      ],
+      "source": "synthetic"
+    }
+  ],
+  "sources": {
+    "synthetic": {
+      "kind": "test-fixture",
+      "reference": "구조 검증용 가상 데이터. 실제 분양·가격·시설 정보 아님."
+    }
+  },
+  "forbidden_terms": [
+    "가상 솔빛 타운"
+  ]
+}

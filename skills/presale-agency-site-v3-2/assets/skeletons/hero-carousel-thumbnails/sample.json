@@ -1,0 +1,32 @@
+{
+  "fixture": "second-property",
+  "home_hero": {
+    "slides": [
+      {
+        "desktop_asset": "carousel-exterior",
+        "mobile_asset": "carousel-exterior-mobile",
+        "alt": "가상 단지 외관"
+      },
+      {
+        "desktop_asset": "carousel-garden",
+        "mobile_asset": "carousel-garden-mobile",
+        "alt": "가상 단지 조경"
+      },
+      {
+        "desktop_asset": "carousel-night",
+        "mobile_asset": "carousel-night-mobile",
+        "alt": "가상 단지 야경"
+      },
+      {
+        "desktop_asset": "carousel-plaza",
+        "mobile_asset": "carousel-plaza-mobile",
+        "alt": "가상 단지 중앙광장"
+      },
+      {
+        "desktop_asset": "carousel-entry",
+        "mobile_asset": "carousel-entry-mobile",
+        "alt": "가상 단지 출입구"
+      }
+    ]
+  }
+}

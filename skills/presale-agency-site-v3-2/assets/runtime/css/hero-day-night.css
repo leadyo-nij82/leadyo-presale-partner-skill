@@ -1,0 +1,208 @@
+#s-top[data-hero-night-start] {
+  --hero-photo-x: 50%;
+  --hero-photo-y: 57%;
+}
+#s-top[data-hero-night-start][data-sky-mobile] {
+  --hero-photo-x: 55%;
+  --hero-photo-y: 50%;
+}
+#s-top[data-hero-night-start][data-hero-overlay] {
+  --hero-overlay-offset: var(--site-header-height, 72px);
+}
+#s-top[data-hero-night-start] .hero-bg img {
+  object-position: var(--hero-photo-x) var(--hero-photo-y);
+}
+
+#s-top > .hero-time-toggle {
+  position: absolute;
+  z-index: 2;
+  inset: auto auto 37px var(--hero-copy-inset, 18px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#s-top > .hero-time-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+#s-top .hero-time-toggle-state {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  vertical-align: middle;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 50%;
+  color: #dbe5f0;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 85%));
+}
+#s-top .hero-time-toggle-state svg {
+  width: 21px;
+  height: 21px;
+}
+#s-top:not(.is-night-hero) .hero-time-toggle .hero-time-icon-day,
+#s-top.is-night-hero .hero-time-toggle .hero-time-icon-night {
+  display: none;
+}
+#s-top .hero-time-toggle:hover .hero-time-toggle-state {
+  border-color: rgb(255 255 255 / 72%);
+  color: #fff;
+}
+
+#s-top .hero-meteors,
+#s-top .hero-sunlight {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #s-top:not(.is-night-hero) .hero-sunlight {
+    --sunlight-origin: -40% -18%;
+    --sunlight-bearing: 104deg;
+    --sunlight-sky: ellipse 67% 54% at 23% 20%;
+    --sunlight-header-fade: max(0px, calc(var(--site-header-height, 72px) - var(--hero-overlay-offset, var(--site-header-height, 72px))));
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    container-type: size;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent var(--sunlight-header-fade), #000 calc(var(--sunlight-header-fade) + 44px));
+    pointer-events: none;
+  }
+  #s-top .hero-sunlight > span {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    mask-image: linear-gradient(108deg, #000 22%, rgb(0 0 0 / 80%) 39%, transparent 72%);
+    mask-size: 180% 100%;
+    mask-position: right top;
+    mask-repeat: no-repeat;
+  }
+  #s-top .hero-sunlight > :nth-child(2) {
+    --sunlight-ray-offset: 4deg;
+    --sunlight-ray-width: 5.8deg;
+    --sunlight-ray-strength: .32;
+    --sunlight-ray-color: 255 247 228;
+  }
+  #s-top .hero-sunlight > :nth-child(3) {
+    --sunlight-ray-offset: 8deg;
+    --sunlight-ray-width: 4.6deg;
+    --sunlight-ray-strength: .13;
+    --sunlight-ray-color: 255 244 221;
+  }
+  #s-top .hero-sunlight.is-sky-animating > span {
+    animation: hero-sunlight-cycle var(--sky-period) ease-in-out var(--sky-delay) both;
+  }
+  #s-top .hero-sunlight > span::before {
+    /* Match the daytime image's cover crop so the rays stay with its clouds. */
+    --ray-width: var(--sunlight-ray-width, 5deg);
+    --ray-strength: var(--sunlight-ray-strength, .18);
+    --ray-color: var(--sunlight-ray-color, 255 249 234);
+    content: "";
+    position: absolute;
+    width: max(100%, calc(100cqh * var(--sunlight-photo-ratio, 1.6)));
+    height: max(100%, calc(100cqw / var(--sunlight-photo-ratio, 1.6)));
+    left: var(--hero-photo-x);
+    top: var(--hero-photo-y);
+    transform: translate(calc(-1 * var(--hero-photo-x)), calc(-1 * var(--hero-photo-y)));
+    background: conic-gradient(from calc(var(--sunlight-bearing) + var(--sunlight-ray-offset, 0deg)) at var(--sunlight-origin),
+      transparent 0deg,
+      rgb(var(--ray-color) / var(--ray-strength)) calc(var(--ray-width) * .44),
+      rgb(var(--ray-color) / calc(var(--ray-strength) * .45)) calc(var(--ray-width) * .74),
+      transparent var(--ray-width));
+    mask-image: radial-gradient(var(--sunlight-sky),
+      #000 12%, rgb(0 0 0 / 76%) 43%, rgb(0 0 0 / 30%) 68%, transparent 95%);
+  }
+  @media (max-width: 1000px) {
+    #s-top[data-sky-mobile]:not(.is-night-hero) .hero-sunlight {
+      --sunlight-origin: -43% -22%;
+      --sunlight-bearing: 117.5deg;
+      --sunlight-sky: ellipse 80% 45% at 28% 28%;
+    }
+  }
+  #s-top.is-night-hero .hero-meteors {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+  }
+  #s-top .hero-meteors > span {
+    --meteor-travel: -64px, 30px;
+    position: absolute;
+    top: calc(var(--hero-overlay-offset, 0px) + var(--meteor-top));
+    left: var(--meteor-left);
+    width: 88px;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #fff, rgb(183 213 255 / 65%) 24%, transparent);
+    filter: drop-shadow(0 0 2px rgb(193 219 255 / 65%));
+    opacity: 0;
+    transform-origin: left center;
+  }
+  #s-top .hero-meteors.is-sky-animating > span {
+    animation: hero-meteor-pass var(--sky-period) linear var(--sky-delay) both;
+  }
+  #s-top .hero-meteors > :nth-child(1) {
+    --meteor-left: 57%;
+    --meteor-top: 22px;
+  }
+  #s-top .hero-meteors > :nth-child(2) {
+    --meteor-left: 92%;
+    --meteor-top: 55px;
+  }
+  #s-top .hero-meteors > :nth-child(3) {
+    --meteor-left: 82%;
+    --meteor-top: 19px;
+  }
+  #s-top .hero-meteors > :nth-child(4) {
+    --meteor-left: 67%;
+    --meteor-top: 29px;
+  }
+  @media (max-width: 1000px) {
+    #s-top .hero-meteors > span {
+      --meteor-travel: -34px, 16px;
+      width: 52px;
+    }
+    #s-top .hero-meteors > :nth-child(1) {
+      --meteor-left: 29%;
+      --meteor-top: 13px;
+    }
+    #s-top .hero-meteors > :nth-child(2) {
+      --meteor-left: 89%;
+      --meteor-top: 28px;
+    }
+    #s-top .hero-meteors > :nth-child(3) {
+      --meteor-left: 68%;
+      --meteor-top: 12px;
+    }
+    #s-top .hero-meteors > :nth-child(4) {
+      --meteor-left: 48%;
+      --meteor-top: 14px;
+    }
+  }
+  @media (min-aspect-ratio: 2/1) {
+    #s-top .hero-meteors > :nth-child(1) { --meteor-left: 91%; }
+    #s-top .hero-meteors > :nth-child(3) { --meteor-left: 86%; }
+    #s-top .hero-meteors > :nth-child(4) { --meteor-left: 81%; }
+  }
+}
+@keyframes hero-sunlight-cycle {
+  0% { opacity: 0; mask-position: right top; }
+  28% { opacity: .82; mask-position: 20% top; }
+  45% { mask-position: left top; }
+  52%, 100% { opacity: 0; mask-position: left top; }
+}
+@keyframes hero-meteor-pass {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-25deg) scaleX(.45); }
+  2.2% { opacity: .78; }
+  5.7% { opacity: .4; }
+  8%, 100% { opacity: 0; transform: translate(var(--meteor-travel)) rotate(-25deg); }
+}

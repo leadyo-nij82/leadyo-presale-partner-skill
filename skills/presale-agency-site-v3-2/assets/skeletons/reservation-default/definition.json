@@ -1,0 +1,47 @@
+{
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "conditions": {
+    "min_images": 0
+  },
+  "status": "active",
+  "recommendations": [],
+  "on_mismatch": "적용 페이지와 필요한 자료를 확인한다.",
+  "id": "reservation-default",
+  "name": "방문예약 기본형",
+  "category": "reservation",
+  "pages": [
+    "index.html",
+    "reserve.html"
+  ],
+  "sections": [
+    "consultation-2",
+    "consultation"
+  ],
+  "templates": {
+    "basic/index.html/consultation": "template.html",
+    "basic/index.html/consultation-2": "template.html",
+    "basic/reserve.html/consultation": "template.html",
+    "premium/index.html/consultation": "template.html",
+    "premium/index.html/consultation-2": "template.html",
+    "premium/reserve.html/consultation": "template.html"
+  },
+  "behavior": {
+    "desktop": "홈에서는 위아래, 방문예약 페이지에서는 설명과 폼을 나란히 배치",
+    "mobile": "제목·설명 아래에 입력폼 배치"
+  },
+  "adjustable": [
+    "제목",
+    "설명",
+    "섹션과 폼 영역 간격"
+  ]
+}

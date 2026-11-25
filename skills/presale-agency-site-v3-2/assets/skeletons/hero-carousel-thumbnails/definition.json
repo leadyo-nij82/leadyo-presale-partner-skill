@@ -1,0 +1,47 @@
+{
+  "id": "hero-carousel-thumbnails",
+  "name": "히어로 캐러셀 썸네일형",
+  "category": "hero",
+  "version": "3.2",
+  "layouts": [
+    "mobile-fixed",
+    "desktop-expanded"
+  ],
+  "pages": [
+    "index.html"
+  ],
+  "sections": [
+    "s-top"
+  ],
+  "templates": {
+    "basic/index.html/s-top": "template.html",
+    "premium/index.html/s-top": "template.html"
+  },
+  "css": "style.css",
+  "sample": "sample.json",
+  "inputs": {
+    "required": [
+      "home_hero.slides[].desktop_asset"
+    ],
+    "optional": [
+      "home_hero.slides[].mobile_asset",
+      "home_hero.slides[].alt",
+      "home_hero.carousel_interval_ms"
+    ]
+  },
+  "conditions": {},
+  "behavior": {
+    "desktop": "하단 좌측 썸네일로 장면 선택",
+    "mobile": "하단 도트와 터치 스와이프"
+  },
+  "adjustable": [
+    "장면별 PC·모바일 이미지",
+    "자동 전환 간격",
+    "브라우저 높이에 맞춘 배치"
+  ],
+  "on_mismatch": "승인된 장면 이미지 2~5장을 설정한다.",
+  "status": "active",
+  "manual_only": true,
+  "recommendations": [],
+  "base_style": "hero-carousel-dots"
+}

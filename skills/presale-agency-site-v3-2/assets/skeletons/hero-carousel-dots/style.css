@@ -1,0 +1,219 @@
+__SCOPE__ {
+  --carousel-chrome: 0px;
+  --carousel-inline: clamp(22px, 5.3vw, 96px);
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: max(0px, calc(100vh - var(--carousel-chrome)));
+  min-height: max(0px, calc(100dvh - var(--carousel-chrome)));
+  height: auto;
+  aspect-ratio: auto;
+  padding: clamp(34px, 9dvh, 104px) var(--carousel-inline) clamp(16px, 3dvh, 28px);
+  overflow: hidden;
+  background: #0c1822;
+  touch-action: pan-y pinch-zoom;
+}
+__SCOPE__ > .hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+__SCOPE__ > .hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(5 17 24 / 70%) 0%, rgb(5 17 24 / 27%) 41%, transparent 64%, rgb(5 17 24 / 72%) 100%);
+  pointer-events: none;
+}
+__SCOPE__ .hero-carousel-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+__SCOPE__ .hero-carousel-slide[data-leaving],
+__SCOPE__ .hero-carousel-slide[data-active] {
+  visibility: visible;
+}
+__SCOPE__ .hero-carousel-slide picture,
+__SCOPE__ .hero-carousel-slide img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+__SCOPE__ .hero-carousel-slide img {
+  object-fit: cover;
+  object-position: center;
+}
+__SCOPE__ > .hero-carousel-copy,
+__SCOPE__ > .hero-carousel-footer {
+  position: relative;
+  z-index: 1;
+}
+__SCOPE__ > .hero-carousel-copy {
+  align-self: center;
+  max-width: min(100%, 680px);
+}
+__SCOPE__ .hero-carousel-copy > .hero-sub,
+__SCOPE__ .hero-carousel-copy > .hero-title,
+__SCOPE__ .hero-carousel-footer > .hero-note {
+  position: static;
+  max-width: none;
+  text-align: center;
+  inset: auto;
+  margin: 0;
+  transform: none;
+  color: #fff;
+  text-shadow: 0 2px 14px #0b1722a6;
+}
+__SCOPE__ .hero-carousel-copy > .hero-sub {
+  font-size: var(--hero-description-size);
+  line-height: 1.35;
+}
+__SCOPE__ .hero-carousel-copy > .hero-title {
+  margin-top: 8px;
+  font-size: clamp(32px, 4.7vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+__SCOPE__ .hero-carousel-copy > .hero-sale-points {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 500px);
+  max-width: none;
+  margin: clamp(18px, 3.4dvh, 32px) auto 0;
+  padding: 0;
+  transform: none;
+}
+__SCOPE__ .hero-carousel-copy > .hero-sale-points > div {
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 9px 4px 0;
+  border: 0;
+  border-top: 1px solid #ffffff7d;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 9px #0b1722d9;
+}
+__SCOPE__ .hero-carousel-copy > .hero-sale-points > div > span,
+__SCOPE__ .hero-carousel-copy > .hero-sale-points > div > strong {
+  display: block;
+  color: inherit;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+__SCOPE__ .hero-carousel-copy > .hero-sale-points > div > span {
+  margin: 0 0 3px;
+  font-size: clamp(11px, 1.1vw, 14px);
+  line-height: 1.3;
+  font-weight: 500;
+}
+__SCOPE__ .hero-carousel-copy > .hero-sale-points > div > strong {
+  font-size: clamp(14px, 1.8vw, 23px);
+  line-height: 1.18;
+  font-weight: 700;
+}
+__SCOPE__ .hero-carousel-copy .hero-benefit-caption {
+  color: #fff;
+  text-align: center;
+}
+__SCOPE__ > .hero-carousel-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+__SCOPE__ .hero-carousel-footer > .hero-note {
+  font-size: clamp(11px, 1.1vw, 13px);
+  line-height: 1.35;
+  text-align: center;
+}
+__SCOPE__ .hero-carousel-controls {
+  display: none;
+}
+__SCOPE__[data-hero-carousel-ready] .hero-carousel-controls {
+  display: inline-flex;
+  max-width: 100%;
+}
+__SCOPE__ .hero-carousel-choices {
+  display: flex;
+  align-items: center;
+}
+__SCOPE__ .hero-carousel-choice {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: clamp(39px, 11vw, 44px);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+__SCOPE__ .hero-carousel-choice:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+__SCOPE__ .hero-carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 20px;
+  background: #ffffff8c;
+}
+__SCOPE__ .hero-carousel-choice[aria-current="true"] .hero-carousel-dot {
+  background: #fff;
+}
+__SCOPE__ .hero-carousel-thumbnail {
+  display: none;
+}
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) > .hero-bg::after {
+    background: linear-gradient(90deg, rgb(5 17 24 / 64%), rgb(5 17 24 / 34%) 37%, transparent 72%), linear-gradient(0deg, rgb(5 17 24 / 70%), transparent 37%);
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) > .hero-carousel-copy {
+    align-self: flex-start;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hero-carousel-copy > .hero-sub,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hero-carousel-copy > .hero-title,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hero-carousel-copy > .hero-sale-points > div,
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hero-carousel-copy .hero-benefit-caption {
+    text-align: left;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hero-carousel-copy > .hero-sale-points {
+    margin-inline: 0;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .hero-carousel-copy > .hero-sale-points > div {
+    padding-inline: 0 7px;
+  }
+}
+@media (max-width: 1000px) {
+  __SCOPE__ {
+    padding-block-start: clamp(24px, 7dvh, 58px);
+  }
+}
+@media (max-height: 560px) {
+  __SCOPE__ {
+    gap: 12px;
+    padding-top: 20px;
+  }
+  __SCOPE__ .hero-carousel-copy > .hero-title {
+    font-size: clamp(27px, 4vw, 46px);
+  }
+}
