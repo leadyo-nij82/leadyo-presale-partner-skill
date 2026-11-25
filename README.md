@@ -10,7 +10,7 @@ GitHub 초대를 수락한 계정으로 로그인하세요. Codex는 데스크�
 
 ```text
 아래 GitHub 주소에서 [파트너용] 리드요 분양홈페이지 제작 v3.2를 설치하고, 스켈레톤 라이브러리를 열어줘.
-https://github.com/nij82/leadyo-presale-skill/tree/v3.2-partner.2/skills/presale-agency-site-partner-v3-2
+https://github.com/nij82/leadyo-presale-partner-skill/tree/v3.2-partner.2/skills/presale-agency-site-partner-v3-2
 
 현재 사용하는 앱과 운영체제에 맞춰 개인 스킬 폴더에 설치해줘. 이전 파트너판이 있으면 기존 편집값과 이력을 보관할 수 있도록 v3.2를 별도 폴더에 설치해줘. 새 폴더 바로 안에 SKILL.md가 있는지 확인해줘.
 Python과 필요한 패키지를 확인해 빠진 것만 준비해줘. Windows에서는 실행 세션에 PYTHONUTF8=1을 설정해줘.
@@ -18,7 +18,7 @@ Python과 필요한 패키지를 확인해 빠진 것만 준비해줘. Windows�
 마지막으로 설치한 위치, 새 대화에서 쓸 명령, 미리보기 주소와 화면 확인 결과를 알려줘.
 ```
 
-도구가 저장소를 열 수 없으면 설치 ZIP을 내려받아 현재 작업 폴더에 넣고 **“이 ZIP으로 설치하고 미리보기를 열어줘”**라고 보내세요. [파트너용 v3.2 설치 ZIP](https://github.com/nij82/leadyo-presale-skill/releases/download/v3.2-partner.2/presale-agency-site-partner-v3-2.zip)
+도구가 저장소를 열 수 없으면 설치 ZIP을 내려받아 현재 작업 폴더에 넣고 **“이 ZIP으로 설치하고 미리보기를 열어줘”**라고 보내세요. [파트너용 v3.2 설치 ZIP](https://github.com/nij82/leadyo-presale-partner-skill/releases/download/v3.2-partner.2/presale-agency-site-partner-v3-2.zip)
 
 ## 2. 새 대화에서 설치 확인하기
 
