@@ -37,6 +37,6 @@ __SCOPE__ > .community-intro + .source-gallery .source-gallery-caption {
     margin-bottom: 32px;
   }
   __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .community-intro h2 {
-    font-size: 44px;
+    font-size: 36px;
   }
 }

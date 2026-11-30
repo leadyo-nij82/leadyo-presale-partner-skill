@@ -83,7 +83,7 @@ def run():
                     point['icon'] for point in data['benefit_points'][:-1]
                 ]
                 assert cards[0].select_one('.benefit-copy-mobile').get_text() == 'First line 0\nSecond line 0'
-                assert home.select_one('#s-premium a[data-image-kind=diagram][data-image-lightbox]')
+                assert home.select_one('#s-premium a[data-image-kind=diagram]:not([href], [data-image-lightbox])')
                 assert home.select_one('#s-premium div[data-static-gallery-image]')
                 assert [node['data-gallery-item-fit'] for node in home.select('#s-premium [data-gallery-item-fit]')] == ['contain', 'cover']
                 assert 'Promotional illustration' in home.select_one('#s-premium .gallery-section-notices').get_text()

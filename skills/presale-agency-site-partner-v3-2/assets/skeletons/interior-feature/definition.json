@@ -2,7 +2,8 @@
   "id": "interior-feature",
   "name": "인테리어 대표 이미지형",
   "category": "interior",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "INTERIOR-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

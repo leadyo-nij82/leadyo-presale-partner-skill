@@ -2,7 +2,8 @@
   "id": "community-expanded",
   "name": "커뮤니티 확장형",
   "category": "community",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "COMMUNITY-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

@@ -1,4 +1,1 @@
 /* Visual editor overrides. Sample copy/images live in editor.json. */
-@layer skeleton-editor {
-__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-e6953a07fccb3f52"]{margin-top:36px !important}
-}

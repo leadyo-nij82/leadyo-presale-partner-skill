@@ -12,7 +12,7 @@ __SCOPE__ .community-chapter-label {
   font-weight: 700;
 }
 __SCOPE__ .community-chapter .source-gallery-item figcaption {
-  margin: 0 0 16px;
+  margin: 16px 0 0;
   text-align: center;
 }
 __SCOPE__ .community-chapter .source-gallery-link,
@@ -21,6 +21,14 @@ __SCOPE__ > .community-zone > .zone-map {
   margin-inline: auto;
 }
 @media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapter .source-gallery-item {
+    display: flex;
+    flex-direction: column;
+  }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapter .source-gallery-item figcaption {
+    order: -1;
+    margin: 0 0 16px;
+  }
   __SCOPE__:where(body[data-layout="desktop-expanded"] section) .community-chapters {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

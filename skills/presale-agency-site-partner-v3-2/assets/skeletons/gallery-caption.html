@@ -1,0 +1,19 @@
+{% macro gallery_caption(item, hide_secondary_caption=false, intro=false) -%}
+{% set caption_is_title = not item.title and not intro %}
+{% set hide_caption = not caption_is_title and
+  (item.caption == item.title or item.caption == item.description or (hide_secondary_caption and item.title)) %}
+<figcaption{% if intro and hide_caption and not item.stat %} hidden{% endif %}>
+  {% if caption_is_title %}
+  <p class="source-gallery-caption">{{ item.caption }}</p>
+  {% elif not intro %}
+  <h3 class="source-gallery-title">{{ item.title }}</h3>
+  {% endif %}
+  {% if item.stat %}<p class="source-gallery-stat">{{ item.stat }}</p>{% endif %}
+  {% if not intro and item.description %}
+  <p class="source-gallery-description"{% if caption_is_title and item.description == item.caption %} hidden{% endif %}>{{ item.description }}</p>
+  {% endif %}
+  {% if not caption_is_title %}
+  <p class="source-gallery-caption"{% if hide_caption %} hidden{% endif %}>{{ item.caption }}</p>
+  {% endif %}
+</figcaption>
+{%- endmacro %}

@@ -2,7 +2,8 @@
   "id": "landscape-carousel-loop",
   "name": "조경 무한 루프 캐러셀형",
   "category": "landscape",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "LANDSCAPE-TYPE-5",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

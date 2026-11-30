@@ -113,19 +113,51 @@ def role_size(nodes, size, viewport):
 
 def check_units(page, tag):
     units = page.locator('#s-types')
-    role_size(units.locator('.pattern-heading > p').first, 18, tag)
+    description = units.locator('.pattern-heading > p').first
+    role_size(description, 18, tag)
+    width = page.viewport_size['width']
+    mobile = width <= 1000
+    layout = page.locator('body').get_attribute('data-layout')
+    variant = units.get_attribute('data-skeleton')
+    caption_size = 22 if mobile else (20 if layout == 'desktop-expanded' and variant == 'units-default' else 16)
+    assert description.locator('br').count() == 0
+    assert description.evaluate("p => getComputedStyle(p).whiteSpace") == 'nowrap'
+    assert description.evaluate("""p => {
+        const text = document.createRange();
+        text.selectNodeContents(p);
+        return new Set([...text.getClientRects()].filter(rect => rect.width > 0).map(rect => rect.y)).size;
+    }""") == 1
+    if mobile:
+        gap = units.evaluate("""section => section.querySelector('.unit-tabs').getBoundingClientRect().top -
+                               section.querySelector('.pattern-heading > p').getBoundingClientRect().bottom""")
+        expected_gap = 30 if width <= 700 else 20
+        assert abs(gap - expected_gap) < 0.1, (tag, gap, expected_gap)
     active = units.locator('.unit-panel:visible')
     for tab in (units.get_by_role('tab').first, units.get_by_role('tab').last):
         expected = tab.get_attribute('aria-controls')
         tab.click()
         assert active.get_attribute('id') == expected
-        role_size(active.locator('.unit-key > div > span, .unit-spec :is(dt, dd), .unit-area :is(caption, th, td)'), 16, tag)
+        role_size(active.locator('.unit-key > div > span, .unit-spec :is(dt, dd), .unit-area :is(th, td)'), 16, tag)
+        role_size(active.locator('.unit-area > caption'), caption_size, tag)
         role_size(active.locator('.unit-key small'), 18, tag)
         assert '108.2034㎡' in active.inner_text()
         assert active.locator('th[scope=row]').first.evaluate("cell => getComputedStyle(cell).textAlign") == 'left'
         assert active.locator('.unit-area td').first.evaluate("cell => getComputedStyle(cell).textAlign") == 'right'
         assert active.locator('figcaption br').count() == 0
         assert active.locator('.unit-area').evaluate("table => table.scrollWidth <= table.clientWidth + 1")
+
+
+def check_fact_row_spacing(section, tag):
+    cell_spacing = section.locator('.summary-facts > div').evaluate_all("""rows => rows.flatMap(row => {
+        const bounds = row.getBoundingClientRect();
+        const {borderTopWidth, borderBottomWidth} = getComputedStyle(row);
+        return [...row.children].map(cell => {
+            const {top, bottom} = cell.getBoundingClientRect();
+            return [top - bounds.top - parseFloat(borderTopWidth),
+                    bounds.bottom - bottom - parseFloat(borderBottomWidth)];
+        });
+    })""")
+    assert cell_spacing and all(abs(top - bottom) < 0.1 for top, bottom in cell_spacing), (tag, cell_spacing)
 
 
 def check_reservation(page, desktop, upload, tag):
@@ -138,6 +170,7 @@ def check_reservation(page, desktop, upload, tag):
     role_size(page.locator('.consultation-copy h2, #s-directions h2'), 32 if desktop else 28, tag)
     role_size(page.locator('.consultation-copy > p, #s-directions .pattern-heading > p'), 18, tag)
     role_size(directions.locator('.summary-facts :is(dt, dd, a)'), 16, tag)
+    check_fact_row_spacing(directions, tag)
     assert '상상광장' in directions.inner_text()
     href = directions.locator('a').get_attribute('href')
     assert href == 'tel:{{PHONE_TEL}}' if upload else bool(re.fullmatch(r'tel:\d+', href))
@@ -158,9 +191,37 @@ def check_home(page, desktop, desktop_layout, tag):
         }).sort((a,b) => a[0]-b[0])""")
     assert all(a[1] <= b[0] + 1 for a,b in zip(texts,texts[1:])), (tag, 'hero copy overlap', texts)
     role_size(page.locator('#s-sales-benefits > .pattern-heading > p, #s-summary > .pattern-heading > p'), 18, tag)
+    check_fact_row_spacing(page.locator('#s-summary'), tag)
+    narrow = page.viewport_size['width'] <= 700
+    location_gap = page.locator('#s-location').evaluate("""(section, narrow) => {
+        const heading = section.querySelector('.pattern-heading');
+        const description = heading.querySelector('p').getBoundingClientRect();
+        if (narrow) {
+            return section.querySelector('.location-map img').getBoundingClientRect().top - description.bottom;
+        }
+        const map = section.querySelector('.location-map').getBoundingClientRect();
+        return map.left >= heading.getBoundingClientRect().right
+            ? map.left - description.right : map.top - description.bottom;
+    }""", narrow)
+    expected_location_gap = 30 if narrow else 24
+    assert abs(location_gap - expected_location_gap) < 0.1, (tag, location_gap, expected_location_gap)
     role_size(page.locator('#s-sales-benefits .sales-benefits > article > p:not(.benefit-condition)'), 16, tag)
-    page.locator('.faq-item').first.evaluate('item=>item.open=true')
-    role_size(page.locator('#s-faq .faq-answer p').first, 16, tag)
+    faq = page.locator('#s-faq')
+    first_faq = faq.locator('.faq-item').first
+    first_faq.evaluate('item=>item.open=true')
+    role_size(first_faq.locator('.faq-answer p'), 16, tag)
+    if page.viewport_size['width'] <= 1000:
+        role_size(first_faq.locator('.faq-number, .faq-question'), 18, tag)
+        alignment = first_faq.evaluate("""item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer p');
+            return [answer.getBoundingClientRect().left - question.getBoundingClientRect().left,
+                    getComputedStyle(answer).textAlign];
+        }""")
+        assert alignment == [0, 'start'], (tag, alignment)
+        gap = faq.evaluate("""section => section.querySelector('.faq-note').getBoundingClientRect().top -
+                             section.querySelector('.faq-list').getBoundingClientRect().bottom""")
+        assert abs(gap - 16) < 0.1, (tag, gap)
     assert page.locator('[data-leadyo-form]').count() == (1 if desktop_layout else 2)
     role_size(page.locator('.consultation-copy h2'), 32 if desktop else 28, tag)
     header = page.locator('#site-header')

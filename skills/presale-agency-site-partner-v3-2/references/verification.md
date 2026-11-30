@@ -56,7 +56,7 @@ views에는 상품의 **모든 페이지×360/390/1440** 조합이 있어야 한
 
 주야간 전환형은 [주야간 설정 검수](hero-background.md#주야간-전환형)를 수행하고 `interactions.hero_day_night`를 기록한다. 햇살 또는 유성이 있는 경우 모드별 노출·순서와 지연 갱신·탭 비활성화·모션 감소를 확인하고 `interactions.hero_sky_motion`을 기록한다.
 
-동영상이 있는 홈은 PC·모바일에서 실제 소스를 재생해 무음과 채움 영역을 확인하고 `interactions.video_muted_autoplay`를 기록한다. 기본형은 클릭·터치했을 때 소리가 켜지는지, X·바깥 영역·Esc로 닫았을 때 소리가 멈추고 초점이 돌아오는지 확인해 `interactions.video_lightbox_audio_close`를 기록한다.
+동영상이 있는 홈은 PC·모바일에서 실제 소스의 무음 자동재생과 반복을 확인하고 `interactions.video_muted_autoplay`를 기록한다. 섹션 배경을 클릭·터치했을 때 확대나 소리 재생이 일어나지 않는지 확인한다. YouTube 재생 확인 시 화면에 플레이어 면적의 절반보다 많이 표시되도록 스크롤한다.
 
 히어로 캐러셀은 브라우저 높이를 변경하며 이미지, 제목, 조작부, 고지와 모바일 상담 바를 비교한다. 썸네일·도트·방향키·드래그·스와이프와 일시정지를 확인해 `interactions.hero_carousel_navigation`을 기록한다.
 

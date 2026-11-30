@@ -2,7 +2,8 @@
   "id": "buildings-default",
   "name": "동·호수 안내 기본형",
   "category": "buildings",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "BUILDINGS-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

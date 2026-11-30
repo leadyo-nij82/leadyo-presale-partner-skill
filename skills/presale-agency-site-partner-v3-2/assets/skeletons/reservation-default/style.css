@@ -13,6 +13,14 @@ __SCOPE__ .form-preview {
   box-sizing: border-box;
 }
 
+__SCOPE__:where(body[data-layout="mobile-fixed"] *) .consultation-copy {
+  margin-bottom: 24px;
+  text-align: center;
+}
+__SCOPE__:where(body[data-layout="mobile-fixed"].page-home *) .consultation-copy {
+  margin-bottom: 40px;
+}
+
 @media (min-width: 1001px) {
   __SCOPE__:where(body[data-layout="desktop-expanded"]:not(.page-home) *) {
     display: grid;
@@ -28,5 +36,11 @@ __SCOPE__ .form-preview {
   }
   __SCOPE__:where(body[data-layout="desktop-expanded"]:not(.page-home) *) .consultation-copy {
     margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  __SCOPE__ .consultation-copy {
+    margin-bottom: var(--mobile-description-content-gap) !important;
   }
 }

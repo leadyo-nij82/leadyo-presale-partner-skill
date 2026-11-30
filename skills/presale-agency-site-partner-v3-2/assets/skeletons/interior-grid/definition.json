@@ -2,7 +2,8 @@
   "id": "interior-grid",
   "name": "인테리어 균등 갤러리형",
   "category": "interior",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "INTERIOR-TYPE-4",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

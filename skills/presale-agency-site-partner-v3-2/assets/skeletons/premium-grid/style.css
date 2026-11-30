@@ -11,7 +11,7 @@ __SCOPE__:where(#s-premium) .source-gallery-item:first-child .source-gallery-lin
 }
 __SCOPE__:where(#s-premium) .source-gallery-item:first-child .source-gallery-link > img[data-media-role="photo"] {
   height: 100%;
-  object-fit: var(--premium-item-fit, var(--premium-section-fit, contain));
+  object-fit: var(--premium-item-fit, var(--premium-section-fit, cover));
 }
 
 @media (min-width: 1001px) {
@@ -42,6 +42,7 @@ __SCOPE__[data-gallery-photo-fit] .source-gallery-link {
   aspect-ratio: 16 / 10;
   overflow: hidden;
 }
+__SCOPE__[data-gallery-photo-fit="contain"] { --premium-section-fit: contain; }
 __SCOPE__[data-gallery-photo-fit="cover"] .source-gallery-link[data-image-kind="photo"],
 __SCOPE__[data-gallery-photo-fit="cover"] .source-gallery-link[data-image-kind="image-cut"],
 __SCOPE__[data-gallery-photo-fit="cover"] .source-gallery-link[data-image-kind="render"],

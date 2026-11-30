@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" data-theme="light">
+  <defs>
+    <linearGradient id="light" x2="100%" y2="100%">
+      <stop stop-color="#f0f5f8"/>
+      <stop offset="1" stop-color="#dce8f0"/>
+    </linearGradient>
+    <linearGradient id="dark" x2="100%" y2="100%">
+      <stop stop-color="#162b44"/>
+      <stop offset="1" stop-color="#203f5d"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .background { fill: url(#light); }
+    .tile { fill: #f8fbfd; stroke: #c3d4e1; }
+    .icon { stroke: #426b87; }
+    .label { fill: #34556b; }
+    [data-theme="dark"] .background { fill: url(#dark); }
+    [data-theme="dark"] .tile { fill: #254768; stroke: #466786; }
+    [data-theme="dark"] .icon { stroke: #d7e8f5; }
+    [data-theme="dark"] .label { fill: #d7e8f5; }
+  </style>
+  <rect class="background" width="100%" height="100%"/>
+  <svg width="100%" height="100%" viewBox="0 0 320 80">
+    <rect class="tile" x="82" y="20" width="40" height="40" rx="10"/>
+    <g class="icon" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="91" y="31" width="22" height="18" rx="2.5"/>
+      <path d="m92 45 5.5-5.5 4.5 4.5 3-3 7 7"/>
+      <circle cx="107" cy="36" r="1.5"/>
+    </g>
+    <text class="label" x="134" y="46" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Sample Image</text>
+  </svg>
+</svg>

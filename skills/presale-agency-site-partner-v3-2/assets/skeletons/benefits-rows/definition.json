@@ -2,7 +2,8 @@
   "id": "benefits-rows",
   "name": "혜택 설명 목록형",
   "category": "benefits",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "BENEFITS-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

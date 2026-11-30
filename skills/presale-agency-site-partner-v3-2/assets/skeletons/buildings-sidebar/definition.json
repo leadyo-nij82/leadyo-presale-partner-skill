@@ -2,7 +2,8 @@
   "id": "buildings-sidebar",
   "name": "동 선택 병렬형",
   "category": "buildings",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "BUILDINGS-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"
@@ -37,7 +38,7 @@
     "현장 콘텐츠"
   ],
   "on_mismatch": "오류와 지원 대안을 표시한다. 자동 대체하지 않는다.",
-  "status": "active",
+  "status": "deprecated",
   "recommendations": [
     {
       "metric": "count",

@@ -2,7 +2,8 @@
   "id": "siteplan-wide",
   "name": "배치도 전체폭형",
   "category": "siteplan",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "SITEPLAN-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

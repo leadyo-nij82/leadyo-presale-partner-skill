@@ -7,6 +7,7 @@ from urllib.parse import urlparse,parse_qs,urlencode
 import editor_contract as ec
 import skeletons
 import page_hero
+import preview_cache
 import video_section as video
 ROOT=ec.ROOT
 GUARD=threading.Lock()
@@ -17,10 +18,10 @@ def atomic(path,body):
   os.replace(name,path)
  finally:
   if os.path.exists(name):os.unlink(name)
-def edit_folder(ident):
+def edit_folder(ident,catalog=None):
  preset=page_hero.preset_folder(ROOT,ident)
  if preset is not None:return preset
- catalog=skeletons.registry()
+ if catalog is None:catalog=skeletons.registry()
  if ident not in catalog:raise ValueError('알 수 없는 스켈레톤')
  return catalog[ident]['_folder']
 
@@ -29,7 +30,7 @@ def video_markup(ident, sample):
  video.require(ident in video.TYPES,'동영상 유형을 선택하세요.')
  video.validate_sample(sample)
  src='/api/video-file?'+urlencode({'id':ident,'file':sample['file']}) if 'file' in sample else ''
- return video.player_markup(sample,ident,src)
+ return video.player_markup(sample,src)
 
 def find_video_file(ident, file_id, staging):
  video.require(ident in video.TYPES,'동영상 유형을 선택하세요.')
@@ -157,9 +158,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
   if path is not None:return self.serve_mp4(path)
   if u.path=='/api/releases':return self.reply(200,{'job':JOB,'next_version':manager.next_version(ROOT),'releases':json.loads((ROOT/'releases.json').read_text()) if (ROOT/'releases.json').exists() else []})
   if u.path=='/api/history':
-   try:folder=edit_folder(parse_qs(u.query).get('id',[''])[0])
+   catalog=skeletons.registry()
+   try:folder=edit_folder(parse_qs(u.query).get('id',[''])[0],catalog)
    except ValueError as e:return self.reply(400,{'error':str(e)})
-   return self.reply(200,{'history':[{k:v for k,v in r.items() if k!='data'} for r in reversed(manager.records(folder))]})
+   archived=[{key:row[key] for key in ('id','code','name')} for row in catalog.values()
+             if row.get('status')=='deprecated' and any((row['_folder']/'history').glob('*.json'))]
+   return self.reply(200,{'history':[{k:v for k,v in r.items() if k!='data'} for r in reversed(manager.records(folder))],
+                          'archived':archived})
   if u.path=='/api/export':return self.reply(400,{'error':'검증 후 버전 발행을 이용하세요.'})
   if u.path=='/api/download':
    name=parse_qs(u.query).get('file',[''])[0]
@@ -219,11 +224,10 @@ def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--preview',type=Path,required=True);p.add_argument('--port',type=int,default=8941);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='editor-video-') as staging:
   preview = a.preview.resolve()
-  version_file = preview / 'preview-version.txt'
-  if not version_file.is_file() or version_file.read_text(encoding='utf-8').strip() != skeletons.VERSION:
+  if not preview_cache.is_current(preview, ROOT, skeletons.VERSION):
    preview = Path(staging) / 'preview'
    subprocess.run([sys.executable, str(ROOT/'scripts/build_editor_preview.py'), '--out', str(preview)], check=True)
-  for name in ['index.html','editor.js','editor.css','detail-editor.js']:shutil.copyfile(ROOT/'assets/editor'/name,preview/name)
+  for name in ['index.html','editor.js','editor.css','detail-editor.js','library.js','leadyo-logo.svg']:shutil.copyfile(ROOT/'assets/editor'/name,preview/name)
   shutil.copytree(ROOT/'assets/editor/thumbnails',preview/'thumbnails',dirs_exist_ok=True)
   shutil.copytree(ROOT/'assets/editor/astryx',preview/'astryx',dirs_exist_ok=True)
   http.server.ThreadingHTTPServer.request_queue_size=64

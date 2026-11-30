@@ -117,7 +117,6 @@ body[data-layout=desktop-expanded] #main .faq-number{font-size:19px!important;co
  body[data-layout=desktop-expanded] #main #s-complex>.ly-pattern{padding:0}
  body[data-layout=desktop-expanded] #main #s-complex>.ly-pattern+.ly-pattern{margin-top:24px}
  body[data-layout=desktop-expanded] #main #s-complex>#s-landscape{padding:48px}
- body[data-layout=desktop-expanded] #main #s-landscape .source-gallery-item{background:transparent}
 }
 @media(max-width:1000px){
  body[data-layout=desktop-expanded] #main .source-gallery-caption{font-size:18px}
@@ -155,13 +154,6 @@ body[data-layout=desktop-expanded] #main .faq-number{font-size:19px!important;co
  #main #s-community .community-plans .source-gallery-link{height:280px}
 }
 
-#main .building-price-note:has(+ .building-disclaimer) {
-  margin-bottom: 0;
-}
-#main .building-price-note + .building-disclaimer {
-  margin-top: 0 !important;
-}
-
 #main #s-community > .pattern-heading .community-section-label {
   display: block;
   margin-bottom: 10px;
@@ -193,6 +185,9 @@ body[data-layout] #main #s-community > .pattern-heading:has(> .community-section
   --landscape-surface: #f4f7f6;
   background-color: var(--landscape-surface);
   border-image: linear-gradient(var(--landscape-surface) 0 0) 1 / 0 100vmax / 0 100vmax;
+}
+#main #s-landscape .source-gallery-item {
+  background-color: transparent;
 }
 
 #main #s-landscape img[data-landscape-frame="wide"] {
@@ -317,6 +312,34 @@ body[data-layout] #main #s-types.types-heading-band + #s-type-list {
   }
   #main section[data-skeleton^="units-"] .unit-plan + .unit-area > caption {
     padding-top: 16px;
+  }
+}
+
+/* Use the same description-to-map spacing for stacked and side-by-side layouts. */
+#main #s-location[data-skeleton] {
+  --location-copy-map-gap: 24px;
+}
+body[data-layout="mobile-fixed"] #main #s-location[data-skeleton] > .pattern-heading,
+body[data-layout="desktop-expanded"] #main #s-location[data-skeleton]:where(:not([data-skeleton="location-split"])) > .pattern-heading {
+  margin-block-end: var(--location-copy-map-gap) !important;
+}
+@media (max-width: 1000px) {
+  body[data-layout="desktop-expanded"].home-parity #main #s-location[data-skeleton] {
+    --location-grid-row-gap: 24px;
+    row-gap: var(--location-grid-row-gap);
+  }
+  body[data-layout="desktop-expanded"].home-parity #main #s-location[data-skeleton] > .pattern-heading {
+    /* The grid already contributes part of the gap above the map. */
+    margin-block-end: calc(var(--location-copy-map-gap) - var(--location-grid-row-gap)) !important;
+  }
+}
+@media (max-width: 700px) {
+  body[data-layout] #main #s-location[data-skeleton] {
+    /* The map border adds 6px above the image. */
+    --location-copy-map-gap: calc(var(--mobile-description-content-gap) - 6px);
+  }
+  body[data-layout="desktop-expanded"].home-parity #main #s-location[data-skeleton] {
+    --location-grid-row-gap: 28px;
   }
 }
 

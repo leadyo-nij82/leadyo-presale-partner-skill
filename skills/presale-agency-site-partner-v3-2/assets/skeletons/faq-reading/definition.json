@@ -2,7 +2,8 @@
   "id": "faq-reading",
   "name": "FAQ 읽기 집중형",
   "category": "faq",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "FAQ-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

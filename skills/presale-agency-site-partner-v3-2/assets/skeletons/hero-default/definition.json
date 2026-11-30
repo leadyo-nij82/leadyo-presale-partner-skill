@@ -2,7 +2,8 @@
   "id": "hero-default",
   "name": "히어로 기본형",
   "category": "hero",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "HERO-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

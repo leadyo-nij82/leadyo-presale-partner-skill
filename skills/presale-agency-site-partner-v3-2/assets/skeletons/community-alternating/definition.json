@@ -2,7 +2,8 @@
   "id": "community-alternating",
   "name": "커뮤니티 기본 병렬형",
   "category": "community",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "COMMUNITY-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

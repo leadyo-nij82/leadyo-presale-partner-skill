@@ -53,8 +53,9 @@ if (heroEntry) {
  function syncMenuSelection(){
   const links=menuLinks.filter(a=>a.protocol!=='tel:');
   const current=new URL(location.href);
-  const match=links.find(a=>{const url=new URL(a.href);return url.pathname===current.pathname&&url.hash&&url.hash===current.hash;})
-   ||links.find(a=>{const url=new URL(a.href);return url.pathname===current.pathname&&!url.hash;});
+  const pathOf=url=>url.pathname.replace(/\/index\.html$/,'/');
+  const match=links.find(a=>{const url=new URL(a.href);return pathOf(url)===pathOf(current)&&url.hash&&url.hash===current.hash;})
+   ||links.find(a=>{const url=new URL(a.href);return pathOf(url)===pathOf(current)&&!url.hash;});
   links.forEach(a=>{a.removeAttribute('aria-current');if(a===match)a.setAttribute('aria-current',new URL(a.href).hash?'location':'page');});
  }
  syncMenuSelection();
@@ -71,7 +72,11 @@ if (heroEntry) {
 document.querySelectorAll('.unit-type-viewer').forEach(viewer=>{
  const tabs=[...viewer.querySelectorAll('[role="tab"]')];
  const panels=[...viewer.querySelectorAll('[role="tabpanel"]')];
+ const tabList=viewer.querySelector('.unit-tabs');
+ if(!tabList)return;
+ let selectedIndex=0;
  function select(index,focus=false){
+  selectedIndex=index;
   tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;panels[i].classList.toggle('site-is-hidden',i!==index);});
   if(focus)tabs[index].focus({preventScroll:true});
  }
@@ -93,6 +98,24 @@ document.querySelectorAll('.unit-type-viewer').forEach(viewer=>{
    event.preventDefault();select(next,true);
   });
  });
+ let touchStart;
+ tabList.addEventListener('touchstart',event=>{
+  touchStart=event.touches.length===1?event.touches[0]:null;
+ },{passive:true});
+ tabList.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
+ tabList.addEventListener('touchend',event=>{
+  const start=touchStart;
+  touchStart=null;
+  if(!start||event.touches.length)return;
+  const end=[...event.changedTouches].find(point=>point.identifier===start.identifier);
+  if(!end)return;
+  const horizontal=end.clientX-start.clientX;
+  const vertical=end.clientY-start.clientY;
+  if(Math.abs(horizontal)<40||Math.abs(horizontal)<1.5*Math.abs(vertical))return;
+  event.preventDefault();
+  const step=horizontal<0?1:-1;
+  select((selectedIndex+step+tabs.length)%tabs.length);
+ },{passive:false});
  select(0);
 });
 
@@ -159,11 +182,13 @@ document.querySelectorAll('.gallery-carousel').forEach(carousel => {
     else {
      slide.dataset.loopSlot = slots[distance];
      const link = links[i];
-     const alt = link.querySelector('img').alt;
      const centered = distance === 1;
-     link.setAttribute('aria-label', alt + (centered ? ' 크게 보기' : ' 가운데로 이동'));
-     if (centered) link.setAttribute('aria-haspopup', 'dialog');
-     else link.removeAttribute('aria-haspopup');
+     if (link.hasAttribute('data-image-lightbox')) {
+      const alt = link.querySelector('img').alt;
+      link.setAttribute('aria-label', alt + (centered ? ' 크게 보기' : ' 가운데로 이동'));
+      if (centered) link.setAttribute('aria-haspopup', 'dialog');
+      else link.removeAttribute('aria-haspopup');
+     }
     }
    });
    position.textContent = (index + 1) + ' / ' + slides.length;
@@ -183,7 +208,7 @@ document.querySelectorAll('.gallery-carousel').forEach(carousel => {
   }
 
   track.addEventListener('click', event => {
-   const link = event.target.closest('.source-gallery-link');
+   const link = event.target.closest('.source-gallery-link[data-image-lightbox]');
    const slot = link?.closest('figure')?.dataset.loopSlot;
    if (slot !== 'previous' && slot !== 'next') return;
    event.preventDefault();

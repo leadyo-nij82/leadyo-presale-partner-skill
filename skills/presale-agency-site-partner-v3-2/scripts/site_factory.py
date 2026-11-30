@@ -19,6 +19,7 @@ from upload_contract import asset_paths, delivery, dimensions, set_image_dimensi
 ROOT=Path(__file__).resolve().parents[1]
 PAGES={'basic':['index.html','reserve.html'],'premium':['index.html','overview.html','location.html','premium.html','complex.html','units.html','community.html','faq.html','reserve.html']}
 TOKEN=re.compile(r'@@([TAC]):([\w-]+)@@')
+HELP_SLOTS={'s_building_86','s_types_183'}
 class Invalid(ValueError):pass
 def need(ok,msg):
  if not ok:raise Invalid(msg)
@@ -145,7 +146,8 @@ def render(data,base):
  def buildings():
   bs=data['blocks'];b=bs[0];n=b['buildings'][0];out='<div class="building-tabs" role="tablist" aria-label="블록 선택"'+(' hidden' if len(bs)==1 else '')+'>'
   out+=''.join(f'<button type="button" role="tab" id="block-tab-{x["id"]}" data-block="{x["id"]}" aria-controls="building-panel" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}">{e(x["label"])}</button>' for i,x in enumerate(bs))+'</div>'
-  out+=f'<div id="building-panel" role="tabpanel" aria-labelledby="block-tab-{b["id"]}"><label class="building-label" for="building-select">동 선택</label><select id="building-select" class="building-select">'+''.join(f'<option value="{x["id"]}">{x["id"]}동</option>' for x in b['buildings'])+'</select><div class="building-caption" aria-live="polite"><h3>'+e(n['id'])+'동</h3><p>'+e(n.get('type_note') or ' · '.join(n['types']))+'</p></div><p class="building-price-note">※ 표의 단위와 적용 조건을 확인해 주세요.</p>'
+  out+=f'<div id="building-panel" role="tabpanel" aria-labelledby="block-tab-{b["id"]}"><label class="building-label" for="building-select">동 선택</label><select id="building-select" class="building-select">'+''.join(f'<option value="{x["id"]}">{x["id"]}동</option>' for x in b['buildings'])+'</select><div class="building-caption" aria-live="polite"><h3>'+e(n['id'])+'동</h3><p>'+e(n.get('type_note') or ' · '.join(n['types']))+'</p></div>'
+  if not data.get('production'):out+='<p class="building-price-note">※ 표의 단위와 적용 조건을 확인해 주세요.</p>'
   out+=f'<figure class="building-chart"><a href="{img(n["image"])}" target="_blank" rel="noopener"><img data-media-role="diagram" src="{img(n["image"])}" alt="{e(b["label"])} {e(n["id"])}동 동·호수표" loading="lazy"></a><figcaption>※ 동·호수표를 누르면 크게 볼 수 있습니다.</figcaption></figure><a class="building-full" href="{img(b["sheet"])}" target="_blank" rel="noopener">{e(b["label"])} 전체 동·호수표 보기 ↗</a></div>'
   return out
  def faq():
@@ -168,12 +170,21 @@ def render(data,base):
  components['reservation_phone']=e(identity['phone'])
  home_video=data.get('home_video')
  if home_video:
-  variant=skeletons.selected(data,'video','index.html')['id']
-  components['home_video']=video.player_markup(home_video,variant)
+  components['home_video']=video.player_markup(home_video)
+  notice=home_video.get('notice')
+  components['home_video_notice']=f'<p class="video-note">※ {e(notice)}</p>' if notice else ''
  def subst(s):
   def value(m):
    kind,key=m.groups()
-   if kind=='T':return text(data['content'][key])
+   if kind=='T':
+    copy=data['content'][key]
+    if key in HELP_SLOTS:
+     copy=copy.lstrip().removeprefix('※').strip()
+     if key=='s_building_86':
+      copy=copy.removeprefix('도움말:').lstrip()
+     elif not copy.startswith('도움말:'):
+      copy='도움말: '+copy
+    return text(copy)
    if kind=='A':return img(key)
    return components[key]
   return TOKEN.sub(value,s)
@@ -240,7 +251,7 @@ def inspect(files,data):
  notes=hero.select('.hero-note')
  need(len(notes)==1 and notes[0].get_text().strip()==home_hero.HERO_AERIAL_NOTICE and not notes[0].find('br'),'Hero must contain only the aerial-image notice')
  hero_type=skeletons.selected(data,'hero','index.html')['id']
- if hero_type in ('hero-default',hero_carousel.THUMBNAILS):
+ if hero_type=='hero-default' or hero_type in hero_carousel.TYPES:
   need(not hero.select('.hero-sale-points'),'This hero type must omit benefit cards')
  else:
   need(len(hero.select('.hero-sale-points > div'))==3,'Hero needs three benefit cards')
@@ -344,7 +355,6 @@ def package(project,out,dest,review):
  if data.get('home_hero',{}).get('slides'):interactions.append('hero_carousel_navigation')
  if data.get('home_video'):
   interactions.append('video_muted_autoplay')
-  if skeletons.selected(data,'video','index.html')['id']==video.DEFAULT:interactions.append('video_lightbox_audio_close')
  if any(b'js/community-tabs.js' in files.get(page,b'') for page in ('index.html','community.html')):interactions.append('community_tabs')
  if data['features']['splash']:interactions.append('splash_max_2800ms')
  if data['features']['side_motion']:interactions.append('no_initial_sidebar_flash')

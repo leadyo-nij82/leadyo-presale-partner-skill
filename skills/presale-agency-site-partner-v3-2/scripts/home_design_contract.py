@@ -1,5 +1,5 @@
 """v2.4.4 home grouping, square benefits and section-level advisories."""
-import html, re
+import html
 from bs4 import BeautifulSoup
 COMPLEX=('s-siteplan','s-landscape','s-building')
 NOTE_SELECTOR='.pattern-note,.light-note,.benefit-condition,.building-price-note,.source-gallery-notice,figcaption'
@@ -23,28 +23,30 @@ def collect_notes(soup):
    node.string='도움말: '+value.lstrip('※ ').strip();continue
   sid=section.get('id')
   if not sid:continue
-  if sid not in buckets:buckets[sid]=(section,[],set())
-  _,nodes,seen=buckets[sid]
-  if value in seen:node.decompose();continue
-  seen.add(value)
-  # Gallery block carries source ownership so inspectors can check conditions after grouping.
-  if not node.get('data-note-owner'):node['data-note-owner']=node.find_parent('section').get('id',sid)
-  if node.name=='figcaption':node.name='p'
-  if 'gallery-section-notices' not in node.get('class',[]):
-   lines=list(dict.fromkeys('※ '+part.strip() for part in re.split(r'※',value) if part.strip()))
-   node.clear()
-   for index,line in enumerate(lines):
-    if index:node.append(soup.new_tag('br'))
-    node.append(line)
+  if sid not in buckets:buckets[sid]=(section,[],{})
+  _,nodes,lines=buckets[sid]
+  if 'gallery-section-notices' in node.get('class',[]):
+   lines.update(dict.fromkeys(node.get_text('\n').splitlines()))
+  else:
+   lines.update(dict.fromkeys('※ '+part.strip() for part in value.split('※') if part.strip()))
   nodes.append(node.extract())
- for section,nodes,_ in buckets.values():
-  if section.get('id')=='s-building':
-   for index,node in enumerate(nodes,1):
-    node['data-preview-legacy-path']=f'p:nth-of-type({index})'
-    section.append(node)
+ for section,nodes,lines in buckets.values():
+  # Keep the gallery role and the building disclaimer's saved style selector.
+  paragraph=next((node for node in nodes if
+                  {'gallery-section-notices','building-disclaimer'}.intersection(node.get('class',[]))),nodes[0])
+  paragraph.name='p'
+  paragraph['data-note-owner']=section['id']
+  paragraph.clear()
+  for index,line in enumerate(lines):
+   if index:paragraph.append(soup.new_tag('br'))
+   paragraph.append(line)
+  if section['id']=='s-building':
+   index=next(i for i,node in enumerate(nodes,1) if node is paragraph)
+   paragraph['data-preview-legacy-path']=f'p:nth-of-type({index})'
+   section.append(paragraph)
    continue
   wrapper=soup.new_tag('div',attrs={'class':'section-notices','role':'note','aria-label':'유의사항'})
-  for node in nodes:wrapper.append(node)
+  wrapper.append(paragraph)
   section.append(wrapper)
 
 BENEFIT_ICONS = {
@@ -201,6 +203,8 @@ def inspect(files,d):
   for wrapper in soup.select('.section-notices'):
    parent=wrapper.parent
    need(parent.name=='section' and parent.find_all(recursive=False)[-1] is wrapper,'notices must finish their section')
+   need([child.name for child in wrapper.find_all(recursive=False)]==['p'],'section notices must share one paragraph')
+  need(len(soup.select('#s-building > p[data-note-owner="s-building"]'))<=1,'building notices must share one paragraph')
   for node in soup.select('main '+NOTE_SELECTOR.replace(',',',main ')):
    section=notice_owner(node)
    if not section or section.get('id') in ('s-top','s-campaign-event'):continue

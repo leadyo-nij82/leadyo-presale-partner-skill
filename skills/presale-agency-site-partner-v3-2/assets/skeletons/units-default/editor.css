@@ -2,7 +2,7 @@
 @layer skeleton-editor {
 __SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-2131faffbb08c203"]{font-size:16px !important}
 __SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-db60ca2303313da3"]{font-size:16px !important}
-__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-dd73b18033689dba"]{color:#222222 !important;font-size:20px !important}
+__SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-dd73b18033689dba"]{color:#222222 !important}
 __SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-f2b78966d7a7de74"]{font-size:16px !important;font-weight:700 !important}
 __SCOPE__:where(body[data-layout="desktop-expanded"] *) [data-editor-id="role-f3b9fecc71b0a7a9"]{font-size:16px !important}
 __SCOPE__:where(body[data-layout="mobile-fixed"] *) [data-editor-id="role-2131faffbb08c203"]{font-size:16px !important;font-weight:400 !important}

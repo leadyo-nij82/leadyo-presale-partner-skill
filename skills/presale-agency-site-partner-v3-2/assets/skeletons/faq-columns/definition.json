@@ -2,7 +2,8 @@
   "id": "faq-columns",
   "name": "FAQ 두 열형",
   "category": "faq",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "FAQ-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

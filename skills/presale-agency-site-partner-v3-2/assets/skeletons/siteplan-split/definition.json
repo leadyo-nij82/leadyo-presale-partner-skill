@@ -2,7 +2,8 @@
   "id": "siteplan-split",
   "name": "배치도 설명 병렬형",
   "category": "siteplan",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "SITEPLAN-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

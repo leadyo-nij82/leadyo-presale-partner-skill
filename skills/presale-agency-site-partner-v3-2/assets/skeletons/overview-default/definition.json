@@ -2,7 +2,8 @@
   "id": "overview-default",
   "name": "사업개요 기본형",
   "category": "overview",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "OVERVIEW-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

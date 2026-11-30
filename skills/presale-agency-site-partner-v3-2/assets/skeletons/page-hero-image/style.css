@@ -3,7 +3,7 @@ __SCOPE__ {
   isolation: isolate;
   display: grid;
   align-content: center;
-  min-height: clamp(290px, 29vw, 410px);
+  min-height: clamp(220px, 25vw, 350px);
   color: #fff;
 }
 __SCOPE__ .page-hero-background {
@@ -30,6 +30,6 @@ __SCOPE__ span {
   color: #fff;
   text-shadow: 0 1px 3px rgb(0 0 0 / 38%);
 }
-@media (max-width: 767px) {
-  __SCOPE__ { min-height: 250px; }
+@media (max-width: 1000px) {
+  __SCOPE__ { padding-block: 32px; }
 }

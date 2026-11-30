@@ -1,6 +1,6 @@
 @media (min-width: 1001px) {
   __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) { display:block }
-  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) .location-map { width:100%;margin:24px auto }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) .location-map { width:100%;margin:0 auto 24px }
   __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) .location-routes { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px }
 }
 

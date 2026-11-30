@@ -1,5 +1,6 @@
 {
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "DIRECTIONS-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

@@ -2,7 +2,8 @@
   "id": "location-default",
   "name": "입지환경 기본형",
   "category": "location",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "LOCATION-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

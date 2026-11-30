@@ -63,7 +63,9 @@ def next_version(root):
  current=(root/'VERSION').read_text().strip()
  ledger=root/'releases.json'
  history=json.loads(ledger.read_text()) if ledger.exists() else []
- latest=max((version_key(row['version']) for row in history), default=None)
+ issued=[version_key(row['version']) for row in history]
+ if (root/'references'/f'validation-{current}.json').is_file():issued.append(version_key(current))
+ latest=max(issued,default=None)
  if latest is None or version_key(current)>latest:return current
  major,minor,patch=latest
  return f'{major}.{minor}.{patch+1}'
@@ -89,7 +91,7 @@ def publish(snapshot_root,destination,version):
   definition=json.loads(path.read_text());definition['version']=version;path.write_bytes(encoded(definition))
  # Only the copied release receives new version metadata and its corresponding lock.
  checks=[]
- for script,args in [('release_lock',['--version',version]),('test_editor',[]),('test_editor_manager',[]),('test_selection_all',[]),('test_video_section',[]),('test_hero_contract',[]),('test_hero_carousel',['--browser']),('test_shared_render',[]),('test_presentation_defaults',[]),('validate_editor_targets',[])]:
+ for script,args in [('release_lock',['--version',version]),('test_editor',[]),('test_editor_manager',[]),('test_selection_all',[]),('test_video_section',[]),('test_hero_contract',[]),('test_hero_carousel',['--browser']),('test_shared_render',[]),('test_presentation_defaults',[]),('test_preview_conformance',[]),('validate_editor_targets',[])]:
   r=subprocess.run([sys.executable,str(snapshot_root/'scripts'/(script+'.py')),*args],capture_output=True,text=True,timeout=720 if script=='validate_editor_targets' else 480)
   checks.append({'name':script,'passed':r.returncode==0,'output':(r.stdout+r.stderr)[-6000:]})
   if r.returncode:raise ValueError('검증 실패: '+script+'\n'+checks[-1]['output'])

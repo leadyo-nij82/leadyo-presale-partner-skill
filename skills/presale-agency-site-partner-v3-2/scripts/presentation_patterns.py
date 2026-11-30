@@ -6,7 +6,7 @@ import skeletons
 
 CHAPTER_TYPES = {"community-expanded", "community-grid"}
 LABELS={'s-sales-benefits':'KEY BENEFITS','s-summary':'SUMMARY','s-location':'LOCATION','s-premium':'PREMIUM','s-complex':'COMPLEX','s-community':'COMMUNITY','s-types':'UNIT PLAN','s-interior':'INTERIOR','s-faq':'FAQ','consultation-2':'RESERVATION'}
-def render_chapters(soup, gallery, groups, figures):
+def render_chapters(soup, gallery, groups, figures, *, caption_first=False):
  chapters = soup.new_tag('div', attrs={'class': 'community-chapters'})
  gallery.insert_before(chapters)
  for group in groups:
@@ -28,9 +28,10 @@ def render_chapters(soup, gallery, groups, figures):
   images = soup.new_tag('div', attrs={'class': 'source-gallery'})
   for index in group['items']:
    figure = figures[index]
-   caption = figure.find('figcaption', recursive=False)
-   if caption:
-    figure.insert(0, caption.extract())
+   if caption_first:
+    caption = figure.find('figcaption', recursive=False)
+    if caption:
+     figure.insert(0, caption.extract())
    images.append(figure.extract())
   article.append(images)
   chapters.append(article)
@@ -165,7 +166,7 @@ def apply(soup,d,page='index.html'):
  if not groups:
   if tab_type and figures:
    inferred = facility_groups(figures)
-   panels = render_chapters(soup, gallery, inferred, figures)
+   panels = render_chapters(soup, gallery, inferred, figures, caption_first=True)
    equal_tabs(soup, panels, [group['label'] for group in inferred])
   elif chapter_type and len(figures)>1:
    numbered = [{'label': f'구성 {i+1}', 'items': [i]} for i in range(len(figures))]
@@ -201,7 +202,7 @@ def apply(soup,d,page='index.html'):
       context.append(paragraph)
     caption.insert(0, context)
    return
-  panels = render_chapters(soup,gallery,groups,figures)
+  panels = render_chapters(soup,gallery,groups,figures,caption_first=tab_type)
   if tab_type:
    equal_tabs(soup, panels, [group['label'] for group in groups])
   return

@@ -1,5 +1,5 @@
 @media (min-width: 1001px) {
-  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:32px;row-gap:0 }
+  __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--location-copy-map-gap);row-gap:0 }
   __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > .pattern-heading { grid-column:1;align-self:start }
   __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > figure { grid-column:2;width:100%;margin:0 }
   __SCOPE__:where(body[data-layout="desktop-expanded"] #s-location) > .section-notices { grid-column:1/-1 }

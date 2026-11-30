@@ -2,7 +2,8 @@
   "id": "location-map",
   "name": "입지 지도 집중형",
   "category": "location",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "LOCATION-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

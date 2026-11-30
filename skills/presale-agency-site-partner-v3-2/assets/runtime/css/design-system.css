@@ -25,12 +25,54 @@ body[data-layout] #main .source-gallery-description{font-size:var(--section-body
 body[data-layout] #main .source-gallery-stat{font-size:32px;line-height:1.4;margin:0 0 12px;overflow-wrap:anywhere}
 body[data-layout] #main .source-gallery-caption{font-size:var(--section-caption-size);overflow-wrap:anywhere}
 
+body[data-layout="mobile-fixed"] #main #s-premium[data-skeleton] :is(.source-gallery-title, .premium-copy h3, .premium-title) {
+  font-size: 20px;
+}
+body[data-layout="mobile-fixed"] #main #s-premium[data-skeleton] :is(.source-gallery-caption, .source-gallery-description, .premium-copy p, .premium-desc) {
+  font-size: 16px;
+}
+@media (max-width: 1000px) {
+  body[data-layout="desktop-expanded"] #main #s-premium[data-skeleton] :is(.source-gallery-title, .premium-copy h3, .premium-title) {
+    font-size: 20px;
+  }
+  body[data-layout="desktop-expanded"] #main #s-premium[data-skeleton] :is(.source-gallery-caption, .source-gallery-description, .premium-copy p, .premium-desc) {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1001px) {
+  body[data-layout="desktop-expanded"] #main #s-premium[data-skeleton] .gallery-carousel figcaption
+    :is(.source-gallery-caption, .source-gallery-description) {
+    font-size: 16px;
+    color: var(--section-text-description);
+  }
+}
+
 /* Typography by content role. The editor's saved declarations can override these defaults. */
+body[data-layout] #main #s-page-hero[data-skeleton] > p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+body[data-layout] #main #s-page-hero[data-skeleton] > span {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
 body[data-layout] #main #s-top[data-skeleton] .hero-sub {
   font-size: var(--hero-description-size);
   line-height: 1.35;
   overflow-wrap: anywhere;
   word-break: keep-all;
+}
+/* Move the hero copy within its existing layout. */
+body[data-layout] #main #s-top[data-skeleton] > :is(.hero-sub, .hero-title) {
+  translate: 0 10px;
+}
+@media (max-width: 1000px) {
+  body[data-layout] #main #s-top[data-skeleton] > :is(.hero-sub, .hero-title, .hero-note),
+  body[data-layout] #main #s-top[data-skeleton] .hero-opening-title,
+  body[data-layout] #main #s-top[data-skeleton] .hero-sale-points > div,
+  body[data-layout] #main #s-top[data-skeleton] .hero-sale-points > div > :is(span, strong, .hero-benefit-caption) {
+    text-align: center;
+  }
 }
 /* Lay out the two lines of copy together so long descriptions can wrap. */
 #main #s-top:is([data-skeleton="hero-default"], [data-skeleton="hero-expanded"]) {
@@ -85,7 +127,8 @@ body[data-layout] #main :is(#s-premium, #s-location, #s-landscape, #s-community,
   :is(.source-gallery-description, .premium-desc, .premium-copy p, .community-chapter > p, .location-route p) {
   font-size: var(--section-body-size);
 }
-body[data-layout] #main #s-types[data-skeleton] :is(.unit-key > div > span, .unit-spec dt, .unit-spec dd, .unit-area caption, .unit-area th, .unit-area td) {
+body[data-layout] #main #s-types[data-skeleton] :is(.unit-key > div > span, .unit-spec dt, .unit-spec dd, .unit-area th, .unit-area td),
+body[data-layout] #main #s-types[data-skeleton] .unit-area > caption {
   font-size: var(--section-body-size);
 }
 body[data-layout] #main #s-types[data-skeleton] .unit-key h3 > small {
@@ -93,6 +136,98 @@ body[data-layout] #main #s-types[data-skeleton] .unit-key h3 > small {
 }
 body[data-layout] #main #s-types[data-skeleton] .unit-area :is(th, td) {
   overflow-wrap: anywhere;
+}
+
+/* Keep the complete unit description on one line in both layouts. */
+body[data-layout] #main #s-types[data-skeleton] > .pattern-heading > p:not(.pattern-note, .section-notices) {
+  width: max-content;
+  max-width: 100% !important;
+  margin-inline: auto;
+  overflow-x: auto;
+  text-align: start !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 1000px) {
+  body[data-layout] #main #s-types[data-skeleton] > .pattern-heading:has(+ .unit-tabs) {
+    margin-block-end: 20px !important;
+    padding-block-end: 0;
+  }
+  body[data-layout] #main #s-types[data-skeleton] .unit-area > caption {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1000px) {
+  body[data-layout] #main #s-faq[data-skeleton] .faq-item {
+    --faq-column-gap: 8px;
+  }
+  body[data-layout] #main #s-faq[data-skeleton] :is(.faq-question, .faq-number) {
+    font-size: 18px !important;
+  }
+  body[data-layout] #main #s-faq[data-skeleton] .faq-question {
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  body[data-layout] #main #s-faq[data-skeleton] .faq-answer {
+    padding-inline-start: calc(var(--faq-side-padding) + var(--faq-number-width) + var(--faq-column-gap));
+    padding-inline-end: calc(var(--faq-side-padding) + var(--faq-toggle-width) + var(--faq-column-gap));
+    text-align: start;
+  }
+  body[data-layout="desktop-expanded"] #main #s-faq[data-skeleton] {
+    --faq-grid-row-gap: 24px;
+    row-gap: var(--faq-grid-row-gap);
+  }
+  body[data-layout] #main #s-faq[data-skeleton] > .faq-list + :is(.section-notices, .faq-note) {
+    /* Keep the heading-to-list grid spacing while bringing the notice up to the list. */
+    margin-block-start: calc(16px - var(--faq-grid-row-gap, 0px)) !important;
+  }
+  body[data-layout] #main #s-faq[data-skeleton] > .section-notices > .faq-note {
+    margin-block-start: 0 !important;
+  }
+}
+@media (max-width: 700px) {
+  body[data-layout] {
+    --mobile-description-content-gap: 30px;
+  }
+  body[data-layout] #main :is(
+    #s-sales-benefits,
+    #s-campaign-event:where([data-skeleton="event-cards"], [data-skeleton="event-details"]),
+    #s-summary:where([data-skeleton="overview-default"], [data-skeleton="overview-table"]),
+    #s-premium,
+    #s-landscape,
+    #s-building:where([data-skeleton="buildings-default"], [data-skeleton="buildings-chart"]),
+    #s-community,
+    #s-interior,
+    #s-faq,
+    #s-directions
+  )[data-skeleton] > .pattern-heading {
+    margin-block-end: var(--mobile-description-content-gap) !important;
+  }
+  body[data-layout] #main :is(#s-premium, #s-landscape, #s-community, #s-interior)[data-skeleton]
+    > .pattern-heading:has(+ .gallery-carousel) {
+    /* Slide padding adds 2px above the image. */
+    margin-block-end: calc(var(--mobile-description-content-gap) - 2px) !important;
+  }
+  body[data-layout="desktop-expanded"] #main #s-faq[data-skeleton] {
+    --faq-grid-row-gap: var(--mobile-description-content-gap);
+  }
+  body[data-layout="desktop-expanded"] #main #s-faq[data-skeleton] > .pattern-heading {
+    /* The FAQ grid provides the full gap below the description. */
+    margin-block-end: 0 !important;
+  }
+  body[data-layout] #main #s-siteplan[data-skeleton] > .pattern-heading:has(+ .siteplan-board) {
+    /* The board adds 6px of border and 5px of padding above the image. */
+    margin-block-end: calc(var(--mobile-description-content-gap) - 11px);
+  }
+  body[data-layout] #main #s-building:is([data-skeleton="buildings-default"], [data-skeleton="buildings-chart"])
+    > .pattern-heading:has(+ .building-tabs) {
+    padding-block-end: 0;
+  }
+  body[data-layout] #main #s-types[data-skeleton] > .pattern-heading:has(+ .unit-tabs) {
+    margin-block-end: var(--mobile-description-content-gap) !important;
+  }
 }
 
 /* Shared legacy font stacks: exact values retained for compatibility. */
@@ -188,13 +323,24 @@ body[data-layout] #main :is(section[data-skeleton], #s-complex) :is(
     height: auto;
     aspect-ratio: 3 / 5;
   }
-  #main #s-top[data-skeleton="hero-expanded"] .hero-sale-points > div > span {
+  body[data-layout="mobile-fixed"] #s-top[data-skeleton="hero-expanded"] {
+    --hero-compact-keyword-size: 22px;
+  }
+  #main #s-top:is(
+    [data-skeleton="hero-expanded"],
+    [data-skeleton="hero-day-night"],
+    [data-skeleton="hero-vertical-cards"]
+  ) .hero-sale-points > div > span {
     font-size: clamp(12px, 3.6vw, 14px);
     line-height: 1.35;
     margin-bottom: 4px;
   }
-  #main #s-top[data-skeleton="hero-expanded"] .hero-sale-points > div > strong {
-    font-size: clamp(16px, 5vw, 20px);
+  #main #s-top:is(
+    [data-skeleton="hero-expanded"],
+    [data-skeleton="hero-day-night"],
+    [data-skeleton="hero-vertical-cards"]
+  ) .hero-sale-points > div > strong {
+    font-size: var(--hero-compact-keyword-size, clamp(16px, 5vw, 20px));
     line-height: 1.15;
   }
 }

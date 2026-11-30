@@ -2,7 +2,8 @@
   "id": "page-hero-image",
   "name": "배경 이미지형",
   "category": "page-hero",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "PAGE-HERO-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

@@ -2,7 +2,8 @@
   "id": "community-carousel-loop",
   "name": "커뮤니티 무한 루프 캐러셀형",
   "category": "community",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "COMMUNITY-TYPE-6",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

@@ -1,6 +1,6 @@
 """v2.4.3 shared summary, header and nonredundant navigation contracts."""
 import html, re
-from pathlib import Path
+from upload_contract import asset_paths
 from bs4 import BeautifulSoup
 from ui_contract import CALENDAR, PHONE
 
@@ -37,6 +37,8 @@ def enhance_drawer(doc, header, logo, reserve, tel):
 def apply(files, data):
  desktop=data.get('layout','mobile-fixed')=='desktop-expanded'
  chrome=data.get('site_chrome',{})
+ assets=asset_paths(data)
+ logo_src=assets.get(chrome.get('header_logo_asset'))
  upload=data.get('delivery',{}).get('target')=='leadyo-upload'
  phone='{{PHONE}}' if upload else data['identity']['phone']
  tel='{{PHONE_TEL}}' if upload else re.sub(r'\D','',phone)
@@ -45,7 +47,7 @@ def apply(files, data):
   doc=BeautifulSoup(buf,'html.parser')
   for a in redundant_links(doc,page):a.decompose()
   # One notice per line, preserving inline links and markup.
-  for note in doc.select('main .pattern-note, main .light-note'):
+  for note in doc.select('main .pattern-note, main .light-note, main .hero-note'):
    for text in list(note.find_all(string=True)):
     parts=re.split(r'(?=※)',str(text))
     if len(parts)<2:continue
@@ -56,17 +58,16 @@ def apply(files, data):
       text.insert_before(doc.new_tag('br'))
      text.insert_before(part.strip() if part.startswith('※') else part)
     text.extract()
+  hd=doc.select_one('.hd');logo=hd.select_one('.hd-logo')
+  if logo_src:
+   logo.clear()
+   logo.append(doc.new_tag('img',src=logo_src,alt=data['identity']['name']))
+  elif desktop:
+   # Old projects may only have a white logo for a dark side panel.
+   logo.clear()
+   label=doc.new_tag('span',attrs={'class':'header-brand-name'});label.string=data['identity']['name'];logo.append(label)
   if desktop:
-   hd=doc.select_one('.hd');nav=hd.select_one('.desktop-nav')
-   logo=hd.select_one('.hd-logo');logo.clear()
-   logo_id=data.get('site_chrome',{}).get('header_logo_asset')
-   if logo_id:
-    asset=data['assets'][logo_id];i=list(data['assets']).index(logo_id)
-    logo.append(doc.new_tag('img',src='media/image-'+str(i).zfill(3)+Path(asset['path']).suffix.lower(),alt=data['identity']['name']))
-   else:
-    # Old projects often carry a white logo intended for a dark side panel.
-    # A readable name is safer than silently recoloring that raster asset.
-    label=doc.new_tag('span',attrs={'class':'header-brand-name'});label.string=data['identity']['name'];logo.append(label)
+   nav=hd.select_one('.desktop-nav')
    if nav:
     # Home and reservation remain available through logo and action button.
     for a in list(nav.select('a[href]')):
@@ -76,7 +77,7 @@ def apply(files, data):
    actions=doc.new_tag('div',attrs={'class':'header-actions'})
    actions.append(BeautifulSoup('<a class="header-contact" href="tel:'+html.escape(tel)+'"><span>대표번호</span><strong>'+html.escape(phone)+'</strong></a>','html.parser').a)
    reserve['class']=['header-reserve'];reserve.extract();actions.append(reserve);hd.append(actions)
-  hd=doc.select_one('.hd');menu=hd.select_one('.hd-menu-btn');logo=hd.select_one('.hd-logo')
+  menu=hd.select_one('.hd-menu-btn')
   reserve=hd.select_one('.header-reserve') if desktop else hd.select_one('a.hd-btn[href="reserve.html"]')
   require(menu is not None and logo is not None and reserve is not None,'menu/logo/reservation header required')
   hd['class']=hd.get('class',[])+['mobile-header-contract']
@@ -87,9 +88,7 @@ def apply(files, data):
    hd['data-hero-overlay']=''
    overlay_logo = chrome.get('header_overlay_logo_asset')
    if overlay_logo:
-    asset = data['assets'][overlay_logo]
-    index = list(data['assets']).index(overlay_logo)
-    src = f'media/image-{index:03d}' + Path(asset['path']).suffix.lower()
+    src = assets[overlay_logo]
     logo['aria-label'] = data['identity']['name'] + ' 홈'
     logo.append(doc.new_tag('img', src=src, alt='', attrs={'class': 'hero-overlay-logo', 'aria-hidden': 'true'}))
   if chrome.get('mobile_drawer'):enhance_drawer(doc,hd,logo,reserve,tel)
@@ -101,6 +100,7 @@ def apply(files, data):
 
 def inspect(files,data):
  desktop=data.get('layout','mobile-fixed')=='desktop-expanded'
+ logo_src=asset_paths(data).get(data.get('site_chrome',{}).get('header_logo_asset'))
  upload=data.get('delivery',{}).get('target')=='leadyo-upload'
  phone='{{PHONE}}' if upload else data['identity']['phone']
  tel='{{PHONE_TEL}}' if upload else re.sub(r'\D','',phone)
@@ -117,14 +117,11 @@ def inspect(files,data):
   require(reserve.get('href')=='reserve.html' and reserve.get('aria-label')=='방문예약','mobile reservation destination missing')
   require(list(hd.find_all(recursive=False)).index(menu)<list(hd.find_all(recursive=False)).index(logo),'menu must precede logo')
   require(len(doc.select('link[href="css/mobile-header.css"]'))==1,'mobile header stylesheet missing')
+  if logo_src:
+   require(logo.img and logo.img.get('src')==logo_src and logo.img.get('alt')==data['identity']['name'],'header logo mismatch')
+  elif desktop:
+   require(logo.get_text(strip=True)==data['identity']['name'],'header name fallback missing')
   if desktop:
-   logo=doc.select_one('.hd .hd-logo')
-   require(logo is not None,'header identity missing')
-   logo_id=data.get('site_chrome',{}).get('header_logo_asset')
-   if logo_id:
-    asset=data['assets'][logo_id];i=list(data['assets']).index(logo_id)
-    require(logo.img and logo.img['src']=='media/image-'+str(i).zfill(3)+Path(asset['path']).suffix.lower() and logo.img['alt']==data['identity']['name'],'header logo mismatch')
-   else:require(logo.get_text(strip=True)==data['identity']['name'],'header name fallback missing')
    links=doc.select('.hd .header-contact')
    require(len(links)==1 and links[0].get('href')=='tel:'+tel and links[0].get_text(strip=True)=='대표번호'+phone,'header representative contact mismatch '+page)
    require(len(doc.select('.hd .header-actions .header-reserve[href="reserve.html"]'))==1,'header reservation missing')

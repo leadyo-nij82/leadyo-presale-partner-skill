@@ -1,11 +1,7 @@
 {
   "schema": 1,
   "styles": {
-    "desktop-expanded": {
-      "@role-e6953a07fccb3f52": {
-        "margin-top": 36
-      }
-    },
+    "desktop-expanded": {},
     "mobile-fixed": {}
   },
   "content": {

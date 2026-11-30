@@ -2,7 +2,8 @@
   "id": "header-expanded",
   "name": "헤더 확장형",
   "category": "header",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "HEADER-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

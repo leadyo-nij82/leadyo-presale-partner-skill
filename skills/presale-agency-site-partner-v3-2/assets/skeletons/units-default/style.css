@@ -1,2 +1,6 @@
 /* Shared base styles remain compatible. Scope new rules with __SCOPE__. */
 
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] *) .unit-area > caption { font-size: 20px; }
+}
+

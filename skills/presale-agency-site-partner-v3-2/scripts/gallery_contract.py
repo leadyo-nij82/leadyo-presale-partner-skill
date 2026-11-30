@@ -4,6 +4,7 @@ import skeletons
 from pathlib import Path
 from bs4 import BeautifulSoup
 SECTIONS={'s-premium','s-landscape','s-community','s-interior'}
+ORIGINAL_LINK_SECTIONS={'s-landscape','s-community'}
 KINDS={'photo','image-cut','render','aerial','diagram','siteplan-detail'}
 FITTED_KINDS={'photo','image-cut','render','aerial'}
 LABELS={'image-cut':'※ 이미지컷','render':'※ CG · 실제와 다를 수 있습니다.','aerial':'※ 조감도 · 실제와 다를 수 있습니다.'}
@@ -149,6 +150,8 @@ def inspect(files,d):
    doc=BeautifulSoup(buf,'html.parser');section=doc.find(id=sid)
    if section is None:continue
    need(not section.select('.source-gallery-supplement'),'legacy supplement in current gallery '+sid)
+   if sid not in ORIGINAL_LINK_SECTIONS:
+    need(not section.select('.source-gallery-original'),'unexpected gallery original link '+sid)
    found=True;figures=section.select('.source-gallery-item')
    need(len(figures)==len(cfg['items']),'gallery count drift '+sid)
    need(section.get('data-gallery-count')==str(len(figures)),'gallery layout count drift')
@@ -156,13 +159,24 @@ def inspect(files,d):
    wanted_notes=all_notices(cfg)
    need(len(actual_notes)==(1 if wanted_notes else 0),'section notice block drift')
    if wanted_notes:
-    need(actual_notes[0].get_text('\n').splitlines()==wanted_notes and len(actual_notes[0].find_all('br'))==len(wanted_notes)-1,'section notices must appear once, on separate lines')
+    lines=actual_notes[0].get_text('\n').splitlines()
+    # A section can add its own advisory after the source gallery notices.
+    need([line for line in lines if line in wanted_notes]==wanted_notes and
+         len(actual_notes[0].find_all('br'))==len(lines)-1,'section notices must appear once, on separate lines')
    if sid=='s-community' and section.select_one('.community-chapters, .community-tabs'):
     need(sorted(int(fig.get('data-gallery-index',-1)) for fig in figures)==list(range(len(figures))),'community item indices missing or duplicated')
     figures=sorted(figures,key=lambda fig:int(fig['data-gallery-index']))
    for fig,item in zip(figures,cfg['items']):
     need(fig.img and fig.img['alt']==item['alt'] and fig.img['src']==amap[item['asset']],'wrong gallery image/alt')
-    need(fig.select_one('.source-gallery-caption').get_text()==item['caption'],'gallery caption drift')
+    caption=fig.select_one('.source-gallery-caption')
+    need(caption and caption.get_text()==item['caption'],'gallery caption drift')
+    if sid=='s-community' and item.get('title'):
+     need(caption.has_attr('hidden'),'community secondary caption must be hidden')
+    if sid in ('s-landscape','s-community') and not item.get('title'):
+     description=fig.select_one('.source-gallery-description')
+     if description:
+      need(caption.find_next_sibling(class_='source-gallery-description') is description,
+           'caption used as a title must precede the description')
     for field in ['title','description','stat']:
      node=fig.select_one('.source-gallery-'+field)
      if not node and sid=='s-community' and len(figures)==1:
@@ -173,11 +187,13 @@ def inspect(files,d):
      need(link and link.get('data-gallery-item-fit')==item['fit'],'gallery item fit drift')
     if static_frame(cfg,item):
      need(link and link.name=='div' and link.has_attr('data-static-gallery-image') and not link.find('a'),'gallery static frame changed')
+    elif sid=='s-premium':
+     need(link and not link.has_attr('href') and not link.has_attr('data-image-lightbox'),'premium image must be static')
     else:
      need(link and link.has_attr('data-image-lightbox') and link.get('href')==amap[item['asset']],'gallery lightbox missing or wrong image')
     actual=[n.get_text() for n in fig.select('.source-gallery-notice')]
     need(not actual,'item notices must be consolidated below the section')
-    if item.get('crop'):
+    if sid in ORIGINAL_LINK_SECTIONS and item.get('crop'):
      original=fig.select_one('.source-gallery-original[data-image-lightbox]')
      need(original and original['href']==amap[item['crop']['original_asset']],'full original link missing or incorrect')
   need(found,'configured gallery is not rendered '+sid)

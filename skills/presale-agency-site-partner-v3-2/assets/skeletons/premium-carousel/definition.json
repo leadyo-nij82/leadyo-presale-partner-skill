@@ -2,7 +2,8 @@
   "id": "premium-carousel",
   "name": "프리미엄 캐러셀형",
   "category": "premium",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "PREMIUM-TYPE-4",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

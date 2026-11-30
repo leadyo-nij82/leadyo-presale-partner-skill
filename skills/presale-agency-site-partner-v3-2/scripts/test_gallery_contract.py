@@ -33,6 +33,57 @@ def run():
       for count in ([1,2,3,5] if example=='second-property' else [2]):
        d=configure(copy.deepcopy(original),count);d.update(layout=layout,product=product,features={'splash':False,'side_motion':False},delivery={'target':target,'favicon':'favicon'})
        fs=build(d);check(f'{example} {layout} {product} {target} {count} images',lambda:g.inspect(fs,d))
+   cards=configure(copy.deepcopy(original),2)
+   cards.update(layout='mobile-fixed',features={'splash':False,'side_motion':False},delivery={'target':'local-preview'},
+                section_skeletons={'landscape':{'id':'landscape-grid','reason':'card copy regression'},
+                                   'community':{'id':'community-alternating','reason':'card copy regression'}})
+   garden=cards['section_galleries']['s-landscape']['items']
+   garden[0]['description']='조경 설명이 있는 캡션 전용 입력'
+   garden[1].update(title='정원 공간',description='제목을 별도로 입력한 조경 설명')
+   community=cards['section_galleries']['s-community']['items']
+   community[0].update(title='공용 운동 공간',description='설명을 보존하는 커뮤니티 카드',caption='공용 운동 공간 계획도')
+   community[1]['description']='제목을 대신하는 캡션을 설명 앞에 표시'
+   original_asset=list(cards['assets'])[2]
+   for sid in ('s-premium','s-interior'):
+    item=cards['section_galleries'][sid]['items'][0]
+    item['crop']={'original_asset':original_asset,'reason':'가상 크롭 원본 보존 검사',
+                  'removed_notices':item['required_notices'][:]}
+   fs=build(cards)
+   doc=BeautifulSoup(fs['index.html'],'html.parser')
+   original_path=f.asset_paths(cards)[original_asset]
+   assert original_path in fs
+   for sid in ('s-premium','s-interior'):
+    section=doc.select_one('#'+sid)
+    assert not section.select('.source-gallery-original')
+    assert '예정 시설' in section.select_one('.gallery-section-notices').get_text()
+    mutated=BeautifulSoup(fs['index.html'],'html.parser')
+    link=mutated.new_tag('a',attrs={'class':'source-gallery-original','href':original_path,'data-image-lightbox':''})
+    mutated.select_one('#'+sid+' figure').append(link)
+    check(example+' rejects a crop original link in '+sid,
+          lambda:g.inspect({**fs,'index.html':mutated.encode()},cards),True)
+   mutated=BeautifulSoup(fs['index.html'],'html.parser')
+   mutated.select_one('#s-interior .source-gallery-link')['href']=original_path
+   check(example+' rejects an interior image that opens the original instead of the displayed image',
+         lambda:g.inspect({**fs,'index.html':mutated.encode()},cards),True)
+   mutated=BeautifulSoup(fs['index.html'],'html.parser')
+   mutated.select_one('#s-premium .source-gallery-link')['data-image-lightbox']=''
+   check(example+' rejects click enlargement in premium',lambda:g.inspect({**fs,'index.html':mutated.encode()},cards),True)
+   def check_copy():
+    for gallery in ('s-landscape','s-community'):
+     for figure in doc.select('#'+gallery+' .source-gallery-item'):
+      assert figure.select_one('.source-gallery-link').find_next_sibling('figcaption')
+      copy_fields=figure.select('figcaption > :not([hidden])')
+      assert copy_fields[0]['class'][0] in ('source-gallery-caption','source-gallery-title')
+      assert copy_fields[1]['class']==['source-gallery-description']
+    assert doc.select_one('#s-community .source-gallery-caption[hidden]').get_text()==community[0]['caption']
+   check(example+' gallery image, title, description and hidden secondary community caption',check_copy)
+   caption=doc.select_one('#s-landscape .source-gallery-caption')
+   caption.find_next_sibling(class_='source-gallery-description').insert_after(caption.extract())
+   check(example+' rejects gallery caption after description',lambda:g.inspect({**fs,'index.html':doc.encode()},cards),True)
+   doc=BeautifulSoup(fs['index.html'],'html.parser')
+   del doc.select_one('#s-community .source-gallery-caption')['hidden']
+   check(example+' rejects visible secondary community caption',lambda:g.inspect({**fs,'index.html':doc.encode()},cards),True)
+
    d=configure(copy.deepcopy(original),1);d.update(layout='desktop-expanded',features={'splash':False,'side_motion':False},delivery={'target':'local-preview'})
    item=d['section_galleries']['s-landscape']['items'][0];item['crop']={'original_asset':list(d['assets'])[1],'reason':'가상 크롭 형상 검사','removed_notices':['예정 시설 · 실제와 다를 수 있습니다.']}
    check(example+' crop original preserved',lambda:build(d))

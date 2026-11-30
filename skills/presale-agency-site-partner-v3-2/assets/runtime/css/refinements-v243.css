@@ -19,6 +19,19 @@
 #main #s-summary .summary-aerial img[data-media-fit="cover"]{height:auto;aspect-ratio:16/10;object-fit:cover}
 #main #s-summary .summary-aerial img[data-media-fit="full"]{height:auto;aspect-ratio:auto;object-fit:contain}
 #main #s-summary .summary-facts{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#main #s-summary .summary-facts > div {
+  align-items: center;
+}
+body[data-layout="mobile-fixed"] #main #s-summary .summary-facts > div {
+  display: grid;
+  grid-template-columns: 75px minmax(0,1fr);
+  column-gap: 16px;
+}
+#main #s-summary .summary-facts > div > :is(dt, dd) {
+  margin-block: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .desktop-expanded #s-summary>.pattern-heading{text-align:left}
 #main .building-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23243c4b' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px 14px;padding-right:46px}
 #main .building-select option{color:#222}

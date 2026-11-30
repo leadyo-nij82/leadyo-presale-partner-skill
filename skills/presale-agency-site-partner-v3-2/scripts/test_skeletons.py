@@ -15,7 +15,7 @@ def ok(name, fn, reject=False):
  assert not reject, name+' unexpectedly accepted'
  checks.append(name)
 def run():
- catalog=s.registry();assert len(catalog)==63
+ catalog=s.registry();assert len(catalog)==64
  with tempfile.TemporaryDirectory() as tmp:
   work=Path(tmp);src=f.ROOT/'examples/second-property';shutil.copytree(src/'media',work/'media')
   original=f.read(src/'project.json');original.update(layout='desktop-expanded',product='premium',features={'splash':False,'side_motion':False},delivery={'target':'local-preview'})
@@ -105,13 +105,15 @@ def run():
   original_root=s.ROOT;fixture_root=work/'extension';shutil.copytree(original_root/'assets/skeletons',fixture_root/'assets/skeletons');s.ROOT=fixture_root
   try:
    folder=fixture_root/'assets/skeletons/interior-test-extension';shutil.copytree(fixture_root/'assets/skeletons/interior-grid',folder)
-   definition=json.loads((folder/'definition.json').read_text());definition.update(id='interior-test-extension',name='검증 전용');(folder/'definition.json').write_text(json.dumps(definition))
+   definition=json.loads((folder/'definition.json').read_text());definition.update(id='interior-test-extension',name='검증 전용',code='INTERIOR-TYPE-99');(folder/'definition.json').write_text(json.dumps(definition))
    before={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (original_root/'scripts').glob('*.py')}
    data['section_skeletons']={'interior':{'id':definition['id'],'reason':'확장 검증'}};files=build(data);assert definition['id'].encode() in files['index.html']
    assert before=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (original_root/'scripts').glob('*.py')};checks.append('new folder builds without core changes')
    def changed(field,value):
     x=copy.deepcopy(definition);x[field]=value;(folder/'definition.json').write_text(json.dumps(x));s.registry()
    ok('duplicate ID',lambda:changed('id','interior-grid'),True)
+   ok('duplicate type code',lambda:changed('code',catalog['interior-grid']['code']),True)
+   ok('wrong section code',lambda:changed('code','HERO-TYPE-99'),True)
    ok('escaping resource',lambda:changed('css','../interior-grid/style.css'),True)
    ok('missing file',lambda:changed('css','missing.css'),True)
    ok('bad category',lambda:changed('category','unknown'),True)

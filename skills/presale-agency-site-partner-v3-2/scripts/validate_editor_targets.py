@@ -6,7 +6,8 @@ import shutil
 from pathlib import Path
 from unittest.mock import patch
 
-from preview_contract import DEVICES, current_section, document, verify_browser, verify_editor_save, verify_structure
+from preview_contract import (DEVICES, current_section, document, verify_browser, verify_editor_save,
+                              verify_hero_card_save, verify_structure)
 import editor_contract as ec
 import skeletons
 
@@ -45,6 +46,7 @@ def run():
    with patch.multiple(ec, ROOT=root), patch.multiple(server, ROOT=root), \
         patch.multiple(skeletons, ROOT=root), patch.multiple(factory, ROOT=root):
     verify_editor_save(preview)
+    verify_hero_card_save(preview)
 
 
 if __name__ == '__main__':

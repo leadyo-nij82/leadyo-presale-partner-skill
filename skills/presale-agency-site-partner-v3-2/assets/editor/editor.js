@@ -1,19 +1,68 @@
 /* Editor saves structured settings; styles feed site generation, copy stays sample-only. */
 const panel=document.createElement('section');panel.className='editor-panel';panel.setAttribute('aria-label','스켈레톤 편집');
-panel.innerHTML=`<h2>스켈레톤 편집</h2><p>화면의 글자나 이미지를 클릭하세요.</p><label><input id="editing" type="checkbox" checked> 클릭해서 편집</label>
-<div class="actions selection-actions">
- <button id="select-section" type="button">섹션 전체 선택</button>
- <button id="select-hero-background" type="button" hidden>배경 이미지 선택</button>
-</div>
-<div id="selection">요소를 선택하세요</div><div id="selected-fields" hidden><label for="sample-text">예시 문구</label><textarea id="sample-text"></textarea><label for="sample-image">예시 이미지 교체</label><input id="sample-image" type="file" accept="image/png,image/jpeg,image/webp"><div class="pair"><div><label>글자 크기 (px)</label><input data-prop="font-size" type="number" min="8" max="120"></div><div><label>줄 높이 (배)</label><input data-prop="line-height" type="number" step="0.1" min="1" max="3"></div></div><div class="pair"><div><label>글자색</label><input data-prop="color" type="color"></div><div><label>배경색</label><input data-prop="background-color" type="color"></div></div><div class="pair"><div><label>정렬</label><select data-prop="text-align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div><div><label>글자 굵기</label><select data-prop="font-weight"><option>400</option><option>500</option><option>600</option><option>700</option><option>800</option></select></div></div><div class="pair"><div><label>위 안쪽 여백</label><input data-prop="padding-top" type="number" min="0" max="200"></div><div><label>아래 안쪽 여백</label><input data-prop="padding-bottom" type="number" min="0" max="200"></div><div><label>왼쪽 안쪽 여백</label><input data-prop="padding-left" type="number" min="0" max="200"></div><div><label>오른쪽 안쪽 여백</label><input data-prop="padding-right" type="number" min="0" max="200"></div><div><label>위 바깥 여백</label><input data-prop="margin-top" type="number" min="0" max="200"></div><div><label>아래 바깥 여백</label><input data-prop="margin-bottom" type="number" min="0" max="200"></div><div><label>항목 간격</label><input data-prop="gap" type="number" min="0" max="120"></div><div><label>모서리 (px)</label><input data-prop="border-radius" type="number" min="0" max="100"></div></div><div class="pair"><div><label>최대 너비 (px)</label><input data-prop="max-width" type="number" min="40" max="1920"></div><div><label>이미지 비율</label><select data-prop="aspect-ratio"><option value="auto">원본</option><option value="1 / 1">1:1</option><option value="16 / 9">16:9</option><option value="16 / 10">16:10</option><option value="4 / 3">4:3</option></select></div></div><label>이미지 맞춤</label><select data-prop="object-fit"><option value="contain">전체 표시</option><option value="cover">영역 채우기</option></select></div><div class="actions"><button id="undo-editor" disabled>한 단계 되돌리기</button><button id="reload-editor">저장본 불러오기</button></div><div class="status" id="save-status" role="status">불러오는 중…</div><div class="notice">PC 확장형의 두 화면은 같은 디자인을 사용합니다. 문구와 이미지는 미리보기 예시로 저장합니다.</div>`;
+panel.innerHTML = `
+ <h2>요소 편집</h2>
+ <div class="actions selection-actions">
+  <label class="edit-mode"><input id="editing" type="checkbox" checked> 클릭해서 편집</label>
+  <button id="select-section" type="button">섹션 전체 선택</button>
+  <button id="select-hero-background" type="button" hidden>배경 이미지 선택</button>
+ </div>
+ <div id="selection">요소를 선택하세요</div>
+ <div id="selected-fields" hidden>
+  <div class="property-group" id="text-sample-fields">
+   <label for="sample-text">미리보기 문구</label><textarea id="sample-text" rows="2"></textarea>
+   <p class="notice">문구는 미리보기 예시로 저장됩니다.</p>
+  </div>
+  <div class="property-group" id="image-sample-fields">
+   <label for="sample-image">예시 이미지 교체</label>
+   <input id="sample-image" type="file" accept="image/png,image/jpeg,image/webp">
+  </div>
+  <div class="property-group">
+   <div class="pair">
+    <div><label for="style-font-size">글자 크기 (px)</label><input id="style-font-size" data-prop="font-size" type="number" min="8" max="120"></div>
+    <div><label for="style-align">정렬</label><select id="style-align" data-prop="text-align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div>
+    <div><label for="style-weight">글자 굵기</label><select id="style-weight" data-prop="font-weight"><option>400</option><option>500</option><option>600</option><option>700</option><option>800</option></select></div>
+    <div><label for="style-line-height">줄 높이 (배)</label><input id="style-line-height" data-prop="line-height" type="number" step="0.1" min="1" max="3"></div>
+   </div>
+   <div id="font-size-comparison" class="notice" hidden>
+    <p id="font-size-values"></p>
+    <button id="reset-font-size" type="button">기본 크기 사용</button>
+   </div>
+  </div>
+  <details class="property-group">
+   <summary>간격</summary>
+   <div class="pair">
+    <div><label for="style-padding-top">위 안쪽 여백</label><input id="style-padding-top" data-prop="padding-top" type="number" min="0" max="200"></div>
+    <div><label for="style-padding-bottom">아래 안쪽 여백</label><input id="style-padding-bottom" data-prop="padding-bottom" type="number" min="0" max="200"></div>
+    <div><label for="style-padding-left">왼쪽 안쪽 여백</label><input id="style-padding-left" data-prop="padding-left" type="number" min="0" max="200"></div>
+    <div><label for="style-padding-right">오른쪽 안쪽 여백</label><input id="style-padding-right" data-prop="padding-right" type="number" min="0" max="200"></div>
+    <div><label for="style-margin-top">위 바깥 여백</label><input id="style-margin-top" data-prop="margin-top" type="number" min="0" max="200"></div>
+    <div><label for="style-margin-bottom">아래 바깥 여백</label><input id="style-margin-bottom" data-prop="margin-bottom" type="number" min="0" max="200"></div>
+    <div><label for="style-gap">항목 간격</label><input id="style-gap" data-prop="gap" type="number" min="0" max="120"></div>
+   </div>
+  </details>
+  <details class="property-group">
+   <summary>색상</summary>
+   <div class="pair">
+    <div><label for="style-text-color">글자색</label><input id="style-text-color" data-prop="color" type="color"></div>
+    <div><label for="style-bg-color">배경색</label><input id="style-bg-color" data-prop="background-color" type="color"></div>
+   </div>
+  </details>
+  <details class="property-group">
+   <summary>크기·이미지 배치</summary>
+   <div class="pair">
+    <div><label for="style-width">최대 너비 (px)</label><input id="style-width" data-prop="max-width" type="number" min="40" max="1920"></div>
+    <div><label for="style-radius">모서리 (px)</label><input id="style-radius" data-prop="border-radius" type="number" min="0" max="100"></div>
+    <div><label for="style-ratio">이미지 비율</label><select id="style-ratio" data-prop="aspect-ratio"><option value="auto">원본</option><option value="1 / 1">1:1</option><option value="16 / 9">16:9</option><option value="16 / 10">16:10</option><option value="4 / 3">4:3</option></select></div>
+    <div><label for="style-fit">이미지 맞춤</label><select id="style-fit" data-prop="object-fit"><option value="contain">전체 표시</option><option value="cover">영역 채우기</option></select></div>
+   </div>
+  </details>
+ </div>
+ <div class="save-scope"><strong>디자인 저장 대상</strong><p id="edit-save-target"></p></div>
+ <div class="actions"><button id="undo-editor" disabled>한 단계 되돌리기</button><button id="reload-editor">저장본 불러오기</button></div>
+ <div class="status" id="save-status" role="status">불러오는 중…</div>`;
 document.getElementById('edit-settings').append(panel);
 const $=id=>document.getElementById(id);let edits=null,rev='',token='',dirty=false,history=[],selected=null,selector=null,request=0,saving=false;
-panel.querySelector('[data-prop="font-size"]').closest('.pair').insertAdjacentHTML('afterend', `
- <div id="font-size-comparison" class="notice" hidden>
-  <p id="font-size-values"></p>
-  <button id="reset-font-size" type="button">기본 크기 사용</button>
- </div>`);
-$('selected-fields').insertAdjacentHTML('beforebegin','<p id="edit-save-target" class="notice"></p>');
 const copy=x=>JSON.parse(JSON.stringify(x));
 function status(s){$('save-status').textContent=s;if(workspace==='edit'&&editorKind==='shared')$('toolbar-status').textContent=s.split('\n')[0]}
 function flag(){dirty=true;$('save-editor').disabled=videoPending;$('undo-editor').disabled=!history.length;status('저장하지 않은 변경 · '+state.id+' / '+(state.device==='desktop-expanded'?'PC 확장형':'모바일 고정형'))}
@@ -27,10 +76,10 @@ const videoFields = document.createElement('fieldset');
 videoFields.id = 'video-fields';
 videoFields.hidden = true;
 videoFields.innerHTML = `
- <legend>예시 동영상</legend>
+ <legend>예시 배경 영상</legend>
  <label for="video-url">YouTube · Vimeo URL</label>
  <input id="video-url" type="url" maxlength="2048" placeholder="https://…" spellcheck="false">
- <label for="video-aspect">영상 원본 비율</label>
+ <label for="video-aspect">Vimeo 원본 비율</label>
  <select id="video-aspect">
   <option value="">자동</option><option>16:9</option><option>4:3</option>
   <option>1:1</option><option>9:16</option><option>21:9</option>
@@ -48,7 +97,10 @@ const videoPreview = new WeakMap();
 function applySampleVideo(section, markup) {
  const media = section.querySelector('.video-media');
  if (!media) return;
- if (!videoPreview.has(media)) videoPreview.set(media, {initial:media.innerHTML, current:null});
+ if (!videoPreview.has(media)) {
+  const initial = media.querySelector('template.video-embed')?.outerHTML ?? media.innerHTML;
+  videoPreview.set(media, {initial,current:null});
+ }
  const preview = videoPreview.get(media);
  const next = markup ?? null;
  if (preview.current === next) return;
@@ -352,8 +404,16 @@ function applySampleContent(section, content) {
   if (entry.text !== undefined) {
    if (node.tagName === 'IMG') continue;
    if ([...node.children].every(child => child.tagName === 'BR')) {
-    node.textContent=entry.text;
-    node.style.whiteSpace='pre-line';
+    if (node.matches('p[data-note-owner], p.hero-note, .campaign-event__limits > p, .agency-footer-notices > p')) {
+     node.replaceChildren();
+     entry.text.split(/\r?\n/).forEach((line, index) => {
+      if (index) node.append(node.ownerDocument.createElement('br'));
+      node.append(line);
+     });
+    } else {
+     node.textContent=entry.text;
+     node.style.whiteSpace='pre-line';
+    }
    } else {
     const texts=[...node.childNodes].filter(child => child.nodeType === 3);
     if (texts.length) {
@@ -437,7 +497,44 @@ function hex(s){const m=s.match(/\d+/g);return m&&m.length>=3?'#'+m.slice(0,3).m
 function editableText(node){
  return [...node.childNodes].map(child=>child.nodeName==='BR'?'\n':child.nodeType===3?child.textContent:'').join('');
 }
-function select(n){if(!readySharedFrame()||!edits||!editableSections().some(section=>section.contains(n)))return;frame.contentDocument.querySelectorAll('[data-editor-selected]').forEach(x=>x.removeAttribute('data-editor-selected'));selected=n;selector=pathFor(n);if(!settingsOpen){settingsOpen=true;updateChrome();if(matchMedia('(max-width: 960px)').matches)$('edit-settings').scrollIntoView({block:'start'})}n.dataset.editorSelected='true';$('selection').textContent=selector===':scope'?'섹션 전체':n.localName+' · '+(n.textContent||n.alt||'').trim().slice(0,35);$('selected-fields').hidden=false;const cs=frame.contentWindow.getComputedStyle(n);for(const el of panel.querySelectorAll('[data-prop]')){let val=cs.getPropertyValue(el.dataset.prop);if(el.type==='color')val=hex(val);else if(el.type==='number'){val=parseFloat(val)||0;if(el.dataset.prop==='line-height')val=Math.round((parseFloat(cs.lineHeight)/parseFloat(cs.fontSize)||1.5)*10)/10}el.value=val}const leaf=n.tagName!=='IMG'&&([...n.children].every(x=>x.tagName==='BR')||[...n.childNodes].some(x=>x.nodeType===3&&x.textContent.trim()));$('sample-text').disabled=!leaf;$('sample-text').value=leaf?editableText(n):'';$('sample-text').placeholder=leaf?'예시 문구를 입력하세요':'개별 글자를 클릭해 선택하세요';$('sample-image').disabled=n.tagName!=='IMG';panel.querySelector('label[for=sample-image]').textContent=n===heroBackground()?(state.width===390?'모바일':'PC')+' 배경 이미지 교체':'예시 이미지 교체';updateFontSizeComparison()}
+function select(n) {
+ if (!readySharedFrame() || !edits || !editableSections().some(section => section.contains(n))) return;
+ frame.contentDocument.querySelectorAll('[data-editor-selected]').forEach(node => node.removeAttribute('data-editor-selected'));
+ selected = n;
+ selector = pathFor(n);
+ if (!settingsOpen) {
+  settingsOpen = true;
+  updateChrome();
+  if (matchMedia('(max-width: 960px)').matches) $('edit-settings').scrollIntoView({block:'start'});
+ }
+ n.dataset.editorSelected = 'true';
+ const tag = n.localName;
+ const label = /^h[1-6]$/.test(tag) ? '제목 ' + tag[1] : tag === 'img' ? '이미지' : tag;
+ const description = (n.textContent || n.alt || '').trim().slice(0, 35);
+ $('selection').textContent = selector === ':scope' ? '섹션 전체' : [label, description].filter(Boolean).join(' · ');
+ $('selected-fields').hidden = false;
+ const styles = frame.contentWindow.getComputedStyle(n);
+ for (const input of panel.querySelectorAll('[data-prop]')) {
+  const property = input.dataset.prop;
+  let value = styles.getPropertyValue(property);
+  if (input.type === 'color') value = hex(value);
+  else if (property === 'line-height') value = Math.round((parseFloat(styles.lineHeight)/parseFloat(styles.fontSize) || 1.5)*10)/10;
+  else if (input.type === 'number') value = parseFloat(value) || 0;
+  input.value = value;
+ }
+ const isImage = tag === 'img';
+ const isText = !isImage && ([...n.children].every(child => child.tagName === 'BR') ||
+   [...n.childNodes].some(child => child.nodeType === 3 && child.textContent.trim()));
+ $('text-sample-fields').hidden = !isText;
+ $('image-sample-fields').hidden = !isImage;
+ $('sample-text').disabled = !isText;
+ $('sample-text').value = isText ? editableText(n) : '';
+ $('sample-image').disabled = !isImage;
+ panel.querySelector('label[for=sample-image]').textContent = n === heroBackground()
+  ? (state.width === 390 ? '모바일' : 'PC') + ' 배경 이미지 교체'
+  : '예시 이미지 교체';
+ updateFontSizeComparison();
+}
 async function load({reused = false} = {}) {
  mapCropButton.hidden = state.id !== 'location-map';
  mapCropButton.disabled = true;
@@ -477,7 +574,7 @@ async function load({reused = false} = {}) {
  }
 }
 function readySharedFrame(){return frame.contentDocument?.URL===frame.src}
-frame.addEventListener('load',()=>{if(!readySharedFrame())return;const doc=frame.contentDocument;editableSections().forEach(prepareSampleKeys);const st=doc.createElement('style');const selectionColor=getComputedStyle(document.documentElement).getPropertyValue('--leadyo-blue').trim();st.textContent='[data-editor-selected]{outline:2px solid '+selectionColor+'!important;outline-offset:3px}';doc.head.append(st);doc.addEventListener('click',e=>{if(!$('editing').checked)return;if(!editableSections().some(section=>section.contains(e.target)))return;if(e.target.closest('.hero-carousel-controls, .video-stage[role=button], .video-lightbox, .community-image-action, .gallery-carousel-controls button, [data-loop-slot="previous"] .source-gallery-link, [data-loop-slot="next"] .source-gallery-link'))return;if(e.target.closest('.community-equal-tabs [role=tab]')){select(e.target.closest('[role=tab]'));return}e.preventDefault();e.stopImmediatePropagation();select(e.target)},true);apply();if(selector){const next=find(selector);if(next)select(next)}});
+frame.addEventListener('load',()=>{if(!readySharedFrame())return;const doc=frame.contentDocument;editableSections().forEach(prepareSampleKeys);const st=doc.createElement('style');const selectionColor=getComputedStyle(document.documentElement).getPropertyValue('--leadyo-blue').trim();st.textContent='[data-editor-selected]{outline:2px solid '+selectionColor+'!important;outline-offset:3px}';doc.head.append(st);doc.addEventListener('click',e=>{if(!$('editing').checked)return;if(!editableSections().some(section=>section.contains(e.target)))return;if(e.target.closest('.hero-carousel-controls, .video-stage, .community-image-action, .gallery-carousel-controls button, [data-loop-slot="previous"] .source-gallery-link, [data-loop-slot="next"] .source-gallery-link'))return;if(e.target.closest('.community-equal-tabs [role=tab]')){select(e.target.closest('[role=tab]'));return}e.preventDefault();e.stopImmediatePropagation();select(e.target)},true);apply();if(selector){const next=find(selector);if(next)select(next)}});
 for(const el of panel.querySelectorAll('[data-prop]'))el.addEventListener('change',()=>{if(!selected||!before())return;const props=edits.styles[state.device][selector]||(edits.styles[state.device][selector]={});props[el.dataset.prop]=el.type==='number'?Number(el.value):el.value;apply();flag()});
 $('sample-text').addEventListener('input',()=>{if(!selected||!before())return;edits.content[selected.dataset.editorKey||selector]={text:$('sample-text').value};apply();flag()});
 $('sample-image').addEventListener('change',e=>{
@@ -532,13 +629,17 @@ async function openManagement(id) {
  if (!target.options.length) {
   const common = document.createElement('optgroup');
   common.label = '공통 스켈레톤';
-  for (const item of catalog) common.append(new Option(item.name,item.id));
+  for (const item of catalog) common.append(new Option(item.code + ' · ' + item.name,item.id));
   const heroes = document.createElement('optgroup');
   heroes.label = '상세 페이지 히어로';
   for (const [page,name] of Object.entries(detailEditor.pages)) {
    if (page !== 'home') heroes.append(new Option(name,'page-hero:' + page));
   }
-  target.append(common,heroes);
+  const archived = document.createElement('optgroup');
+  archived.id = 'archived-history-targets';
+  archived.label = '보관 유형의 저장 이력';
+  archived.hidden = true;
+  target.append(common,heroes,archived);
  }
  await loadManaged(id);
  if (workspace === 'manage') await releases();
@@ -547,9 +648,10 @@ async function openManagement(id) {
 async function loadManaged(id, message) {
  const serial = ++manageSerial;
  const historyList = $('history-list');
+ const target = $('managed-target');
  managedId = id;
  managedSnapshot = null;
- $('managed-target').value = id;
+ target.value = id;
  historyList.replaceChildren();
  $('restore-editor').disabled = true;
  $('reset-editor').disabled = true;
@@ -564,6 +666,10 @@ async function loadManaged(id, message) {
   }));
   if (serial !== manageSerial) return;
   managedSnapshot = results[0];
+  const archived = $('archived-history-targets');
+  archived.replaceChildren(...results[1].archived.map(item => new Option(item.code + ' · ' + item.name,item.id)));
+  archived.hidden = !archived.children.length;
+  target.value = id;
   for (const row of results[1].history) {
    const action = {baseline:'최초 상태',save:'저장',restore:'복원',migration:'기존 값 이관'}[row.action] || row.action;
    historyList.append(new Option(new Date(row.time).toLocaleString() + ' · ' + action,row.id));

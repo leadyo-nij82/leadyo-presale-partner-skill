@@ -2,7 +2,8 @@
   "id": "interior-carousel-loop",
   "name": "인테리어 무한 루프 캐러셀형",
   "category": "interior",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "INTERIOR-TYPE-6",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

@@ -2,7 +2,8 @@
   "id": "overview-split",
   "name": "조감도·정보 병렬형",
   "category": "overview",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "OVERVIEW-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

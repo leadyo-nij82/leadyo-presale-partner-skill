@@ -22,7 +22,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def embed_urls(url, background, aspect=None):
+def embed_source(url, aspect=None):
     message = '임베드 가능한 YouTube 또는 Vimeo 동영상 주소를 입력하세요.'
     require(isinstance(url, str) and 0 < len(url) <= 2048 and
             not re.search(r'[\s\\\x00-\x1f]', url), message)
@@ -45,10 +45,9 @@ def embed_urls(url, background, aspect=None):
                 video_id = match[2]
         require(re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id), message)
         player = f'https://www.youtube-nocookie.com/embed/{video_id}'
-        preview = {'autoplay': 1, 'mute': 1, 'playsinline': 1, 'controls': 0, 'rel': 0}
-        if background:
-            preview.update(loop=1, playlist=video_id)
-        audible = {'autoplay': 1, 'mute': 0, 'playsinline': 1, 'controls': 1, 'rel': 0}
+        provider = 'youtube'
+        options = dict(autoplay=1, mute=1, playsinline=1, loop=1, playlist=video_id,
+                       controls=0, disablekb=1, fs=0, rel=0, iv_load_policy=3)
     else:
         require(host in VIMEO | {'player.vimeo.com'}, message)
         pattern = r'/video/([0-9]+)' if host == 'player.vimeo.com' else r'/([0-9]+)(?:/([A-Za-z0-9]+))?'
@@ -58,31 +57,35 @@ def embed_urls(url, background, aspect=None):
         privacy_hash = query.get('h', [''])[0] or (match.lastindex == 2 and match[2]) or ''
         require(not privacy_hash or re.fullmatch(r'[A-Za-z0-9]{1,64}', privacy_hash), message)
         player = 'https://player.vimeo.com/video/' + match[1]
-        shared = {'h': privacy_hash} if privacy_hash else {}
-        preview = dict(shared, autoplay=1, muted=1, playsinline=1, controls=0)
-        if background:
-            preview.update(background=1, loop=1)
-        audible = dict(shared, autoplay=1, muted=0, playsinline=1, controls=1)
+        provider = 'vimeo'
+        options = {'h': privacy_hash} if privacy_hash else {}
+        options.update(background=1, autoplay=1, muted=1, playsinline=1, loop=1,
+                       controls=0, keyboard=0, autopause=0, fullscreen=0, pip=0,
+                       title=0, byline=0, portrait=0, badge=0, airplay=0, chromecast=0)
     ratio = aspect if aspect is not None else ('9:16' if shorts else '16:9')
     require(ratio in ASPECTS, '동영상 원본 비율을 확인하세요.')
-    return player + '?' + urlencode(preview), player + '?' + urlencode(audible), ratio
+    return provider, player + '?' + urlencode(options), ratio
 
 
 def validate_config(data):
     if 'home_video' not in data:
         return
     video = data['home_video']
-    require(isinstance(video, dict) and set(video) <= {'path', 'url', 'aspect', 'title', 'source'},
+    require(isinstance(video, dict) and set(video) <= {'path', 'url', 'aspect', 'title', 'source', 'notice'},
             'home_video 형식을 확인하세요.')
     require(('path' in video) != ('url' in video), 'home_video에는 MP4 경로 또는 동영상 주소 하나를 지정하세요.')
     title = video.get('title', '현장 동영상')
     require(isinstance(title, str) and 0 < len(title.strip()) <= 120 and '@@' not in title,
             '동영상 제목은 120자 이하로 입력하세요.')
+    if 'notice' in video:
+        notice = video['notice']
+        require(isinstance(notice, str) and 0 < len(notice.strip()) <= 180 and not notice.lstrip().startswith('※') and '@@' not in notice,
+                '동영상 고지는 ※ 기호 없이 180자 이하로 입력하세요.')
     require(isinstance(video.get('source'), str) and video['source'] in data['sources'],
             '동영상 출처를 sources에 등록하세요.')
     if 'url' in video:
-        url, _, _ = embed_urls(video['url'], False, video.get('aspect'))
-        require(data.get('delivery', {}).get('target') != 'leadyo-upload' or not url.startswith('https://player.vimeo.com/'),
+        provider, _, _ = embed_source(video['url'], video.get('aspect'))
+        require(data.get('delivery', {}).get('target') != 'leadyo-upload' or provider != 'vimeo',
                 '리드요 업로드용 동영상에는 YouTube 주소 또는 MP4 파일을 사용하세요. Vimeo는 로컬 시안에서 지원합니다.')
     else:
         require(isinstance(video['path'], str) and Path(video['path']).suffix.lower() == '.mp4',
@@ -107,7 +110,7 @@ def validate_sample(sample):
     require(isinstance(sample, dict), '동영상 샘플 형식을 확인하세요.')
     if 'url' in sample:
         require(set(sample) <= {'url', 'aspect'}, '동영상 주소 설정을 확인하세요.')
-        embed_urls(sample['url'], False, sample.get('aspect'))
+        embed_source(sample['url'], sample.get('aspect'))
     else:
         require(set(sample) == {'file', 'name'} and isinstance(sample['file'], str)
                 and re.fullmatch(r'[0-9a-f]{64}', sample['file']), '동영상 파일을 다시 선택하세요.')
@@ -120,21 +123,20 @@ def sample_media_path(folder, file_id):
     return folder / 'sample-media' / (file_id + '.mp4')
 
 
-def player_markup(config, variant, mp4_src=OUTPUT_FILE):
-    background = variant == BACKGROUND
+def player_markup(config, mp4_src=OUTPUT_FILE):
     title = escape(config.get('title', '현장 동영상'), quote=True)
     if 'url' in config:
-        preview, audible, ratio = embed_urls(config['url'], background, config.get('aspect'))
-        sound = '' if background else f' data-lightbox-src="{escape(audible, quote=True)}"'
-        return (
-            '<template class="video-embed"><iframe class="video-embed-frame" '
-            f'data-video-aspect="{ratio}" src="{escape(preview, quote=True)}"{sound} title="{title}" '
-            'allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen '
+        provider, url, ratio = embed_source(config['url'], config.get('aspect'))
+        iframe = (
+            f'<iframe class="video-embed-frame video-embed-frame--{provider}" '
+            f'data-video-aspect="{ratio}" src="{escape(url, quote=True)}" title="{title}" '
+            'allow="autoplay; encrypted-media" '
             'referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true">'
-            '</iframe></template>'
+            '</iframe>'
         )
-    loop = ' loop' if background else ''
+        # YouTube permits autoplay after more than half of the player is visible.
+        return f'<template class="video-embed">{iframe}</template>' if provider == 'youtube' else iframe
     return (
         f'<video class="video-native" src="{escape(mp4_src, quote=True)}" aria-label="{title}" '
-        f'autoplay muted playsinline preload="metadata"{loop}></video>'
+        'autoplay muted playsinline loop disablepictureinpicture disableremoteplayback></video>'
     )

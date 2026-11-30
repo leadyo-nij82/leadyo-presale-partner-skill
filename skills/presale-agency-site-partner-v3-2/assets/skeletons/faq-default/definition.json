@@ -2,7 +2,8 @@
   "id": "faq-default",
   "name": "FAQ 기본형",
   "category": "faq",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "FAQ-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

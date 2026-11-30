@@ -1,3 +1,4 @@
+{% from "gallery-caption.html" import gallery_caption -%}
 {% set intro = items|length == 1 %}
 {% if intro %}
 {% set item = items[0] %}
@@ -14,12 +15,7 @@
   {% for item in items %}
   <figure class="source-gallery-item" data-gallery-index="{{ loop.index0 }}">
     <a class="source-gallery-link" href="@@A:{{ item.asset }}@@" aria-label="{{ item.alt }} 크게 보기"><img data-media-role="{{ item.role }}" src="@@A:{{ item.asset }}@@" alt="{{ item.alt }}" loading="lazy"></a>
-    <figcaption{% if intro and not item.stat and item.caption == item.title %} hidden{% endif %}>
-      {% if not intro and item.title %}<h3 class="source-gallery-title">{{ item.title }}</h3>{% endif %}
-      {% if item.stat %}<p class="source-gallery-stat">{{ item.stat }}</p>{% endif %}
-      {% if not intro and item.description %}<p class="source-gallery-description">{{ item.description }}</p>{% endif %}
-      <p class="source-gallery-caption"{% if intro and item.caption == item.title %} hidden{% endif %}>{{ item.caption }}</p>
-    </figcaption>
+    {{ gallery_caption(item, hide_secondary_caption=true, intro=intro) }}
     {% if item.original_asset %}<a class="source-gallery-original" href="@@A:{{ item.original_asset }}@@">전체 원본 보기</a>{% endif %}
   </figure>
   {% endfor %}

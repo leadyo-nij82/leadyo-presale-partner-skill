@@ -28,6 +28,10 @@ def run():
       check(label,lambda:c.inspect(fs,d))
       soup=BeautifulSoup(fs['index.html'],'html.parser');assert len(soup.select('[data-leadyo-form]'))==(1 if layout=='desktop-expanded' else 2)
       altered=copy.deepcopy(fs);soup.select_one('#s-faq').extract();altered['index.html']=str(soup).encode();check(label+' missing FAQ rejected',lambda:c.inspect(altered,d),True)
+   unit_page=BeautifulSoup(fs['index.html'],'html.parser')
+   unit_page.select_one('#s-types > .pattern-heading > p').append(unit_page.new_tag('br'))
+   check(example+' rejects a line break inside the unit description',
+         lambda:c.inspect({**fs,'index.html':unit_page.encode()},d),True)
    d=copy.deepcopy(original);d['layout']='desktop-expanded';d['features']={'splash':False,'side_motion':False};d['delivery']={'target':'local-preview'}
    d['home_sections']={'s-landscape':'No verified landscape material','s-community':'No verified community material'};check(example+' optional section omitted',lambda:build(d))
    d['interior_gallery']=[{'asset':'aerial','source':next(iter(d['sources'])),'caption':'가상 회귀 검사 이미지 — 실제 인테리어 자료 아님'}];check(example+' source-backed gallery shape',lambda:build(d))

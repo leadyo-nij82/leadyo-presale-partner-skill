@@ -3,7 +3,6 @@
   "styles": {
     "desktop-expanded": {
       "@role-dd73b18033689dba": {
-        "font-size": 20,
         "color": "#222222"
       },
       "@role-db60ca2303313da3": {

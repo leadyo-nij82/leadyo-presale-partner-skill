@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 from bs4 import BeautifulSoup
 import editor_contract as ec,editor_manager as m,editor_server as server,skeletons as s,site_factory as f
+import preview_cache
 
 def check_release_version(root):
  snapshot=root/'branding-snapshot'
@@ -29,6 +30,7 @@ def check_release_version(root):
  with patch.object(m.subprocess,'run',return_value=m.subprocess.CompletedProcess([],0,'','')):
   first=m.publish(snapshot,release,'3.0')
   assert first['file']=='presale-agency-site-partner-v3-0.zip'
+  assert m.next_version(snapshot)=='3.0.1'
   history.write_text('[{"version":"3.0"}]')
   assert m.next_version(snapshot)=='3.0.1'
   following=m.publish(snapshot,release,'3.0.1')
@@ -39,6 +41,21 @@ def check_release_version(root):
  assert '분양홈페이지 제작 v3.0.1' in doc.read_text()
  assert 'references/release-3.0.md' in doc.read_text()
  assert json.loads(entry.read_text())['version']=='3.0.1'
+
+def check_preview_fingerprint(root):
+ source=root/'preview-source';source.mkdir()
+ (source/'VERSION').write_text('3.2.11\n')
+ samples=source/'examples/second-property';samples.mkdir(parents=True)
+ sample=samples/'project.json';sample.write_text('{"revision": 1}')
+ preview=root/'preview';preview.mkdir()
+ for name in ('index.html', 'catalog.js', 'preview-version.txt'):
+  (preview/name).write_text('3.2.11\n')
+ assert not preview_cache.is_current(preview,source,'3.2.11')
+ marker=preview/preview_cache.FINGERPRINT_FILE
+ marker.write_text(preview_cache.source_fingerprint(source)+'\n')
+ assert preview_cache.is_current(preview,source,'3.2.11')
+ sample.write_text('{"revision": 2}')
+ assert not preview_cache.is_current(preview,source,'3.2.11')
 
 def run():
  checks=[]
@@ -57,6 +74,7 @@ def run():
  d=ec.empty();d['styles']['desktop-expanded']['@'+title]={'font-size':41};css=ec.compile_css(d);assert 'data-editor-id="'+title+'"' in css and 'nth-of-type' not in css;checks.append('stable selectors compiled')
  with tempfile.TemporaryDirectory() as temp:
   check_release_version(Path(temp));checks.append('3.0 is publishable and the new skill name stays stable in later ZIPs')
+  check_preview_fingerprint(Path(temp));checks.append('same-version sample changes invalidate the cached preview')
   root=Path(temp)/'skill';shutil.copytree(f.ROOT,root,ignore=shutil.ignore_patterns('__pycache__'));old=(ec.ROOT,server.ROOT,s.ROOT,f.ROOT)
   try:
    ec.ROOT=server.ROOT=s.ROOT=f.ROOT=root

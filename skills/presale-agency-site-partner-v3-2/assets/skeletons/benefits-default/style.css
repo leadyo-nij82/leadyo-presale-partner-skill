@@ -1,5 +1,11 @@
 /* Shared base styles remain compatible. Scope new rules with __SCOPE__. */
 
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="desktop-expanded"] section) .sales-benefits > article > h3 {
+    margin-top: 36px;
+  }
+}
+
 @media (max-width: 1000px) {
   __SCOPE__ .sales-benefits article {
     --benefit-card-line: #dcdcdc;

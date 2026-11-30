@@ -2,7 +2,8 @@
   "id": "overview-table",
   "name": "사업정보 표형",
   "category": "overview",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "OVERVIEW-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

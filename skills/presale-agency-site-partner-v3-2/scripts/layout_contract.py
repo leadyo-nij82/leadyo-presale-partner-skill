@@ -182,6 +182,8 @@ def inspect(files,d):
   require(doc.body.get('data-layout')==layout(d),'layout mismatch')
   require(not doc.select('form.reservation-form'),'mock form remained')
   require(not doc.select('.interior-pending'),'unsupported interior placeholder')
+  require(not doc.select('#s-types > .pattern-heading > p:not(.pattern-note, .section-notices) > br'),
+          'unit heading description must be one line')
   require(doc.select_one('#image-lightbox') is not None,'lightbox missing')
   expected_forms = []
   if not d.get('delivery', {}).get('no_form_reason'):

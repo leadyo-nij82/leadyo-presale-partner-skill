@@ -7,11 +7,18 @@ __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-time-toggl
   margin: 12px 0 0 var(--hero-copy-inset);
 }
 @media (max-width: 1000px) {
-  __SCOPE__:where(body[data-layout="desktop-expanded"] section) > .hero-time-toggle {
-    grid-row: 5;
+  __SCOPE__ > .hero-time-toggle {
+    position: relative;
+    inset: auto;
+    grid-area: 5 / 1 / auto / 2;
+    align-self: end;
+    justify-self: start;
+    margin: 12px 0 0 var(--hero-copy-inset);
   }
 }
-__SCOPE__:where(body[data-layout="mobile-fixed"] section) .hero-sale-points,
-__SCOPE__:where(body[data-layout="mobile-fixed"] section) .hero-opening {
-  bottom: 88px;
+@media (min-width: 1001px) {
+  __SCOPE__:where(body[data-layout="mobile-fixed"] section) .hero-sale-points,
+  __SCOPE__:where(body[data-layout="mobile-fixed"] section) .hero-opening {
+    bottom: 88px;
+  }
 }

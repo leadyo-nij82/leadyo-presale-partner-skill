@@ -2,9 +2,6 @@
   "schema": 1,
   "styles": {
     "desktop-expanded": {
-      "@role-c1f9575318eb7842": {
-        "font-size": 36
-      },
       "@role-6b42f2ce767a9dbc": {
         "text-align": "center"
       }

@@ -2,7 +2,8 @@
   "id": "footer-default",
   "name": "푸터 기본형",
   "category": "footer",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "FOOTER-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

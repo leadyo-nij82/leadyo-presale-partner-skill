@@ -48,3 +48,10 @@
   __SCOPE__ .sales-benefits > article > p { font-size: var(--section-body-size); line-height: 1.6; }
   __SCOPE__ .sales-benefits > article > h3 > strong { color: #fff; }
 }
+
+@media (max-width: 700px) {
+  __SCOPE__ > .pattern-heading:has(+ .sales-benefits) {
+    /* The list adds 8px of padding above the first card. */
+    margin-block-end: calc(var(--mobile-description-content-gap) - 8px) !important;
+  }
+}

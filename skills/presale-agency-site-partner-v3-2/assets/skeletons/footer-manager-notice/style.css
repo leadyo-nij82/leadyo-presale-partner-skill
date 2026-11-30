@@ -1,0 +1,8 @@
+__SCOPE__ .agency-footer-meta > p {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+}
+__SCOPE__ .agency-footer-meta > p > a,
+__SCOPE__ .agency-footer-meta > p > span {
+  overflow-wrap: anywhere;
+}

@@ -60,10 +60,16 @@ def run():
        for a in r.redundant_links(changed,'units.html'):a.decompose()
        assert changed.select_one('.section-head a[href="#s-types"]')
    d=copy.deepcopy(original);d.update(layout='desktop-expanded',features={'splash':False,'side_motion':False})
-   d['site_chrome']={'header_logo_asset':next(iter(d['assets']))}
-   fs=build(d);check(example+' explicit header logo',lambda:r.inspect(fs,d))
-   doc=BeautifulSoup(fs['index.html'],'html.parser');doc.select_one('.hd-logo img')['src']='wrong.png'
-   bad=copy.copy(fs);bad['index.html']=str(doc).encode();check(example+' wrong header logo',lambda:r.inspect(bad,d),True)
+   logo_fixture=copy.deepcopy(d)
+   logo_fixture['assets']['custom-header-logo']=copy.deepcopy(d['assets']['thesharp_logo'])
+   logo_fixture['site_chrome']={'header_logo_asset':'custom-header-logo'}
+   for layout in ['desktop-expanded','mobile-fixed']:
+    logo_fixture['layout']=layout
+    label=example+'/'+layout
+    fs=build(logo_fixture);check(label+' explicit header logo',lambda:r.inspect(fs,logo_fixture))
+    doc=BeautifulSoup(fs['index.html'],'html.parser');doc.select_one('.hd-logo img')['src']='wrong.png'
+    bad=copy.copy(fs);bad['index.html']=str(doc).encode()
+    check(label+' wrong header logo',lambda:r.inspect(bad,logo_fixture),True)
    d['site_chrome']={}
    asset=next(iter(d['assets']));source=d['assets'][asset]['source']
    item={'asset':asset,'kind':'image-cut','caption':'fixture','alt':'fixture','purpose':'theme','selection_reason':'fixture','required_notices':['Only this item condition'],'kind_label_embedded':True}

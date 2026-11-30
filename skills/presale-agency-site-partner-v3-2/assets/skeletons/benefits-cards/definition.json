@@ -2,7 +2,8 @@
   "id": "benefits-cards",
   "name": "혜택 카드형",
   "category": "benefits",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "BENEFITS-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

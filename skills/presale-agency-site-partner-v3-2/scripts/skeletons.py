@@ -10,9 +10,10 @@ import tempfile
 from pathlib import Path
 
 from bs4 import BeautifulSoup
-from jinja2 import StrictUndefined
+from jinja2 import FileSystemLoader, StrictUndefined
 from jinja2.sandbox import SandboxedEnvironment
 import tinycss2
+import hero_carousel
 import page_hero
 import video_section
 from upload_contract import adapt_css
@@ -42,11 +43,23 @@ SHARED_DETAIL_SECTIONS = {
     'community.html': ('s-community',),
     'faq.html': ('s-faq',),
 }
-ENV = SandboxedEnvironment(autoescape=True, undefined=StrictUndefined, keep_trailing_newline=True)
+ENV = SandboxedEnvironment(
+    loader=FileSystemLoader(ROOT / 'assets/skeletons'),
+    autoescape=True,
+    undefined=StrictUndefined,
+    keep_trailing_newline=True,
+)
 
 
 def default_id(category):
     return 'event-cards' if category == 'event' else category + '-default'
+
+
+NEW_DEFAULTS = {'header': 'header-expanded', 'hero': 'hero-vertical-cards'}
+
+
+def new_default_id(category):
+    return NEW_DEFAULTS.get(category, default_id(category))
 
 
 def require(condition, message):
@@ -82,7 +95,8 @@ def validate_css(source):
 def registry(root=None):
     root = Path(root) if root else ROOT / 'assets/skeletons'
     result = {}
-    required = {'id', 'name', 'category', 'version', 'layouts', 'pages', 'sections',
+    codes = set()
+    required = {'id', 'name', 'category', 'version', 'code', 'layouts', 'pages', 'sections',
                 'templates', 'css', 'sample', 'inputs', 'conditions', 'behavior', 'adjustable', 'on_mismatch'}
     for path in sorted(root.glob('*/definition.json')):
         definition = json.loads(path.read_text())
@@ -96,6 +110,13 @@ def registry(root=None):
         require(sid not in result, 'duplicate ID: ' + sid)
         category = definition['category']
         require(category in CATEGORIES and definition['sections'] == CATEGORIES[category], 'invalid category/sections: ' + sid)
+        section_code = category.upper()
+        code = definition['code']
+        require(isinstance(code, str) and re.fullmatch(re.escape(section_code) + r'-TYPE-[1-9][0-9]*', code),
+                'invalid type code: ' + sid)
+        require(code not in codes, 'duplicate type code: ' + code)
+        codes.add(code)
+        definition['section_code'] = section_code
         require(definition['layouts'] and set(definition['layouts']) <= {'mobile-fixed', 'desktop-expanded'}, 'invalid layouts: ' + sid)
         require(definition['pages'] and all(re.fullmatch('[a-z-]+\\.html', p) for p in definition['pages']), 'invalid pages: ' + sid)
         require(isinstance(definition['templates'], dict), 'templates must be a mapping')
@@ -204,7 +225,10 @@ def validate(data, catalog=None):
     catalog = catalog if catalog is not None else registry()
     choices = data.get('section_skeletons', {})
     require(isinstance(choices, dict), 'section_skeletons must be an object')
-    compatible = (VERSION, '3.1', '3.1.1', '3.2')
+    compatible = (
+        VERSION, '3.1', '3.1.1', '3.2', '3.2.1', '3.2.2', '3.2.3',
+        '3.2.4', '3.2.5', '3.2.6', '3.2.7', '3.2.8', '3.2.9', '3.2.10', '3.2.11', '3.2.12', '3.2.13', '3.2.14', '3.2.15', '3.2.16', '3.2.17',
+    )
     require(data.get('skill_version', VERSION) in compatible, 'project version differs; explicitly migrate to ' + VERSION)
     for key, record in choices.items():
         category, _, page = key.partition('@')
@@ -439,19 +463,24 @@ def plan(data, base, mode='auto'):
         sid = default_id(category)
         reason = '기존 배치에 대응하는 기본 유형'
         if mode == 'auto' and category == 'header':
-            if result.get('skill_version') == VERSION and result.get('layout') == 'desktop-expanded':
-                sid = 'header-expanded'
-                reason = 'PC 확장형에서 양쪽 30px 여백과 넓은 내비게이션을 적용'
+            if result.get('skill_version') == VERSION:
+                sid = new_default_id(category)
+                reason = '새 현장의 기본 헤더 확장형을 적용'
             else:
                 reason = '현재 제작 레이아웃의 기본 헤더 사용'
         elif mode == 'auto' and category == 'hero':
-            if result.get('home_hero', {}).get('show_benefit_cards'):
+            show_cards = result.get('home_hero', {}).get('show_benefit_cards')
+            is_current = result.get('skill_version') == VERSION
+            if show_cards:
                 points = result.get('selling_points', ())
                 if len(points) == 3 and all(point.get('source') in result['sources'] for point in points):
-                    sid = 'hero-expanded'
+                    sid = new_default_id(category) if is_current else 'hero-expanded'
                     reason = '출처를 확인한 장점 세 개를 히어로 카드로 노출'
                 else:
                     reason = '장점 카드에 필요한 세 항목을 확보하기 전까지 이미지와 문구 중심으로 구성'
+            elif is_current and show_cards is None:
+                sid = new_default_id(category)
+                reason = '새 현장의 기본 히어로 세로 카드형을 적용'
             else:
                 reason = '대표 이미지와 현장 문구 중심으로 구성'
         elif mode == 'auto' and category not in ('video', 'reservation', 'directions') and not conditions_omitted(result, category):
@@ -502,7 +531,7 @@ def main():
     parser.add_argument('command', choices=['list', 'check', 'plan'])
     parser.add_argument('--project', type=Path)
     parser.add_argument('--mode', choices=['auto', 'legacy'], default='auto')
-    parser.add_argument('--set', action='append', default=[], metavar='CATEGORY[@PAGE]=ID')
+    parser.add_argument('--set', action='append', default=[], metavar='CATEGORY[@PAGE]=ID_OR_CODE')
     parser.add_argument('--reason')
     parser.add_argument('--reselect', action='append', default=[], metavar='CATEGORY', help='Explicitly replace a recorded category decision')
     parser.add_argument('--all', action='store_true', help='Include compatibility/deprecated types in list')
@@ -518,13 +547,25 @@ def main():
     if args.command == 'check':
         validate(data, catalog)
     else:
+        types_by_code = {definition['code']: sid for sid, definition in catalog.items()}
         for category in args.reselect:
+            category = category.lower()
             require(category in CATEGORIES, 'unknown reselect category')
             data.get('section_skeletons', {}).pop(category, None)
         for assignment in args.set:
             require('=' in assignment and args.reason and args.reason.strip(), '--set requires category=id and --reason')
             key, value = assignment.split('=', 1)
-            data.setdefault('section_skeletons', {})[key] = {'id': value, 'reason': args.reason, 'mode': 'manual'}
+            category, separator, page = key.partition('@')
+            key = category.lower() + separator + page
+            value = types_by_code.get(value.upper(), value)
+            selections = data.setdefault('section_skeletons', {})
+            if value in hero_carousel.TYPES and catalog[value].get('status') == 'deprecated':
+                require(selections.get(key, {}).get('id') == value, '이전 히어로 캐러셀은 저장된 선택에만 사용할 수 있습니다.')
+            if value == video_section.BACKGROUND and catalog[value].get('status') == 'deprecated':
+                require(selections.get(key, {}).get('id') == value, '이전 동영상 배경 채움은 저장된 선택에만 사용할 수 있습니다.')
+            if value == 'buildings-sidebar' and catalog[value].get('status') == 'deprecated':
+                require(selections.get(key, {}).get('id') == value, '동 선택 병렬형은 저장된 선택에만 사용할 수 있습니다.')
+            selections[key] = {'id': value, 'reason': args.reason, 'mode': 'manual'}
         data = plan(data, args.project.parent, args.mode)
         save_project(args.project, original, data)
     print(json.dumps({'status': 'PASS', 'version': VERSION, 'selections': data.get('section_skeletons', {})}, ensure_ascii=False))

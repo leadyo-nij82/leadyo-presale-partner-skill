@@ -2,7 +2,8 @@
   "id": "header-default",
   "name": "헤더 기본형",
   "category": "header",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "HEADER-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

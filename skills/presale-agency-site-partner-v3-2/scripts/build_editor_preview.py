@@ -4,10 +4,11 @@ from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import site_factory as f,skeletons as s
 import hero_carousel
+import preview_cache
 from upload_contract import dimensions
 from test_gallery_contract import configure
 from test_campaign_contract import sample
-from build_detail_preview import SAMPLE_PHONE, apply_sample_brand, polish_shared_samples, fit_sample_svg_labels
+from build_detail_preview import apply_sample_brand, extend_benefit_sample, polish_shared_samples, replace_sample_placeholders
 import argparse,tempfile
 parser = argparse.ArgumentParser()
 parser.add_argument('--out', type=Path, required=True)
@@ -16,17 +17,22 @@ args = parser.parse_args()
 out=args.out;out.mkdir(parents=True,exist_ok=True)
 version_file = out / 'preview-version.txt'
 version_file.unlink(missing_ok=True)
+fingerprint_file = out / preview_cache.FINGERPRINT_FILE
+fingerprint_file.unlink(missing_ok=True)
+fingerprint = preview_cache.source_fingerprint(f.ROOT)
 source=f.ROOT/'examples/second-property'
 temp=tempfile.TemporaryDirectory();base=Path(temp.name)/'data';shutil.copytree(source,base)
 d=sample(configure(f.read(base/'project.json'),3))
-d['identity']['phone'] = SAMPLE_PHONE
 for reward, asset in zip(d['campaign']['events'][0]['rewards'], ('event-visit-voucher','event-contract-voucher')):
  path = f'media/{asset}.svg'
  shutil.copyfile(f.ROOT/'assets/editor'/f'{asset}.svg',base/path)
  d['assets'][asset] = {'path':path,'source':d['campaign']['source']}
  reward['image'] = asset
 apply_sample_brand(d)
+d.setdefault('site_chrome', {})['header_logo_asset'] = 'thesharp_logo'
 d.update(product='basic',features={'splash':False,'side_motion':False},delivery={'target':'local-preview'})
+unit_plan_sample = 'media/unit-plan-sample.png'
+shutil.copyfile(f.ROOT/'assets/editor'/'unit-plan-sample.png', base/unit_plan_sample)
 interior = d['section_galleries']['s-interior']
 interior.update(
  title='인테리어',
@@ -44,7 +50,7 @@ groups = {
  category: sorted(
   (item for item in catalog.values()
    if item['category'] == category and (args.include_deprecated or item.get('status') != 'deprecated')),
-  key=lambda item: ('-carousel' in item['id'], item['id'] != ('siteplan-wide' if category == 'siteplan' else s.default_id(category)), item['id'] == hero_carousel.DOTS, item['id']),
+  key=lambda item: ('-carousel' in item['id'], item['id'] != ('siteplan-wide' if category == 'siteplan' else s.new_default_id(category)), item['id'] == hero_carousel.DOTS, item['id']),
  )
  for category in s.CATEGORIES if category != 'page-hero'
 }
@@ -92,10 +98,18 @@ def section_preview(original, category, section_id):
   body_content = '<main id="main">' + content + '</main>'
  doc.body.append(BeautifulSoup('<div class="app">'+body_content+'</div>'+(str(dialog) if dialog else '')+scripts,'html.parser'))
  style=doc.new_tag('style');style.string='html,body{margin:0;padding:0;background:#fff}body{min-height:0}.app{margin:0 auto;box-shadow:none}#main{padding:0}#main>#s-complex{border:0;padding-block:0}#main>.ly-pattern{border-bottom:0}.detail-link{display:none}';doc.head.append(style)
+ if section.get('data-skeleton') in ('hero-day-night', 'hero-vertical-cards'):
+  # The standalone hero preview omits the header and the fixed contact bar.
+  style.string += 'body[data-layout] #main section#s-top[data-skeleton]{--site-header-height:0px;--hero-bottom-bar:0px}'
  if category == 'header':
   chrome_style=doc.new_tag('style');chrome_style.string='header#site-header{position:relative;top:auto}body{min-height:560px}#main{min-height:80px}';doc.head.append(chrome_style)
  script=doc.new_tag('script');script.string="""window.addEventListener('load',()=>{const report=()=>parent.postMessage({kind:'skeleton-height',height:Math.ceil(document.documentElement.scrollHeight)},'*');new ResizeObserver(report).observe(document.body);document.fonts.ready.then(report);report();});""";doc.body.append(script)
  return str(doc)
+
+def type_identity(definition):
+ return {'id':definition['id'], 'name':definition['name'], 'code':definition['code'],
+         'sectionCode':definition['section_code'],
+         'preferred':definition['id'] == s.NEW_DEFAULTS.get(definition['category'])}
 
 rows=[]
 home_samples={}
@@ -103,6 +117,10 @@ for layout in ['desktop-expanded','mobile-fixed']:
  for batch in range(max(map(len, groups.values()))):
   data=copy.deepcopy(d);data['layout']=layout
   data['section_skeletons']={category:{'id':items[min(batch,len(items)-1)]['id'],'reason':'스켈레톤 카탈로그 미리보기'} for category,items in groups.items()}
+  footer_type=catalog[data['section_skeletons']['footer']['id']]
+  footer_sample=f.read(footer_type['_folder'] / footer_type['sample']).get('site_chrome',{})
+  if footer_sample:
+   data.setdefault('site_chrome',{}).update(footer_sample)
   video_type = catalog[data['section_skeletons']['video']['id']]
   data['home_video'] = f.read(video_type['_folder'] / video_type['sample'])['home_video']
   hero_type = data['section_skeletons']['hero']['id']
@@ -157,15 +175,10 @@ for layout in ['desktop-expanded','mobile-fixed']:
   ]
   if community_type == 'community-default':
    community['items'] = community['items'][:1]
-   community['items'][0]['caption'] = community['items'][0]['title']
    community['description'] = community['items'][0]['description']
-  elif community_type in ('community-alternating', 'community-carousel', 'community-carousel-loop'):
-   for item in community['items']:
-    item['caption'] = item['title']
   elif community_type in ('community-expanded', 'community-grid'):
    for item, (label, _, _) in zip(community['items'], spaces):
     item['title'] = label
-    item['caption'] = label
    data.setdefault('presentation', {})['community_groups'] = [
     {'label': label, 'items': [i]} for i, (label, _, _) in enumerate(spaces)
    ]
@@ -178,8 +191,23 @@ for layout in ['desktop-expanded','mobile-fixed']:
    '※ 조경 이미지는 이해를 돕기 위한 예시입니다.',
    '※ 식재의 종류와 시설 배치는 실제 시공 시 달라질 수 있습니다.',
   ]
-  for item, caption in zip(landscape['items'], ['단지 녹지', '정원과 휴게 공간', '산책로']):
-   item.update(kind='photo', caption=caption, alt=f'{caption} 예시 이미지', required_notices=[])
+  landscape_type = data['section_skeletons']['landscape']['id']
+  garden_copy = [
+   ('단지 녹지', '단지 곳곳에 녹지가 이어집니다.'),
+   ('정원과 휴게 공간', '정원 가까이 쉬어 갈 수 있는 자리를 마련했습니다.'),
+   ('산책로', '녹지를 따라 단지 안을 걸을 수 있습니다.'),
+   ('어린이 놀이터', '아이들이 뛰어놀 수 있는 공간입니다.'),
+  ]
+  if landscape_type == 'landscape-default':
+   landscape['items'] = landscape['items'][:1]
+  elif landscape_type == 'landscape-grid':
+   landscape['items'] = [
+    dict(landscape['items'][0], asset=asset)
+    for asset in ('nature22', 'blue_garden', 'nature23', 'playground')
+   ]
+  for item, (label, description) in zip(landscape['items'], garden_copy):
+   item.update(kind='photo', caption=label, alt=f'{label} 예시 이미지', description=description,
+               required_notices=[])
   premium_count = 8 if batch == 2 else 6
   premium = data['section_galleries']['s-premium']
   premium.update(title=f'프리미엄 {premium_count}', description='가상 현장의 프리미엄 구성 예시입니다.')
@@ -188,28 +216,28 @@ for layout in ['desktop-expanded','mobile-fixed']:
         alt=title+' 예시 이미지', required_notices=[])
    for asset, (title, caption) in zip(premium_assets[:premium_count], premium_copy)
   ]
+  if data['section_skeletons']['units']['id'] in ('units-default', 'units-compare'):
+   unit = data['units'][0]
+   data['assets']['editor_unit_plan'] = {'path':unit_plan_sample, 'source':unit['source']}
+   unit.update(image='editor_unit_plan', columns=['A 블록', 'B 블록'],
+               areas=[['전용면적', '72㎡', '72㎡'], ['공급면적', '90㎡', '90㎡']])
   if batch == 0:
    home_samples[layout] = copy.deepcopy(data)
   p=base/'project.json';p.write_text(json.dumps(data,ensure_ascii=False))
   _,files=f.expected(p)
-  fit_sample_svg_labels(files)
   sample_page = BeautifulSoup(files['index.html'], 'html.parser')
-  if hero_type == hero_carousel.DOTS:
-   cards = sample_page.select('#s-top .hero-sale-points > div')
-   captions = (('단지 배치', '중앙광장'), ('조경', '산책 정원'), ('건축', '야간 경관'))
-   for card, (label, text) in zip(cards, captions):
-    card.span.string = label
-    card.strong.string = text
   # Retain the approved fictional amount and its existing editor text key.
   deposit_title = sample_page.select_one('#s-sales-benefits .sales-benefits article:nth-child(2) h3 > strong')
   if deposit_title:
    deposit_title.string = '1천만원'
+  extend_benefit_sample(sample_page)
   if data['section_skeletons']['hero']['id'] in ('hero-default', 'hero-expanded'):
    hero_image = sample_page.select_one('#s-top .hero-bg img')
    picture = hero_image.wrap(sample_page.new_tag('picture'))
    picture.insert(0, sample_page.new_tag('source', media='all' if layout == 'mobile-fixed' else '(max-width: 1000px)',
                                          srcset='media/hero-mobile-sample.svg', width='780', height='1300'))
    files['media/hero-mobile-sample.svg'] = (f.ROOT/'assets/editor/hero-mobile-sample.svg').read_bytes()
+  replace_sample_placeholders(files)
   polish_shared_samples(sample_page, data)
   files['index.html'] = str(sample_page).encode()
   folder=out/f'{layout}-{batch}';folder.mkdir(exist_ok=True)
@@ -232,20 +260,27 @@ for layout in ['desktop-expanded','mobile-fixed']:
     if definition.get('base_style'):
      base_style=catalog[definition['base_style']]
      css_source=(base_style['_folder']/base_style['css']).read_text()+'\n'+css_source
-    rows.append({'id':definition['id'],'name':definition['name'],'category':category,'label':labels[category],'batch':batch,'status':definition.get('status','active'),'rules':definition.get('recommendations',[]),'minImages':definition['conditions'].get('min_images',0),'css':css_source,'html':(definition['_folder']/template_name).read_text()})
+    rows.append({**type_identity(definition),'category':category,'label':labels[category],'batch':batch,'status':definition.get('status','active'),'rules':definition.get('recommendations',[]),'minImages':definition['conditions'].get('min_images',0),'css':css_source,'html':(definition['_folder']/template_name).read_text()})
   print(layout,batch,flush=True)
-rows.sort(key=lambda row: (row['category']=='footer', list(groups).index(row['category'])))
-(out/'catalog.js').write_text('window.SKELETONS='+json.dumps(rows,ensure_ascii=False)+';\n')
+def number(row):
+ return int(row['code'].rsplit('-',1)[1])
+
+rows.sort(key=lambda row: (row['category']=='footer', list(groups).index(row['category']), number(row)))
+page_heroes=sorted((type_identity(item) for item in catalog.values()
+                    if item['category']=='page-hero' and item.get('status')!='deprecated'),key=number)
+(out/'catalog.js').write_text('window.SKELETONS='+json.dumps(rows,ensure_ascii=False)+';\n'
+                            +'window.PAGE_HERO_TYPES='+json.dumps(page_heroes,ensure_ascii=False)+';\n')
 print('created',len(rows),'types')
 
 # A full homepage uses the same renderer to demonstrate both header surfaces.
 overlay = copy.deepcopy(home_samples['desktop-expanded'])
-overlay.setdefault('site_chrome', {}).update(hero_overlay=True, header_logo_asset='thesharp_logo')
+overlay['site_chrome']['hero_overlay'] = True
 p = base / 'project.json'
 p.write_text(json.dumps(overlay, ensure_ascii=False))
 _, files = f.expected(p)
-fit_sample_svg_labels(files)
+replace_sample_placeholders(files)
 overlay_doc = BeautifulSoup(files['index.html'], 'html.parser')
+extend_benefit_sample(overlay_doc)
 polish_shared_samples(overlay_doc, overlay)
 overlay_doc.find(id='site-header')['data-preview-hero-surface'] = ''
 files['index.html'] = str(overlay_doc).encode()
@@ -259,6 +294,7 @@ for name, content in files.items():
 from pathlib import Path
 from bs4 import BeautifulSoup
 root=out
+footer_previews={definition['id']+'.html' for definition in groups['footer']}
 for folder in root.glob('*-*'):
  if not folder.is_dir() or not folder.name.startswith(('desktop-expanded-', 'mobile-fixed-')):continue
  script=(folder/'js/site.js').read_text()
@@ -269,13 +305,15 @@ for folder in root.glob('*-*'):
   for tag in list(doc.select('script[src]')):
    src=tag['src']
    if 'js/site.js' in src and not path.name.startswith('header-'):tag['src']='js/preview-interactions.js'
-   elif 'kakao-contact' in src or ('footer-top' in src and path.name != 'footer-default.html'):tag.decompose()
+   elif 'kakao-contact' in src or ('footer-top' in src and path.name not in footer_previews):tag.decompose()
   path.write_text(str(doc))
 
-for name in ['index.html','editor.js','editor.css','detail-editor.js']:shutil.copyfile(f.ROOT/'assets/editor'/name,out/name)
+for name in ['index.html','editor.js','editor.css','detail-editor.js','library.js','leadyo-logo.svg']:shutil.copyfile(f.ROOT/'assets/editor'/name,out/name)
 shutil.copytree(f.ROOT/'assets/editor/thumbnails',out/'thumbnails',dirs_exist_ok=True)
 shutil.copytree(f.ROOT/'assets/editor/astryx',out/'astryx',dirs_exist_ok=True)
 from build_detail_preview import run as build_detail_preview
 build_detail_preview(out, home_samples, base)
 temp.cleanup()
 version_file.write_text(s.VERSION + '\n', encoding='utf-8')
+if not args.include_deprecated and preview_cache.source_fingerprint(f.ROOT) == fingerprint:
+ fingerprint_file.write_text(fingerprint + '\n', encoding='utf-8')

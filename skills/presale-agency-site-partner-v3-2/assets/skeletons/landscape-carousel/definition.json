@@ -2,7 +2,8 @@
   "id": "landscape-carousel",
   "name": "조경 캐러셀형",
   "category": "landscape",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "LANDSCAPE-TYPE-4",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

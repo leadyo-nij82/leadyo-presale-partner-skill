@@ -1,11 +1,11 @@
 """Build actual generated detail pages for both hero types and screen modes."""
 import copy
 import json
-import re
 import shutil
 
 from bs4 import BeautifulSoup
 
+from home_design_contract import BENEFIT_ICONS
 import page_hero
 import site_factory as factory
 
@@ -21,7 +21,38 @@ def set_sample_text(node, text):
     node.string = text
 
 
+def extend_benefit_sample(doc):
+    grid = doc.select_one('#s-sales-benefits > .sales-benefits')
+    # Reuse the existing card's roles so saved typography applies to the new examples.
+    template = grid.find('article', recursive=False)
+    for label, title, detail, icon_name in (
+        ('교통', '대중교통 접근', '주변 대중교통과 주요 이동 경로를 확인할 수 있습니다.', 'train'),
+        ('교육', '학교와 도서관', '주변 학교와 도서관 위치를 확인할 수 있습니다.', 'school'),
+        ('커뮤니티', '운동과 휴식', '단지 내 운동시설과 휴식 공간을 살펴볼 수 있습니다.', 'generic'),
+    ):
+        card = copy.copy(template)
+        for tag, text in zip(('span', 'h3', 'p'), (label, title, detail)):
+            card.find(tag, recursive=False).string = text
+        icon = card.find('svg', recursive=False)
+        if icon:
+            icon.clear()
+            icon.append(BeautifulSoup(BENEFIT_ICONS[icon_name], 'html.parser'))
+            icon['data-benefit-icon'] = icon_name
+        grid.append(card)
+    heading = doc.select_one('#s-sales-benefits > .pattern-heading h2')
+    for text in heading.find_all(string=lambda value: '세 가지' in value):
+        text.replace_with(text.replace('세 가지', '여섯 가지'))
+
+
+def frame_location_sample(doc):
+    figure = doc.select_one('#s-location[data-skeleton="location-default"] > .location-map')
+    if figure:
+        # The standard sample uses a centered map. The map-focused sample fills the content width.
+        figure['style'] = 'max-width: min(82%, 880px); margin-inline: auto'
+
+
 def polish_shared_samples(doc, data):
+    frame_location_sample(doc)
     unit_count = sum(unit['count'] for unit in data['units'])
     building_count = sum(len(block['buildings']) for block in data['blocks'])
     values = {
@@ -34,13 +65,19 @@ def polish_shared_samples(doc, data):
         if label and value.get_text(strip=True) == PLACEHOLDER and label.get_text(strip=True) in values:
             set_sample_text(value, values[label.get_text(strip=True)])
 
-    for section, replacement in (
-        ('#s-location', '지도에서 단지 위치와 주변 생활권을 살펴보세요.'),
-        ('#s-types', '타입을 선택해 비교해 보세요.'),
-    ):
-        description = doc.select_one(section + ' > .pattern-heading p')
-        if description and any(str(text).strip() == PLACEHOLDER for text in description.strings):
-            set_sample_text(description, replacement)
+    location = doc.select_one('#s-location > .pattern-heading p')
+    if location and any(str(text).strip() == PLACEHOLDER for text in location.strings):
+        set_sample_text(location, '지도에서 단지 위치와 주변 생활권을 살펴보세요.')
+
+    units = doc.select_one('#s-types[data-pattern="types-tabs-viewer"] > .pattern-heading p')
+    if units:
+        raw = units.get_text(strip=True)
+        prefix = PLACEHOLDER + ' '
+        if raw.startswith(prefix):
+            help_copy = raw.removeprefix(prefix)
+            set_sample_text(units, '전용 59㎡ · 84㎡ ' + help_copy)
+            # Preserve the sample key used before the two slots shared one line.
+            units['data-preview-original-text'] = PLACEHOLDER + help_copy
 
 
 def polish_detail_samples(doc, page):
@@ -56,20 +93,23 @@ def polish_detail_samples(doc, page):
                 if str(node).strip() == PLACEHOLDER:
                     node.replace_with(replacement)
 
-def fit_sample_svg_labels(files):
-    for name, content in list(files.items()):
-        if not name.startswith('media/') or not name.endswith('.svg') or b'TEST IMAGE' not in content:
+def replace_sample_placeholders(files):
+    """Use the library artwork at each fixture's original dimensions."""
+    template = (factory.ROOT / 'assets/editor/sample-image.svg').read_text()
+    for name, content in files.items():
+        if not name.startswith('media/') or not name.endswith('.svg'):
             continue
-        svg = content.decode()
-        viewport = re.search(r'viewBox="0 0 ([0-9.]+) [0-9.]+"', svg)
-        if viewport:
-            max_size = float(viewport[1]) / 25
-            svg = re.sub(r'font-size="([0-9.]+)"(?=>TEST IMAGE )',
-                         lambda match: f'font-size="{min(float(match[1]), max_size):g}"', svg)
-            files[name] = svg.encode()
+        if b'TEST IMAGE' not in content or b'NOT A REAL PROPERTY' not in content:
+            continue
+        width, height = factory.dimensions(content, name)
+        theme = 'dark' if b'NIGHT SAMPLE' in content else 'light'
+        files[name] = template.replace(
+            'width="1600" height="1000" data-theme="light"',
+            f'width="{width}" height="{height}" data-theme="{theme}"',
+            1,
+        ).encode()
 
 
-SAMPLE_PHONE = "1660-2286"
 SAMPLE_BRAND_BLUE = "#3298D5"
 SAMPLE_BRAND_DARK = "#19577D"
 SAMPLE_BRAND_TINT = "#D6EDFA"
@@ -125,7 +165,11 @@ def run(out, home_samples, base):
                     }
                 project.write_text(json.dumps(data, ensure_ascii=False))
                 _, files = factory.expected(project)
-                fit_sample_svg_labels(files)
+                replace_sample_placeholders(files)
+                home = BeautifulSoup(files['index.html'], 'html.parser')
+                extend_benefit_sample(home)
+                frame_location_sample(home)
+                files['index.html'] = str(home).encode()
                 for page in pages:
                     doc = BeautifulSoup(files[page], 'html.parser')
                     polish_shared_samples(doc, data)

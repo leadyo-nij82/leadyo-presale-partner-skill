@@ -2,7 +2,8 @@
   "id": "buildings-chart",
   "name": "동호수표 집중형",
   "category": "buildings",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "BUILDINGS-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

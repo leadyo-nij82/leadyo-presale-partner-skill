@@ -2,7 +2,8 @@
   "id": "premium-grid",
   "name": "프리미엄 균등형",
   "category": "premium",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "PREMIUM-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

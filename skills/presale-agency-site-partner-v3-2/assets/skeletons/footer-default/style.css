@@ -1,1 +1,6 @@
-/* Shared footer colors, notices and TOP behavior are owned by site-chrome.css. */
+__SCOPE__ .agency-footer-brand {
+  font-size: 19px;
+}
+__SCOPE__ .agency-footer-logo {
+  height: 33px;
+}

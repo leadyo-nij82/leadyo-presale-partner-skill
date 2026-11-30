@@ -2,7 +2,8 @@
   "id": "hero-image",
   "name": "히어로 이미지·텍스트 분리형",
   "category": "hero",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "HERO-TYPE-7",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

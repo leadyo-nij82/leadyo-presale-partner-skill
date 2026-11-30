@@ -2,7 +2,8 @@
   "id": "video-background",
   "name": "동영상 배경 채움",
   "category": "video",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "VIDEO-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"
@@ -28,7 +29,8 @@
       "home_video.url",
       "home_video.path",
       "home_video.aspect",
-      "home_video.title"
+      "home_video.title",
+      "home_video.notice"
     ]
   },
   "conditions": {},
@@ -41,7 +43,7 @@
     "임베드의 원본 비율"
   ],
   "on_mismatch": "동영상 주소 또는 MP4 파일을 확인한다.",
-  "status": "active",
+  "status": "deprecated",
   "manual_only": true,
   "recommendations": []
 }

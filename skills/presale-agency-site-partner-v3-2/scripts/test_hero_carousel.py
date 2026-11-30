@@ -61,7 +61,7 @@ def checks(root):
         hero = doc.select_one('#s-top')
         assert hero['data-skeleton'] == variant and hero['data-hero-interval'] == '5000'
         assert len(hero.select('.hero-carousel-copy h1')) == 1
-        assert len(hero.select('.hero-sale-points > div')) == (0 if variant == carousel.THUMBNAILS else 3)
+        assert not hero.select('.hero-sale-points')
         assert doc.select_one('#s-sales-benefits .sales-benefits')
         assert len(hero.select('.hero-note')) == 1
         assert len(hero.select('[data-hero-slide]')) == len(hero.select('.hero-carousel-controls button')) == 5
@@ -72,6 +72,10 @@ def checks(root):
         assert bool(hero.select('.hero-carousel-thumbnail')) == (variant == carousel.THUMBNAILS and layout == 'desktop-expanded')
         assert carousel.SCRIPT in files and doc.find('script', src=carousel.SCRIPT, defer=True)
         assert all(b'data-hero-carousel=' not in buf for name, buf in files.items() if name.endswith('.html') and name != 'index.html')
+        if variant == carousel.DOTS:
+            hero.append(doc.new_tag('div', attrs={'class':'hero-sale-points'}))
+            bad_files = {**files, 'index.html':str(doc).encode()}
+            reject(lambda: factory.inspect(bad_files,data), 'must omit benefit cards')
         for name, buf in files.items():
             dest = root / key(case) / name
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -132,9 +136,9 @@ def browser_checks(root):
             expect(buttons).to_have_count(5)
             expect(hero.locator('.hero-carousel-controls button')).to_have_count(5)
             expect(hero.locator('.hero-carousel-controls')).to_have_css('background-color', 'rgba(0, 0, 0, 0)')
-            expect(hero.locator('.hero-sale-points > div')).to_have_count(0 if variant == carousel.THUMBNAILS else 3)
+            expect(hero.locator('.hero-sale-points')).to_have_count(0)
             expected_alignment = 'center' if touch else 'left'
-            for item in hero.locator('.hero-title, .hero-sub, .hero-sale-points > div').all():
+            for item in hero.locator('.hero-title, .hero-sub').all():
                 expect(item).to_have_css('text-align', expected_alignment)
             if touch:
                 expect(hero.locator('.hero-note')).to_have_css('text-align', 'center')

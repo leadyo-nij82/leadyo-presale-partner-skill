@@ -2,7 +2,8 @@
   "id": "hero-expanded",
   "name": "히어로 확장형",
   "category": "hero",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "HERO-TYPE-3",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

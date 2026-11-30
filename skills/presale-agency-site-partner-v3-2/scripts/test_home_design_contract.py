@@ -36,14 +36,20 @@ def run():
       assert ids[ids.index('s-types')+1]=='s-interior'
       assert not doc.select('#s-top .hero-sale-points')
       assert not doc.select('.sales-benefits article .benefit-condition')
-      assert doc.select('#s-sales-benefits>.section-notices .benefit-condition')
-      for mutation in ['extra hero description','ungrouped complex','misplaced note','wrong internal order','missing condition']:
+      notices=doc.select('#s-sales-benefits > .section-notices > p.benefit-condition')
+      assert len(notices)==1 and len(notices[0].find_all('br'))>=2
+      for mutation in ['extra hero description','ungrouped complex','misplaced note','wrong internal order','missing condition','separate notice paragraphs']:
        bad=copy.copy(fs);altered=BeautifulSoup(fs['index.html'],'html.parser')
        if mutation=='extra hero description':
         altered.select_one('#s-top').append(BeautifulSoup('<div class="hero-sale-points"><div><span>Label</span><strong>Keyword</strong><small>Unexpected detail</small></div></div>','html.parser'))
        elif mutation=='ungrouped complex':altered.select_one('#s-complex').unwrap()
        elif mutation=='misplaced note':altered.select_one('.sales-benefits article').append(altered.select_one('#s-sales-benefits .benefit-condition').extract())
        elif mutation=='missing condition':altered.select_one('#s-sales-benefits>.section-notices').decompose()
+       elif mutation=='separate notice paragraphs':
+        note=altered.select_one('#s-sales-benefits > .section-notices > p')
+        second=altered.new_tag('p')
+        second.string='※ Separate note'
+        note.insert_after(second)
        else:altered.select_one('#s-complex').insert(1,altered.select_one('#s-building').extract())
        bad['index.html']=str(altered).encode();check(label+' '+mutation,lambda:h.inspect(bad,d),True)
    for count in [0,2,4,5,7]:

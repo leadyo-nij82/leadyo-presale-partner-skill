@@ -1,3 +1,4 @@
+{% from "gallery-caption.html" import gallery_caption -%}
 <header class="pattern-heading"><span class="community-section-label" lang="en">COMMUNITY</span><h2>{{ title }}</h2><p>{{ description }}</p></header>
 
 <div class="gallery-carousel" data-gallery-loop role="region" aria-roledescription="캐러셀" aria-label="커뮤니티 이미지">
@@ -5,12 +6,7 @@
   {% for item in items %}
   <figure class="source-gallery-item" data-gallery-index="{{ loop.index0 }}">
     <a class="source-gallery-link" href="@@A:{{ item.asset }}@@" aria-label="{{ item.alt }} 크게 보기"><img data-media-role="{{ item.role }}" src="@@A:{{ item.asset }}@@" alt="{{ item.alt }}" loading="lazy"></a>
-    <figcaption>
-      {% if item.title %}<h3 class="source-gallery-title">{{ item.title }}</h3>{% endif %}
-      {% if item.stat %}<p class="source-gallery-stat">{{ item.stat }}</p>{% endif %}
-      {% if item.description %}<p class="source-gallery-description">{{ item.description }}</p>{% endif %}
-      <p class="source-gallery-caption"{% if item.caption == item.title %} hidden{% endif %}>{{ item.caption }}</p>
-    </figcaption>
+    {{ gallery_caption(item, hide_secondary_caption=true) }}
     {% if item.original_asset %}<a class="source-gallery-original" href="@@A:{{ item.original_asset }}@@">전체 원본 보기</a>{% endif %}
   </figure>
   {% endfor %}

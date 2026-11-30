@@ -2,7 +2,8 @@
   "id": "interior-default",
   "name": "인테리어 기본형",
   "category": "interior",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "INTERIOR-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

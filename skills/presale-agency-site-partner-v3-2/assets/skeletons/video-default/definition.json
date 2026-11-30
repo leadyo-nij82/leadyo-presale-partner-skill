@@ -2,7 +2,8 @@
   "id": "video-default",
   "name": "동영상 기본",
   "category": "video",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "VIDEO-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"
@@ -27,13 +28,14 @@
       "home_video.url",
       "home_video.path",
       "home_video.aspect",
-      "home_video.title"
+      "home_video.title",
+      "home_video.notice"
     ]
   },
   "conditions": {},
   "behavior": {
-    "desktop": "16:9 무음 자동재생, 클릭 시 소리와 함께 확대",
-    "mobile": "16:9 무음 자동재생, 터치 시 소리와 함께 확대"
+    "desktop": "16:9 영역의 배경으로 무음 자동·반복 재생",
+    "mobile": "섹션 배경으로 무음 자동·반복 인라인 재생"
   },
   "adjustable": [
     "동영상 주소 또는 MP4",

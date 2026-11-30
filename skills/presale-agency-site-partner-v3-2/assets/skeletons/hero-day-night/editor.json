@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "styles": {
+    "desktop-expanded": {},
+    "mobile-fixed": {}
+  },
+  "content": {
+    "sample:text:STRONG:상한제적용:0": {
+      "text": "상한제"
+    },
+    "sample:text:STRONG:조건확인정액제:0": {
+      "text": "정액제"
+    },
+    "sample:text:STRONG:이자후불제납부 조건:0": {
+      "text": "후불제"
+    }
+  }
+}

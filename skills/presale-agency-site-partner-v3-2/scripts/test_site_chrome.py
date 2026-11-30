@@ -17,12 +17,13 @@ with tempfile.TemporaryDirectory() as temp:
      Image.new('RGB',(192,192),'navy').save(root/'media/favicon.png')
      data['assets']['favicon']={'path':'media/favicon.png','source':next(iter(data['sources']))};data['delivery']['favicon']='favicon'
     # Legacy input must not reintroduce retired content or extra contact details.
-    data['site_chrome']={'site_address':'New site address','consultant':{'name':'Old consultant','mobile':'010-1234-5678','email':'test@example.com'},'business':{'name':'Agency test'},'partners':[{'label':'Builder','name':'Old constructor','logo_asset':'retired-logo'}],'copyright':'COPYRIGHT old site','notices':['※ Legacy notice']}
+    data['site_chrome']={'site_address':'New site address','manager_name':'현장 관리자 <검수>','consultant':{'name':'Old consultant','mobile':'010-1234-5678','email':'test@example.com'},'business':{'name':'Agency test'},'partners':[{'label':'Builder','name':'Old constructor','logo_asset':'retired-logo'}],'copyright':'COPYRIGHT old site','notices':['※ Legacy notice']}
     p=root/'project.json';p.write_text(json.dumps(data,ensure_ascii=False));_,files=factory.expected(p)
     site_chrome.inspect(files,data)
     for name,buf in files.items():
      if not name.endswith('.html'):continue
      s=BeautifulSoup(buf,'html.parser');footer=s.select_one('footer.agency-footer');assert footer
+     assert not footer.select_one('.agency-footer-manager')
      assert 'New site address' in footer.get_text()
      assert all(word not in footer.get_text() for word in ['Old consultant','010-1234-5678','test@example.com','Old constructor','Legacy notice','COPYRIGHT'])
      assert s.select_one('#image-lightbox') and s.select_one('script[src*="image-lightbox-"]')
@@ -47,7 +48,24 @@ with tempfile.TemporaryDirectory() as temp:
      try:site_chrome.inspect(altered,data)
      except ValueError:checks+=1
      else:raise AssertionError('Regression accepted: '+mutation)
- for bad in [{'logo_asset':'missing'},{'consultant':{'mobile':'javascript:bad'}},{'unexpected':'field'},{'notices':['missing prefix']}]:
+    data.setdefault('section_skeletons',{})['footer']={'id':site_chrome.MANAGER_FOOTER,'reason':'관리자 표시 검수'}
+    p.write_text(json.dumps(data,ensure_ascii=False));_,managed=factory.expected(p)
+    for name in factory.PAGES[product]:
+     footer=BeautifulSoup(managed[name],'html.parser').footer
+     assert footer['data-skeleton']==site_chrome.MANAGER_FOOTER
+     row=footer.select_one('.agency-footer-contact').find_next_sibling()
+     assert row.select_one('strong').get_text()=='관리자'
+     assert row.select_one('span').get_text()=='현장 관리자 <검수>'
+     assert not row.span.find() and '홍길동' not in footer.get_text()
+    assert b'height: 33px;' in managed['css/skeletons/'+site_chrome.MANAGER_FOOTER+'.css']
+    checks+=1
+ del data['site_chrome']['manager_name']
+ p.write_text(json.dumps(data,ensure_ascii=False))
+ try:factory.expected(p)
+ except ValueError as error:
+  assert 'site_chrome.manager_name' in str(error);checks+=1
+ else:raise AssertionError('Manager footer requires an explicit name')
+ for bad in [{'logo_asset':'missing'},{'consultant':{'mobile':'javascript:bad'}},{'unexpected':'field'},{'notices':['missing prefix']},{'manager_name':' '},{'manager_name':'{{BIZ_CEO}}'}]:
   d=copy.deepcopy(original);d['site_chrome']=bad
   try:site_chrome.validate(d)
   except ValueError:checks+=1

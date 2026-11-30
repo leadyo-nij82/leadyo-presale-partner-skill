@@ -2,7 +2,8 @@
   "id": "community-grid",
   "name": "커뮤니티 탭 메뉴형",
   "category": "community",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "COMMUNITY-TYPE-4",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

@@ -59,6 +59,20 @@ def current_section(doc, id, where):
 
 
 def verify_structure(preview, definitions):
+    from PIL import Image
+
+    visible = [ident for ident, definition in definitions.items() if definition.get('status') != 'deprecated']
+    thumbnails = preview / 'thumbnails'
+    for ident in visible:
+        with Image.open(thumbnails / f'{ident}.jpg') as image:
+            require(image.format == 'JPEG' and min(image.size) > 0, f'{ident}: 썸네일 형식 오류')
+            image.verify()
+    for first, second in (('location-default', 'location-map'), ('landscape-default', 'landscape-grid'),
+                          ('units-default', 'units-compare')):
+        require((thumbnails / f'{first}.jpg').read_bytes() != (thumbnails / f'{second}.jpg').read_bytes(),
+                f'{first}와 {second}: 비교용 썸네일이 같습니다.')
+    print(f'PASS 표시 유형 {len(visible)}개 썸네일 및 비교 샘플')
+
     totals = [0, 0]
     for width, device in DEVICES:
         canonical = {}
@@ -161,7 +175,104 @@ def verify_browser(preview):
         browser = playwright.chromium.launch()
         for width, device in BROWSER_VIEWS:
             verify_viewport(browser, port, width, device)
+            verify_sample_previews(browser, port, preview, width, device)
         browser.close()
+
+
+def verify_sample_image(image, dimensions, theme, label):
+    image.wait_for(state='visible')
+    result = image.evaluate("""async img => {
+        await img.decode();
+        const response = await fetch(img.currentSrc);
+        const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+        const box = img.getBoundingClientRect();
+        const fit = getComputedStyle(img).objectFit;
+        return {
+            loaded: response.ok && svg.localName === 'svg',
+            title: svg.querySelector('text')?.textContent.trim(),
+            theme: svg.getAttribute('data-theme'),
+            dimensions: [img.naturalWidth, img.naturalHeight],
+            preservesRatio: fit !== 'fill' ||
+                Math.abs(box.width - box.height * img.naturalWidth / img.naturalHeight) < 1,
+        };
+    }""")
+    require(result['loaded'] and result.get('title') == 'Sample Image' and result['theme'] == theme,
+            f'{label}: 최신 공통 예시 이미지를 불러오지 못했습니다.')
+    require(result['dimensions'] == list(dimensions) and result['preservesRatio'],
+            f'{label}: 공통 예시 이미지의 크기 또는 비율이 달라졌습니다.')
+
+
+def verify_sample_previews(browser, port, preview, width, device):
+    # Inspect canonical frames so a user's saved sample image can override the default.
+    page = browser.new_page(viewport={'width': width, 'height': 950})
+    page.route(re.compile(r'^https?://(?!127\.0\.0\.1:)'), lambda route: route.abort())
+    hero_size = (780, 1300) if width == 390 else (1600, 1000)
+    cases = (
+        ('header-default', '.hd-logo img', (600, 140)),
+        ('premium-grid', '.source-gallery-link img', (1600, 1000)),
+        ('siteplan-wide', '.siteplan-board img', (900, 1200)),
+    )
+    for ident, selector, dimensions in cases:
+        path = next(preview.glob(f'{device}-*/{ident}.html')).relative_to(preview)
+        page.goto(f'http://127.0.0.1:{port}/{path.as_posix()}', wait_until='domcontentloaded')
+        verify_sample_image(page.locator(selector).first, dimensions, 'light', f'{width}px {ident}')
+
+    detail = f'detail-premium-{device}-page-hero-image/overview.html'
+    page.goto(f'http://127.0.0.1:{port}/{detail}', wait_until='domcontentloaded')
+    verify_sample_image(page.locator('#s-page-hero img'), hero_size, 'light', f'{width}px page-hero-image')
+
+    path = next(preview.glob(f'{device}-*/hero-day-night.html')).relative_to(preview)
+    page.goto(f'http://127.0.0.1:{port}/{path.as_posix()}', wait_until='load')
+    hero = page.locator('#s-top')
+    toggle = hero.locator('.hero-time-toggle')
+    image = hero.locator('.hero-bg img')
+    for night in (False, True):
+        if hero.evaluate("node => node.classList.contains('is-night-hero')") != night:
+            toggle.click()
+        page.wait_for_function("""night => {
+            const hero = document.getElementById('s-top');
+            return hero.classList.contains('is-night-hero') === night;
+        }""", arg=night)
+        verify_sample_image(image, hero_size, 'dark' if night else 'light', f'{width}px hero-day-night')
+    page.close()
+    print(f'PASS {device} {width}px 공통 예시 이미지 로드·비율·주야간')
+
+
+def open_library_type(page, code):
+    page.locator('#library-search').fill(code)
+    page.locator(f'#variants button[data-type-code="{code}"]').click()
+    page.locator('#edit-type').click()
+
+
+def verify_archived_history(page):
+    import copy
+    from playwright.sync_api import expect
+    import editor_contract as editor
+    import editor_manager as manager
+    from editor_server import save
+
+    ident = 'buildings-sidebar'
+    folder = editor.ROOT / 'assets/skeletons' / ident
+    original = editor.read(folder)
+    restored = copy.deepcopy(original)
+    root_style = restored['styles']['desktop-expanded'].setdefault(':scope', {})
+    root_style['font-size'] = 20 if root_style.get('font-size') == 19 else 19
+    save(ident, restored, manager.revision(folder))
+    checkpoint = manager.records(folder)[-1]
+    save(ident, original, manager.revision(folder))
+
+    page.locator('#back-to-library').click()
+    assert not page.evaluate('(id) => window.SKELETONS.some(row => row.id === id)', ident)
+    page.locator('[data-workspace=manage]').click()
+    expect(page.locator(f'#archived-history-targets option[value="{ident}"]')).to_have_count(1)
+    page.locator('#managed-target').select_option(ident)
+    page.locator('#history-list').select_option(checkpoint['id'])
+    page.once('dialog', lambda dialog: dialog.accept())
+    page.locator('#restore-editor').click()
+    expect(page.locator('#manage-status')).to_have_text('복원 완료')
+    assert editor.read(folder) == restored
+    assert manager.records(folder)[-1]['note'] == checkpoint['id']
+    print('PASS 보관 유형을 라이브러리에서 제외하고 저장 이력에서 복원')
 
 
 def verify_editor_save(preview):
@@ -177,7 +288,7 @@ def verify_editor_save(preview):
         page.route(re.compile(r'^https?://(?!127\.0\.0\.1:)'), lambda route: route.abort())
 
         def open_reservation():
-            page.locator('#categories [data-category=reservation]').click()
+            open_library_type(page, 'RESERVATION-TYPE-1')
             frame = page.frame_locator('#preview')
             frame.locator('#editor-overrides').wait_for(state='attached')
             return frame.locator('.consultation-copy h2')
@@ -188,7 +299,7 @@ def verify_editor_save(preview):
         page.locator('[data-responsive-preview]').click()
         assert title.evaluate('node => node.ownerDocument.defaultView.innerWidth') == 390
         title.click()
-        expect(page.locator('#edit-save-target')).to_have_text('PC 확장형에 디자인 저장')
+        expect(page.locator('#edit-save-target')).to_have_text('PC 확장형 · 1440 / 모바일 390 공통')
         field = page.locator('[data-prop=font-size]')
         field.fill('37')
         field.press('Tab')
@@ -199,10 +310,12 @@ def verify_editor_save(preview):
         assert editor.read(folder)['styles']['mobile-fixed'] == original['styles']['mobile-fixed']
         checkpoint = manager.records(folder)[-2]
 
+        page.locator('#back-to-library').click()
         page.locator('[data-workspace=pages]').click()
         page.locator('[data-page=reserve]').click()
         expect(page.frame_locator('#detail-frame').locator('.consultation-copy h2')).to_have_css('font-size', '37px')
-        page.locator('[data-workspace=edit]').click()
+        page.locator('[data-workspace=library]').click()
+        title = open_reservation()
         expect(title).to_have_css('font-size', '37px')
         page.reload()
         title = open_reservation()
@@ -211,7 +324,9 @@ def verify_editor_save(preview):
         expect(page.frame_locator('#preview').locator('#consultation .consultation-copy h2')).to_have_css('font-size', '37px')
         page.locator('[data-device=mobile-fixed]').click()
         fixed = page.frame_locator('#preview').locator('#consultation .consultation-copy h2')
+        fixed.wait_for(state='visible')
         expect(fixed).not_to_have_css('font-size', '37px')
+        page.locator('#back-to-library').click()
         page.locator('[data-workspace=manage]').click()
         page.locator('#history-list').select_option(checkpoint['id'])
         page.once('dialog', lambda dialog: dialog.accept())
@@ -221,26 +336,141 @@ def verify_editor_save(preview):
         page.reload()
         title = open_reservation()
         expect(title).to_have_css('font-size', baseline_font)
+        verify_archived_history(page)
         browser.close()
     print('PASS 방문예약 편집, 레이아웃별 저장, 페이지 이동, 새로고침과 이력 복원')
+
+
+
+def verify_hero_card_save(preview):
+    from playwright.sync_api import expect, sync_playwright
+
+    def measure(section):
+        return section.evaluate("""async hero => {
+          await document.fonts.ready;
+          // Allow the editor's deferred sizing and resize observers to run.
+          await new Promise(resolve => setTimeout(resolve, 140));
+          const cards = [...hero.querySelectorAll('.hero-sale-points > div')].map(card => {
+            const box = card.getBoundingClientRect(), style = getComputedStyle(card);
+            const copy = [...card.children].map(node => node.getBoundingClientRect());
+            const top = Math.min(...copy.map(rect => rect.top)) - box.top - parseFloat(style.borderTopWidth);
+            const bottom = box.bottom - Math.max(...copy.map(rect => rect.bottom)) - parseFloat(style.borderBottomWidth);
+            return {width: box.width, height: box.height,
+              padded: top >= parseFloat(style.paddingTop) - 1 && bottom >= parseFloat(style.paddingBottom) - 1};
+          });
+          return {height: hero.getBoundingClientRect().height, viewport: innerHeight, cards};
+        }""")
+
+    def check_sizes(before, after):
+        assert abs(before['height'] - after['height']) <= 1, (before, after)
+        assert before['viewport'] == after['viewport'], (before, after)
+        assert len(after['cards']) == 3
+        for old, new in zip(before['cards'], after['cards']):
+            assert abs(old['width'] - new['width']) <= 1 and new['padded'], (old, new)
+            assert abs(new['height'] - after['cards'][0]['height']) <= 1, after
+
+    with preview_server(preview) as port, sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        for ident in ('hero-day-night', 'hero-vertical-cards'):
+            for mode in ('[data-responsive-preview]', '[data-device="mobile-fixed"]'):
+                page = browser.new_page(viewport={'width':1440, 'height':950}, reduced_motion='reduce')
+
+                def open_hero():
+                    page.goto(f'http://127.0.0.1:{port}/')
+                    code = page.evaluate('(id) => window.SKELETONS.find(row => row.id === id).code', ident)
+                    open_library_type(page, code)
+                    page.locator(mode).click()
+                    frame = page.frame_locator('#preview')
+                    frame.locator('#editor-overrides').wait_for(state='attached')
+                    return frame.locator(f'#s-top[data-skeleton="{ident}"]')
+
+                hero = open_hero()
+                before = measure(hero)
+                title = hero.locator('.hero-sale-points > div').first.locator('strong')
+                title.click()
+                page.locator('#sample-text').fill('분양가 상한제 공급 조건 안내')
+                font = page.locator('[data-prop=font-size]')
+                font.fill('38')
+                font.press('Tab')
+                expect(title).to_have_css('font-size', '38px')
+                after = measure(hero)
+                check_sizes(before, after)
+                assert after['cards'][0]['height'] > before['cards'][0]['height'], (before, after)
+                page.locator('#save-editor').click()
+                expect(page.locator('#toolbar-status')).to_contain_text('저장 완료')
+                check_sizes(before, measure(hero))
+
+                hero = open_hero()
+                expect(hero.locator('.hero-sale-points > div').first.locator('strong')).to_have_css('font-size', '38px')
+                check_sizes(before, measure(hero))
+                page.close()
+        browser.close()
+    print('PASS 주야간 전환형·히어로 세로 카드형 글자 편집, 저장 후 높이와 여백')
 
 
 def verify_viewport(browser, port, width, device):
     page = browser.new_page(viewport={'width': width, 'height': 950})
     page.route(re.compile(r'^https?://(?!127\.0\.0\.1:)'), lambda route: route.abort())
     page.goto(f'http://127.0.0.1:{port}/', wait_until='domcontentloaded')
+    require(page.locator('#selected-type-code').inner_text() == 'HERO-TYPE-4',
+            '라이브러리의 기본 히어로는 세로 카드형이어야 합니다.')
+    page.locator('#categories button[data-category="header"]').evaluate('button => button.click()')
+    require(page.locator('#selected-type-code').inner_text() == 'HEADER-TYPE-2',
+            '라이브러리의 기본 헤더는 확장형이어야 합니다.')
     selector = '[data-responsive-preview]' if width == 390 and device == 'desktop-expanded' else f'[data-device="{device}"]'
-    page.locator(selector).click()
-    catalog = page.evaluate('window.SKELETONS.map(({id, batch}) => ({id, batch}))')
+    catalog = page.evaluate('window.SKELETONS.map(({id, code, category}) => ({id, code, category}))')
     for entry in catalog:
         id = entry['id']
-        page.evaluate('(id) => openShared(id)', id)
+        open_library_type(page, entry['code'])
+        page.locator(selector).click()
         frame = page.frame_locator('#preview')
         section = frame.locator(f'[data-skeleton="{id}"]')
+        page.wait_for_function("""([id, width, device]) => {
+          const doc = document.getElementById('preview').contentDocument;
+          return doc?.documentElement?.clientWidth === width && doc.body?.dataset.layout === device &&
+            !!doc.querySelector('[data-skeleton="' + id + '"]') && !!doc.getElementById('editor-overrides')?.sheet;
+        }""", arg=[id, width, device])
         section.wait_for(state='visible')
-        frame.locator('#editor-overrides').wait_for(state='attached')
-        require(section.evaluate('node => node.ownerDocument.defaultView.innerWidth') == width,
-                f'{width}px {id}: 개별 미리보기 너비가 다릅니다.')
+        if id in ('header-default', 'header-expanded'):
+            logo = section.locator('.hd-logo > img')
+            logo.wait_for(state='visible')
+            measured = logo.evaluate("""async img => {
+                await img.decode();
+                const box = img.getBoundingClientRect();
+                const style = getComputedStyle(img);
+                return {xRatio: box.width / parseFloat(style.width),
+                        yRatio: box.height / parseFloat(style.height),
+                        centered: Math.abs(box.x + box.width / 2 - innerWidth / 2) < 1};
+            }""")
+            require(all(abs(measured[key] - 0.8) < 0.005 for key in ('xRatio', 'yRatio')),
+                    f'{width}px {id}: 헤더 로고의 가로와 세로가 80%로 표시되어야 합니다.')
+            if width == 390:
+                require(measured['centered'], f'{width}px {id}: 헤더 로고가 화면 중앙에서 벗어났습니다.')
+        if entry['category'] == 'hero' and width == 390:
+            copy = section.locator(
+                '.hero-sub, .hero-title, .hero-note, .hero-opening-title, '
+                '.hero-sale-points > div > :is(span, strong, .hero-benefit-caption)'
+            )
+            alignments = copy.evaluate_all('nodes => nodes.map(node => getComputedStyle(node).textAlign)')
+            require(bool(alignments) and all(value == 'center' for value in alignments),
+                    f'{device} {id}: 모바일 히어로 텍스트가 가운데 정렬돼야 합니다.')
+        if id in ('hero-vertical-cards', 'hero-day-night') and width == 390:
+            packed_below_title = section.evaluate('''hero => {
+                const title = hero.querySelector('.hero-title').getBoundingClientRect();
+                const cards = hero.querySelector('.hero-sale-points');
+                return getComputedStyle(cards).position === 'relative' &&
+                    Math.abs(cards.getBoundingClientRect().top - title.bottom - 14) < 1;
+            }''')
+            require(packed_below_title, f'{device} {id}: 핵심 정보 카드가 제목 아래 14px에 있어야 합니다.')
+        if id == 'directions-default' and width == 390:
+            borders = section.locator('.summary-facts').evaluate('''table =>
+                [table, ...table.children].map(node => {
+                    const style = getComputedStyle(node);
+                    return [style.borderTopWidth, style.borderBottomWidth];
+                })
+            ''')
+            require(borders == [['0px', '0px'], ['1px', '0px'], ['1px', '1px']],
+                    f'{device} 390px 방문 위치 안내 표의 상단·행 사이·하단 선은 각각 1px이어야 합니다.')
         if id == 'premium-grid':
             image = section.locator('.source-gallery-link > img[data-media-role="photo"]').first
             fits = image.evaluate("""img => {
@@ -255,6 +485,7 @@ def verify_viewport(browser, port, width, device):
                 return values;
             }""")
             require(fits == ['cover', 'contain'], f'{width}px 프리미엄 첫 사진의 채움 설정이 반영되지 않았습니다.')
+        page.locator('#back-to-library').click()
     page.locator('[data-workspace="pages"]').click()
     pages = {'home': ('s-premium', 's-siteplan', 's-landscape', 's-building', 's-community', 'consultation-2'),
              'reserve': ('consultation', 's-directions'),

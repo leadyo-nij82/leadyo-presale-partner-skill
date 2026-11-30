@@ -11,7 +11,7 @@ from test_gallery_contract import configure
 
 def run():
     catalog = s.registry()
-    assert len(catalog) == 63
+    assert len(catalog) == 64
     checks = []
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -37,20 +37,42 @@ def run():
             checks.append(category + ' selects a material-driven variant')
         assert s.plan(planned, base) == planned
         checks.append('saved choices remain stable')
+        project = base / 'project.json'
+        for old_version in ('3.2', '3.2.16', '3.2.17'):
+            saved_project = dict(planned, skill_version=old_version)
+            project.write_text(json.dumps(saved_project, ensure_ascii=False))
+            reopened, generated = f.expected(project)
+            assert reopened['skill_version'] == old_version
+            assert reopened['section_skeletons'] == saved_project['section_skeletons']
+            assert 'index.html' in generated and 'reserve.html' in generated
+            checks.append(f'a v{old_version} project opens and builds with its saved choices')
+        previous = copy.deepcopy(planned)
+        previous['skill_version'] = '3.2.10'
+        previous['section_skeletons']['buildings'] = {'id':'buildings-sidebar', 'reason':'이전 버전에서 저장'}
+        assert s.plan(previous, base)['section_skeletons'] == previous['section_skeletons']
+        checks.append('v3.2.10 choices and retired building types survive an upgrade')
+        manager = copy.deepcopy(planned)
+        manager.setdefault('site_chrome', {})['manager_name'] = '현장 관리자'
+        assert s.plan(manager, base)['section_skeletons']['footer']['id'] == 'footer-default'
+        manager['section_skeletons']['footer'] = {'id':'footer-manager-notice','reason':'관리자 표시 요청','mode':'manual'}
+        assert s.plan(manager, base)['section_skeletons']['footer'] == manager['section_skeletons']['footer']
+        checks.append('footer manager notice is an explicit selection')
         new = dict(data, skill_version=s.VERSION)
-        for layout, header in [('desktop-expanded', 'header-expanded'), ('mobile-fixed', 'header-default')]:
+        for layout in ('desktop-expanded', 'mobile-fixed'):
             selections = s.plan(dict(new, layout=layout), base)['section_skeletons']
-            assert selections['header']['id'] == header
-            assert selections['hero']['id'] == 'hero-default'
+            assert selections['header']['id'] == 'header-expanded'
+            assert selections['hero']['id'] == 'hero-vertical-cards'
+        no_cards = dict(new, home_hero={'show_benefit_cards': False})
+        assert s.plan(no_cards, base)['section_skeletons']['hero']['id'] == 'hero-default'
         card_preference = {'show_benefit_cards': True}
         assert s.plan(dict(new, home_hero=card_preference), base)['section_skeletons']['hero']['id'] == 'hero-default'
         points = [{'label': str(i), 'headline': '가상의 강점', 'detail': '확인된 장점',
                    'source': next(iter(new['sources']))} for i in range(3)]
         card = dict(new, home_hero=card_preference, selling_points=points)
-        assert s.plan(card, base)['section_skeletons']['hero']['id'] == 'hero-expanded'
+        assert s.plan(card, base)['section_skeletons']['hero']['id'] == 'hero-vertical-cards'
         manual = {'hero': {'id': 'hero-default', 'reason': '사용자 지정', 'mode': 'manual'}}
         assert s.plan(dict(card, section_skeletons=manual), base)['section_skeletons']['hero'] == manual['hero']
-        checks.append('new header follows the layout and hero follows approved card intent')
+        checks.append('current projects default to expanded header and vertical hero with a no-card override')
         for category in ('premium', 'landscape', 'community', 'interior'):
             short = copy.deepcopy(data)
             for item in short['section_galleries'][s.CATEGORIES[category][0]]['items']:
@@ -72,7 +94,7 @@ def run():
             folder = registry_root / 'assets/skeletons/faq-test'
             shutil.copytree(registry_root / 'assets/skeletons/faq-reading', folder)
             definition = json.loads((folder / 'definition.json').read_text())
-            definition.update(id='faq-test', recommendations=[{'metric':'count','min':1,'max':10,'score':100}])
+            definition.update(id='faq-test', code='FAQ-TYPE-99', recommendations=[{'metric':'count','min':1,'max':10,'score':100}])
             (folder / 'definition.json').write_text(json.dumps(definition))
             original = s.ROOT
             try:

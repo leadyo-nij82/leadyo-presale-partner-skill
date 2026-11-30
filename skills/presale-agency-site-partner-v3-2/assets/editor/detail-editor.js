@@ -12,10 +12,7 @@ const detailEditor = (() => {
   's-type-list':'타입별 세대수', 's-interior':'인테리어', 's-community':'커뮤니티',
   's-faq':'자주 묻는 질문', 'consultation':'방문예약', 'consultation-2':'방문예약', 's-directions':'방문 위치 안내'
  };
- const types = [
-  {id:'page-hero-default', name:'제목 배너형'},
-  {id:'page-hero-image', name:'배경 이미지형'}
- ];
+ const types = window.PAGE_HERO_TYPES;
  const textFields = {title:'h1', label:'span', description:'p'};
  const devices = {'desktop-expanded':'pc','mobile-fixed':'mobile'};
 
@@ -103,7 +100,15 @@ const detailEditor = (() => {
     ? (section.id === 'consultation' ? '상단 방문예약' : '하단 방문예약') : sectionNames[section.id];
    jump.textContent = label;
    jump.onclick = () => navigateTo(section);
-   info.textContent = isHero ? types.find(item => item.id === type()).name : item?.name || '페이지 전용 구성';
+   const selectedType = isHero ? types.find(item => item.id === type()) : item;
+   if (selectedType) {
+    const code = document.createElement('code');
+    code.className = 'section-code';
+    code.textContent = selectedType.code;
+    info.append(code, ' · ', selectedType.name);
+   } else {
+    info.textContent = '페이지 전용 구성';
+   }
    row.append(jump, info);
    if (item || isHero) {
     const edit = document.createElement('button');
@@ -277,7 +282,7 @@ const detailEditor = (() => {
   updateControls();
  }
 
- async function open(next, edit) {
+ async function open(next, edit, typeId) {
   const serial = ++request;
   page = next;
   editing = edit;
@@ -317,7 +322,10 @@ const detailEditor = (() => {
    token = result.token;
    status('저장본');
    $('detail-load-status').textContent = '';
-   if (edit) renderTypes();
+   if (edit) {
+    if (typeId && types.some(item => item.id === typeId) && typeId !== type()) update('type', typeId);
+    renderTypes();
+   }
    updateChrome();
    loadFrame();
   } catch (error) {
@@ -411,6 +419,7 @@ const detailEditor = (() => {
   current: () => page,
   lastHero: () => lastHero,
   lastPreview: () => lastPreview,
+  typeCode: () => types.find(item => item.id === type()).code,
   scope: hero => hero ? '페이지별 설정 · ' + pages[page] + ' · ' + types.find(item => item.id === type()).name : '전체 페이지 · ' + pages[page]
  };
 })();

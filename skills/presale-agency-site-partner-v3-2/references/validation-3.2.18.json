@@ -1,0 +1,62 @@
+{
+  "version": "3.2.18",
+  "time": "2026-11-30T11:12:55.807947+00:00",
+  "checks": [
+    {
+      "name": "release_lock",
+      "passed": true,
+      "output": "Development release lock refreshed; rerun regression and browser checks before distribution.\n"
+    },
+    {
+      "name": "test_editor",
+      "passed": true,
+      "output": "PASS 6 ['device-scoped CSS', 'invalid styles and selectors rejected', 'save persists and lock verifies', 'stale revision rejected', 'design applied; customer copy preserved', 'unrelated tamper blocks save']\n"
+    },
+    {
+      "name": "test_editor_manager",
+      "passed": true,
+      "output": "PASS 8 ['all existing saved settings and histories validate', 'role IDs survive sibling insertions, reordering, copy and count changes', 'siteplan notice keeps the previously saved editor role', 'stable selectors compiled', '3.0 is publishable and the new skill name stays stable in later ZIPs', 'same-version sample changes invalidate the cached preview', 'save, immutable history, restore and ABA conflict protection', 'four actual product/layout builds retain fixed targets']\n"
+    },
+    {
+      "name": "test_selection_all",
+      "passed": true,
+      "output": "{\n  \"passed\": 32,\n  \"failed\": 0,\n  \"tests\": [\n    \"header preserves its default\",\n    \"footer preserves its default\",\n    \"hero defaults to the standard variant\",\n    \"benefits selects a material-driven variant\",\n    \"event selects a material-driven variant\",\n    \"overview selects a material-driven variant\",\n    \"video preserves its default\",\n    \"location selects a material-driven variant\",\n    \"premium selects a material-driven variant\",\n    \"siteplan selects a material-driven variant\",\n    \"landscape selects a material-driven variant\",\n    \"buildings selects a material-driven variant\",\n    \"community selects a material-driven variant\",\n    \"units selects a material-driven variant\",\n    \"interior selects a material-driven variant\",\n    \"faq selects a material-driven variant\",\n    \"reservation preserves its default\",\n    \"directions preserves its default\",\n    \"saved choices remain stable\",\n    \"a v3.2 project opens and builds with its saved choices\",\n    \"a v3.2.16 project opens and builds with its saved choices\",\n    \"a v3.2.17 project opens and builds with its saved choices\",\n    \"v3.2.10 choices and retired building types survive an upgrade\",\n    \"footer manager notice is an explicit selection\",\n    \"current projects default to expanded header and vertical hero with a no-card override\",\n    \"premium adapts to copy length\",\n    \"landscape adapts to copy length\",\n    \"community adapts to copy length\",\n    \"interior adapts to copy length\",\n    \"new FAQ folder participates in auto selection\",\n    \"unsupported detail page excludes candidate\",\n    \"explicit legacy mode preserves defaults\"\n  ]\n}\n"
+    },
+    {
+      "name": "test_video_section",
+      "passed": true,
+      "output": "PASS home video input, build and player contracts\n"
+    },
+    {
+      "name": "test_hero_contract",
+      "passed": true,
+      "output": "{\"passed\": 40, \"failed\": 0}\n"
+    },
+    {
+      "name": "test_hero_carousel",
+      "passed": true,
+      "output": "PASS hero carousel configurations and generated sites with browser height and gesture checks\n"
+    },
+    {
+      "name": "test_shared_render",
+      "passed": true,
+      "output": "PASS basic-1440-local-preview\nPASS basic-1440-leadyo-upload\nPASS premium-1440-local-preview\nPASS premium-1440-leadyo-upload\nPASS basic-390-local-preview\nPASS basic-390-leadyo-upload\nPASS premium-390-local-preview\nPASS premium-390-leadyo-upload\nPASS first-basic-mobile-fixed 신규 생성, 390/1001/1440px 혜택 카드와 첫 사진 채움\nPASS first-premium-mobile-fixed 신규 생성, 390/1001/1440px 혜택 카드와 첫 사진 채움\nPASS first-premium-desktop-expanded 신규 생성, 390/1440px 혜택 카드와 첫 사진 채움\nPASS 44 Chromium page views; shared sections, local preview and Leadyo upload; audit rejects old markup\n"
+    },
+    {
+      "name": "test_presentation_defaults",
+      "passed": true,
+      "output": "BUILD basic-desktop-expanded-local-preview\nBUILD basic-desktop-expanded-leadyo-upload\nBUILD basic-mobile-fixed-local-preview\nBUILD basic-mobile-fixed-leadyo-upload\nBUILD premium-desktop-expanded-local-preview\nBUILD premium-desktop-expanded-leadyo-upload\nBUILD premium-mobile-fixed-local-preview\nBUILD premium-mobile-fixed-leadyo-upload\nPASS basic-desktop-expanded-local-preview-1440\nPASS basic-desktop-expanded-local-preview-390\nPASS basic-desktop-expanded-leadyo-upload-1440\nPASS basic-desktop-expanded-leadyo-upload-390\nPASS basic-mobile-fixed-local-preview-1440\nPASS basic-mobile-fixed-local-preview-390\nPASS basic-mobile-fixed-leadyo-upload-1440\nPASS basic-mobile-fixed-leadyo-upload-390\nPASS premium-desktop-expanded-local-preview-1440\nPASS premium-desktop-expanded-local-preview-390\nPASS premium-desktop-expanded-leadyo-upload-1440\nPASS premium-desktop-expanded-leadyo-upload-390\nPASS premium-mobile-fixed-local-preview-1440\nPASS premium-mobile-fixed-local-preview-390\nPASS premium-mobile-fixed-leadyo-upload-1440\nPASS premium-mobile-fixed-leadyo-upload-390\n"
+    },
+    {
+      "name": "test_preview_conformance",
+      "passed": true,
+      "output": "PASS: guidance, video disclosures and optional contact across layouts, products and targets\nPASS 공통 예시 이미지 치환, 원본 크기, 주야간과 일반 이미지 보호\n"
+    },
+    {
+      "name": "validate_editor_targets",
+      "passed": true,
+      "output": "PASS 표시 유형 56개 썸네일 및 비교 샘플\nPASS 공통 홈 280개 섹션, 프리미엄 상세 56개 공통 섹션 구조 일치\nPASS 124개 저장 대상 화면 검사, 현재 대상이 없는 보관 스타일 3개\nPASS Chromium desktop-expanded 1440px 개별 미리보기 54개, 홈 및 상세 페이지 9개\nPASS desktop-expanded 1440px 공통 예시 이미지 로드·비율·주야간\nPASS Chromium mobile-fixed 390px 개별 미리보기 54개, 홈 및 상세 페이지 9개\nPASS mobile-fixed 390px 공통 예시 이미지 로드·비율·주야간\nPASS Chromium desktop-expanded 390px 개별 미리보기 54개, 홈 및 상세 페이지 9개\nPASS desktop-expanded 390px 공통 예시 이미지 로드·비율·주야간\nPASS 보관 유형을 라이브러리에서 제외하고 저장 이력에서 복원\nPASS 방문예약 편집, 레이아웃별 저장, 페이지 이동, 새로고침과 이력 복원\nPASS 주야간 전환형·히어로 세로 카드형 글자 편집, 저장 후 높이와 여백\n"
+    }
+  ],
+  "scope": "전체 저장값과 복원, 실제 사이트 생성, 자동 선택, 히어로·동영상 생성 계약, PC·모바일 캐러셀과 공통 미리보기 검사. 게시 및 문의 접수 제외."
+}

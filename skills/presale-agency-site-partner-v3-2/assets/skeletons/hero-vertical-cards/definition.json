@@ -2,7 +2,8 @@
   "id": "hero-vertical-cards",
   "name": "히어로 세로 카드형",
   "category": "hero",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "HERO-TYPE-4",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

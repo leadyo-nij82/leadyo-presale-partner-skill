@@ -2,7 +2,8 @@
   "id": "page-hero-default",
   "name": "제목 배너형",
   "category": "page-hero",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "PAGE-HERO-TYPE-1",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"

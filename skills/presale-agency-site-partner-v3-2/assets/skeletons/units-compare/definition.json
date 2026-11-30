@@ -2,7 +2,8 @@
   "id": "units-compare",
   "name": "평형 정보 병렬형",
   "category": "units",
-  "version": "3.2",
+  "version": "3.2.18",
+  "code": "UNITS-TYPE-2",
   "layouts": [
     "mobile-fixed",
     "desktop-expanded"
