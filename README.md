@@ -8,17 +8,19 @@ Windows와 Mac 모두 **Codex 또는 Claude Code 중 하나**를 사용하세요
 
 ## 처음 설치
 
-### 1. 작업 폴더 열기
+### 1. 컴퓨터에서 앱 열기
 
-바탕화면에 **리드요 작업** 폴더를 만드세요.
+사용하는 앱 한 가지만 따라 하세요.
 
-- **Codex**를 사용한다면 앱에 로그인하고 **이 컴퓨터**에서 **리드요 작업** 폴더를 여세요. [Codex 다운로드](https://openai.com/codex/)
-- **Claude Code**를 사용한다면 **리드요 작업** 폴더에서 터미널을 열고 `claude`를 입력하세요. 처음 실행할 때는 화면 안내에 따라 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/quickstart)
+- **Codex** · ChatGPT 데스크톱 앱에서 **Codex → 새 채팅**을 누르세요. 작업 위치는 **이 컴퓨터**를 선택하세요. 채팅창에 바로 입력할 수 있으면 2단계로 넘어가세요. [Codex 다운로드](https://openai.com/codex/)
+- **Claude Code** · Claude 데스크톱 앱에서 **Code → Local(이 컴퓨터)**을 선택하세요. 입력창 옆의 폴더 메뉴에서 **Open folder…(폴더 열기)**를 누르세요. [Claude 데스크톱 시작 안내](https://code.claude.com/docs/en/desktop-quickstart)
 
-<details>
-<summary>Claude Code에서 터미널을 여는 방법</summary>
+<details open>
+<summary>폴더 선택 창이 뜨면 여기서 바로 만들 수 있어요.</summary>
 
-Windows에서는 폴더 안을 오른쪽 클릭해 **터미널에서 열기**를 선택하세요. Mac에서는 터미널에 `cd`와 공백을 입력하고 폴더를 터미널로 끌어 놓은 뒤 Enter를 누르세요.
+1. 왼쪽에서 **바탕화면**을 누르세요. Mac에서는 **데스크탑**으로 표시됩니다.
+2. **리드요 작업** 폴더가 보이면 바로 선택하세요. 처음이라면 **새 폴더**를 눌러 이름을 **리드요 작업**으로 입력하세요.
+3. **리드요 작업**을 선택하고 오른쪽 아래의 **폴더 선택** 또는 **열기**를 누르세요. 채팅창으로 돌아오면 2단계로 넘어가세요.
 
 </details>
 
@@ -28,6 +30,7 @@ Windows에서는 폴더 안을 오른쪽 클릭해 **터미널에서 열기**를
 
 ```text
 https://github.com/leadyo-nij82/leadyo-presale-partner-skill
+‘리드요 작업’ 폴더가 열려 있으면 그대로 쓰고, 없으면 바탕화면에 만들어 사용해줘. 내가 폴더를 선택해야 하면 클릭할 곳을 알려줘.
 이 저장소의 README에 따라 최신 파트너용 분양홈페이지 제작 스킬을 지금 쓰는 앱에 설치해줘. 공개 릴리스에서 설치 ZIP을 직접 받고, 기존 설치본이 있으면 편집값과 저장 이력을 보존해서 업데이트해줘.
 Python 3.12와 필요한 패키지, Playwright, Chromium까지 설치하고 미리보기를 열어줘. PC 1440과 모바일 390을 확인한 뒤 새 채팅에서 쓸 명령을 알려줘. 내가 승인할 단계가 있으면 안내해줘.
 ```
