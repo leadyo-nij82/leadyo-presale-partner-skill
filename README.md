@@ -2,38 +2,48 @@
 
 분양 안내 PDF나 공식 사이트 자료로 베이직·프리미엄 분양 홈페이지를 만들 수 있습니다. 스켈레톤 라이브러리에서 PC와 모바일 화면을 확인하고 디자인을 편집할 수 있으며, 완성한 홈페이지는 리드요 업로드용 ZIP으로 만들 수 있습니다.
 
-Windows와 Mac에서 Codex 또는 Claude Code로 사용합니다. 설치 ZIP은 GitHub 계정 없이 받을 수 있습니다.
+Windows와 Mac 모두 **Codex 또는 Claude Code 중 하나**를 사용하세요. GitHub 가입이나 파일 준비 없이 시작할 수 있습니다.
 
-[최신 설치 ZIP 받기](https://github.com/leadyo-nij82/leadyo-presale-partner-skill/releases/latest) · [처음 설치](#처음-설치) · [기존 설치 업데이트](#기존-설치-업데이트) · [이용 조건](#이용-조건)
-
-## 이용 조건
-
-- 스킬을 무료로 설치·복사·수정하고 개인이나 회사 업무에 사용할 수 있습니다.
-- 이 스킬로 고객 홈페이지를 제작하고 제작비와 유지보수비를 받을 수 있습니다. 완성한 홈페이지와 운영에 필요한 소스 코드도 납품할 수 있습니다.
-- 스킬 원본과 수정본의 유상 제공은 금지됩니다. 유료 상품·교육·서비스에 묶어 제공하는 경우에도 같은 조건이 적용됩니다.
-
-[이용 조건 전문](LICENSE.md)
+[처음 설치](#처음-설치) · [기존 설치 업데이트](#기존-설치-업데이트) · [이용 조건](#이용-조건)
 
 ## 처음 설치
 
-1. **설치 ZIP 받기.** [최신 릴리스](https://github.com/leadyo-nij82/leadyo-presale-partner-skill/releases/latest)의 **Assets**에서 파일 이름이 `presale-agency-site-partner-`로 시작하는 ZIP을 받으세요. 바탕화면에 **리드요 작업** 폴더를 만들어 ZIP을 넣으세요.
-2. **사용할 앱에서 폴더 열기.** Codex는 앱에 로그인한 뒤 **이 컴퓨터**에서 **리드요 작업** 폴더를 여세요. Claude Code는 같은 폴더에서 터미널을 열고 `claude`를 입력한 뒤 처음 실행 화면의 안내에 따라 로그인하세요. [Codex 다운로드](https://openai.com/codex/) · [Claude Code 설치 안내](https://code.claude.com/docs/en/quickstart)
-   Claude Code를 쓰는 경우 Windows에서는 폴더 안의 우클릭 메뉴에서 **터미널에서 열기**를 선택하세요. Mac에서는 터미널에 `cd`와 공백을 입력하고 작업 폴더를 터미널로 끌어 놓은 뒤 Enter를 누르세요.
-3. **설치 지시문 보내기.** 아래 상자를 통째로 복사해 앱의 채팅창에 붙여넣으세요. Python 설치나 시스템 승인이 필요하면 앱의 안내에 따라 진행하세요.
+### 1. 작업 폴더 열기
+
+바탕화면에 **리드요 작업** 폴더를 만드세요.
+
+- **Codex**를 사용한다면 앱에 로그인하고 **이 컴퓨터**에서 **리드요 작업** 폴더를 여세요. [Codex 다운로드](https://openai.com/codex/)
+- **Claude Code**를 사용한다면 **리드요 작업** 폴더에서 터미널을 열고 `claude`를 입력하세요. 처음 실행할 때는 화면 안내에 따라 로그인하세요. [Claude Code 설치 안내](https://code.claude.com/docs/en/quickstart)
+
+<details>
+<summary>Claude Code에서 터미널을 여는 방법</summary>
+
+Windows에서는 폴더 안을 오른쪽 클릭해 **터미널에서 열기**를 선택하세요. Mac에서는 터미널에 `cd`와 공백을 입력하고 폴더를 터미널로 끌어 놓은 뒤 Enter를 누르세요.
+
+</details>
+
+### 2. 설치 요청문 복사하기
+
+아래 상자 전체를 복사해 앱 채팅창에 한 번 보내세요. 설치 중 승인 창이 뜨면 앱 안내에 따라 진행하세요.
 
 ```text
-리드요 파트너용 분양홈페이지 제작 스킬을 설치하고 스켈레톤 라이브러리를 열어줘.
-
-최신 릴리스 https://github.com/leadyo-nij82/leadyo-presale-partner-skill/releases/latest
-
-1. 이 컴퓨터의 운영체제와 현재 앱을 확인해줘. 작업 폴더에 받은 파트너용 설치 ZIP을 사용해줘. 파일이 없으면 위 공개 릴리스의 Assets에서 파트너용 ZIP을 받아줘. 앱에서 받지 못하면 브라우저에서 받을 수 있는 링크를 알려줘.
-2. 해당 릴리스에서 같은 파일의 SHA-256을 제공하면 받은 ZIP과 대조하고, 값이 다르면 설치를 중단해줘. 현재 앱의 개인 스킬 폴더에 presale-agency-site-partner-v3-2로 설치하고, 그 폴더 바로 안에 SKILL.md가 있는지 확인해줘. 기존 설치본이 있으면 덮어쓰기 전에 README의 ‘기존 설치 업데이트’ 절차를 따라줘.
-3. Python 3.12를 확인하고 없으면 운영체제에 맞는 공식 설치 경로를 사용해줘. 작업 폴더에 Python 가상환경을 만들고 스킬의 scripts/requirements.txt를 설치해줘. Windows 실행 세션에는 PYTHONUTF8=1을 적용해줘. 화면 자동 검사용 Playwright와 Chromium도 같은 환경에 준비해줘.
-4. 설치본의 references/codex-runtime.md에 따라 스킬 폴더 밖에 미리보기를 만들고 서버를 실행해줘. 기본 포트 8941을 사용 중이면 다른 빈 포트를 써줘. Codex에서는 내장 브라우저, Claude Code에서는 기본 브라우저로 열어줘. 직접 열 수 없으면 실제 미리보기 주소를 알려줘.
-5. ‘라이브러리 → 핵심 혜택 → 핵심 혜택·조건 기본형 → 유형 편집’에서 PC 확장형 1440과 모바일 고정형 390 화면을 각각 확인해줘. 서버는 켜두고 설치 위치, 미리보기 주소, 새 채팅에서 스킬을 부르는 방법과 확인 결과를 알려줘.
+https://github.com/leadyo-nij82/leadyo-presale-partner-skill
+이 저장소의 README에 따라 최신 파트너용 분양홈페이지 제작 스킬을 지금 쓰는 앱에 설치해줘. 공개 릴리스에서 설치 ZIP을 직접 받고, 기존 설치본이 있으면 편집값과 저장 이력을 보존해서 업데이트해줘.
+Python 3.12와 필요한 패키지, Playwright, Chromium까지 설치하고 미리보기를 열어줘. PC 1440과 모바일 390을 확인한 뒤 새 채팅에서 쓸 명령을 알려줘. 내가 승인할 단계가 있으면 안내해줘.
 ```
 
-### 미리보기 확인
+<details>
+<summary>앱이 따라 할 설치 순서</summary>
+
+1. 이 컴퓨터의 운영체제와 현재 앱을 확인해줘. [최신 릴리스](https://github.com/leadyo-nij82/leadyo-presale-partner-skill/releases/latest)의 **Assets**에서 `presale-agency-site-partner-`로 시작하는 설치 ZIP을 직접 받아줘. 사용자가 해당 버전의 ZIP을 작업 폴더에 넣었다면 그 파일을 사용해줘. 앱에서 받지 못하면 브라우저에서 받을 수 있는 링크를 알려줘.
+2. 해당 릴리스에서 같은 파일의 SHA-256을 제공하면 받은 ZIP과 대조하고, 값이 다르면 설치를 중단해줘. 현재 앱의 개인 스킬 폴더에 presale-agency-site-partner-v3-2로 설치하고, 그 폴더 바로 안에 SKILL.md가 있는지 확인해줘. 기존 설치본이 있으면 덮어쓰기 전에 README의 ‘기존 설치 업데이트’ 절차를 따라줘.
+3. Python 3.12를 확인하고 없으면 운영체제에 맞는 공식 배포 경로에서 설치하고 실제로 Python 3.12가 실행되는지 확인해줘. 작업 폴더에 Python 가상환경을 만들고 스킬의 scripts/requirements.txt를 설치해줘. Windows 실행 세션에는 PYTHONUTF8=1을 적용해줘. 화면 자동 검사용 Playwright와 Chromium도 같은 환경에 설치해줘. 가상환경에서 `python -m pip install playwright`와 `python -m playwright install chromium`을 실행해줘.
+4. 설치본의 references/codex-runtime.md에 따라 스킬 폴더 밖에 미리보기를 만들고 서버를 실행해줘. 기본 포트 8941을 사용 중이면 다른 빈 포트를 써줘. Codex에서는 내장 브라우저, Claude Code에서는 기본 브라우저로 열어줘. 직접 열 수 없으면 실제 미리보기 주소를 알려줘.
+5. ‘라이브러리 → 핵심 혜택 → 핵심 혜택·조건 기본형 → 유형 편집’에서 PC 확장형 1440과 모바일 고정형 390 화면을 각각 확인해줘. 서버는 켜두고 설치 위치, 미리보기 주소, 새 채팅에서 스킬을 부르는 방법과 확인 결과를 알려줘.
+
+</details>
+
+### 3. 미리보기 확인
 
 **파트너용 스켈레톤** 화면에서 **라이브러리 → 핵심 혜택 → 핵심 혜택·조건 기본형 → 유형 편집**을 여세요. 상단의 **PC 확장형 1440**과 **모바일 고정형 390**을 차례로 선택해 분양가·계약금·중도금 카드가 보이는지 확인하세요.
 
@@ -41,7 +51,7 @@ Windows와 Mac에서 Codex 또는 Claude Code로 사용합니다. 설치 ZIP은 
 
 ![핵심 혜택의 모바일 고정형 390 미리보기](docs/install/benefits-mobile.png)
 
-### 첫 홈페이지 만들기
+### 4. 첫 홈페이지 만들기
 
 새 채팅에서 아래 명령을 보내세요.
 
@@ -67,9 +77,17 @@ Windows와 Mac에서 Codex 또는 Claude Code로 사용합니다. 설치 ZIP은 
 4. 새 설치본에서 잠금 검사와 미리보기를 실행해줘. PC 1440과 모바일 390에서 기존 편집값을 확인하고, ‘저장 이력·ZIP’의 이전 기록도 확인해줘. 검증을 통과하면 기존 서버를 종료하고 검증한 새 버전으로 교체한 뒤 미리보기를 다시 열어줘. 설치 버전, 백업 위치, 미리보기 주소와 확인 결과를 알려줘. 문제가 생기면 기존 설치본으로 복원할 수 있게 해줘.
 ```
 
+## 이용 조건
+
+- 스킬을 무료로 설치·복사·수정하고 개인이나 회사 업무에 사용할 수 있습니다.
+- 이 스킬로 고객 홈페이지를 제작하고 제작비와 유지보수비를 받을 수 있습니다. 완성한 홈페이지와 운영에 필요한 소스 코드도 납품할 수 있습니다.
+- 스킬 원본과 수정본의 유상 제공은 금지됩니다. 유료 상품·교육·서비스에 묶어 제공하는 경우에도 같은 조건이 적용됩니다.
+
+[이용 조건 전문](LICENSE.md)
+
 ## 진행이 멈췄을 때
 
-- **앱이 ZIP을 받지 못해요.** [최신 릴리스](https://github.com/leadyo-nij82/leadyo-presale-partner-skill/releases/latest)의 **Assets**에서 브라우저로 설치 ZIP을 받아 **리드요 작업** 폴더에 넣으세요. 앱에 “이 폴더의 ZIP으로 이어서 진행해줘”라고 보내세요.
+- **앱이 ZIP을 받지 못해요.** [최신 릴리스](https://github.com/leadyo-nij82/leadyo-presale-partner-skill/releases/latest)에서 **Assets**를 펼쳐 `presale-agency-site-partner-`로 시작하는 ZIP을 받으세요. 압축을 그대로 둔 채 **리드요 작업** 폴더에 넣고, 같은 채팅에 “폴더에 넣은 ZIP으로 설치를 이어서 해줘”라고 보내세요.
 - **Python 설치 후에도 찾을 수 없다고 해요.** 앱과 터미널을 다시 열고 “Python 3.12를 다시 확인하고 이어서 설치해줘”라고 보내세요. [Python 공식 다운로드](https://www.python.org/downloads/)
 - **미리보기 주소가 열리지 않아요.** 앱에 “파트너용 라이브러리 서버를 다시 켜고 실제 미리보기 주소를 열어줘”라고 보내세요. 주소는 서버를 켠 컴퓨터에서 열 수 있습니다.
 - **새 채팅에서 스킬이 보이지 않아요.** 앱을 다시 열고 “개인 스킬 폴더의 presale-agency-site-partner-v3-2 바로 안에 SKILL.md가 있는지 확인해줘”라고 보내세요.
